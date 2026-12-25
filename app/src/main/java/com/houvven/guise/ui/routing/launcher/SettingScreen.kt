@@ -37,11 +37,9 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -62,6 +60,7 @@ import com.houvven.guise.module.ktx.toBitmap
 import com.houvven.guise.ui.LauncherIconController
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.LocalSceneBackdrop
 import com.houvven.guise.ui.components.miuix.PreferenceRow
 import com.houvven.guise.ui.components.simplify.SimplifyImage
 import com.houvven.guise.ui.theme.ThemeMode
@@ -75,19 +74,22 @@ import com.houvven.guise.ui.theme.setThemeMode
 import com.houvven.guise.ui.theme.themeMode
 import com.houvven.guise.update.AppUpdateManager
 import com.houvven.guise.util.android.IntentUtils
-import kotlin.math.roundToInt
 import top.yukonga.miuix.kmp.basic.Button
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
+import top.yukonga.miuix.kmp.basic.HsvHueSlider
+import top.yukonga.miuix.kmp.basic.HsvSaturationSlider
+import top.yukonga.miuix.kmp.basic.HsvValueSlider
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.Scaffold
-import top.yukonga.miuix.kmp.basic.Slider
 import top.yukonga.miuix.kmp.basic.SmallTitle
-import top.yukonga.miuix.kmp.basic.Switch
-import top.yukonga.miuix.kmp.basic.TabRow
-import top.yukonga.miuix.kmp.basic.TabRowDefaults
 import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.glass.GlassDialog
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
+import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
+import top.yukonga.miuix.kmp.glass.GlassDropdownPreference
+import top.yukonga.miuix.kmp.preference.SwitchPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.window.WindowBottomSheet
 
@@ -108,37 +110,25 @@ private fun LinkSettingItem(icon: ImageVector, title: String, summary: String, u
 
 @Composable
 private fun ThemeModeSetting() {
-    Column(Modifier.fillMaxWidth()) {
-        PreferenceRow(
-            headlineContent = { Text(stringResource(R.string.settings_app_style)) },
-            supportingContent = { Text(stringResource(R.string.settings_app_style_summary)) },
-            leadingContent = {
-                Icon(
-                    when (themeMode.value) {
-                        ThemeMode.SYSTEM -> Icons.Default.Settings
-                        ThemeMode.LIGHT -> Icons.Default.LightMode
-                        ThemeMode.DARK -> Icons.Default.DarkMode
-                    },
-                    contentDescription = null,
-                )
-            },
-        )
-        val modes = listOf(ThemeMode.SYSTEM, ThemeMode.LIGHT, ThemeMode.DARK)
-        TabRow(
-            colors = TabRowDefaults.tabRowColors(
-                selectedBackgroundColor = MiuixTheme.colorScheme.primary,
-                selectedContentColor = MiuixTheme.colorScheme.onPrimary,
-            ),
-            tabs = listOf(
-                stringResource(R.string.settings_theme_system),
-                stringResource(R.string.settings_theme_light),
-                stringResource(R.string.settings_theme_dark),
-            ),
-            selectedTabIndex = modes.indexOf(themeMode.value),
-            onTabSelected = { setThemeMode(modes[it]) },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 12.dp),
-        )
+    val modes = listOf(ThemeMode.SYSTEM, ThemeMode.LIGHT, ThemeMode.DARK)
+    val icon = when (themeMode.value) {
+        ThemeMode.SYSTEM -> Icons.Default.Settings
+        ThemeMode.LIGHT -> Icons.Default.LightMode
+        ThemeMode.DARK -> Icons.Default.DarkMode
     }
+    GlassDropdownPreference(
+        title = stringResource(R.string.settings_app_style),
+        summary = stringResource(R.string.settings_app_style_summary),
+        startAction = { Icon(icon, null) },
+        items = listOf(
+            stringResource(R.string.settings_theme_system),
+            stringResource(R.string.settings_theme_light),
+            stringResource(R.string.settings_theme_dark),
+        ),
+        selectedIndex = modes.indexOf(themeMode.value),
+        onSelectedIndexChange = { setThemeMode(modes[it]) },
+        backdrop = LocalSceneBackdrop.current,
+    )
 }
 
 @Composable
@@ -157,17 +147,12 @@ internal fun SettingScreen() {
         SmallTitle(text = stringResource(R.string.settings_appearance))
         Card(Modifier.padding(horizontal = 16.dp).fillMaxWidth()) {
             ThemeModeSetting()
-            PreferenceRow(
-                headlineContent = { Text(stringResource(R.string.settings_dynamic_color)) },
-                supportingContent = { Text(stringResource(R.string.settings_dynamic_color_summary)) },
-                leadingContent = { Icon(Icons.Default.Palette, contentDescription = null) },
-                trailingContent = {
-                    Switch(
-                        checked = dynamicColor.value,
-                        onCheckedChange = ::setDynamicColor,
-                    )
-                },
-                modifier = Modifier.clickable { setDynamicColor(!dynamicColor.value) },
+            SwitchPreference(
+                title = stringResource(R.string.settings_dynamic_color),
+                summary = stringResource(R.string.settings_dynamic_color_summary),
+                startAction = { Icon(Icons.Default.Palette, null) },
+                checked = dynamicColor.value,
+                onCheckedChange = ::setDynamicColor,
             )
             AnimatedVisibility(visible = dynamicColor.value) {
                 PreferenceRow(
@@ -194,42 +179,19 @@ internal fun SettingScreen() {
                 )
             }
 
-            PreferenceRow(
-                headlineContent = { Text(stringResource(R.string.settings_predictive_back)) },
-                supportingContent = {
-                    Text(stringResource(R.string.settings_predictive_back_summary))
-                },
-                leadingContent = {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
-                },
-                trailingContent = {
-                    Switch(
-                        checked = predictiveBack.value,
-                        onCheckedChange = ::setPredictiveBack,
-                    )
-                },
-                modifier = Modifier.clickable { setPredictiveBack(!predictiveBack.value) },
+            SwitchPreference(
+                title = stringResource(R.string.settings_predictive_back),
+                summary = stringResource(R.string.settings_predictive_back_summary),
+                startAction = { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) },
+                checked = predictiveBack.value,
+                onCheckedChange = ::setPredictiveBack,
             )
-            PreferenceRow(
-                headlineContent = { Text(stringResource(R.string.settings_hide_launcher_icon)) },
-                supportingContent = {
-                    Text(stringResource(R.string.settings_hide_launcher_icon_summary))
-                },
-                leadingContent = {
-                    Icon(Icons.Default.VisibilityOff, contentDescription = null)
-                },
-                trailingContent = {
-                    Switch(
-                        checked = launcherIconHidden,
-                        onCheckedChange = null,
-                    )
-                },
-                modifier = Modifier.clickable {
-                    launcherIconHidden = LauncherIconController.setHidden(
-                        context,
-                        !launcherIconHidden,
-                    )
-                },
+            SwitchPreference(
+                title = stringResource(R.string.settings_hide_launcher_icon),
+                summary = stringResource(R.string.settings_hide_launcher_icon_summary),
+                startAction = { Icon(Icons.Default.VisibilityOff, null) },
+                checked = launcherIconHidden,
+                onCheckedChange = { launcherIconHidden = LauncherIconController.setHidden(context, it) },
             )
         }
 
@@ -316,7 +278,7 @@ internal fun SettingScreen() {
                 .clipScrollableContainer(Orientation.Vertical),
         ) {
             content()
-            Spacer(modifier = Modifier.height(20.dp))
+            Spacer(modifier = Modifier.height(20.dp + LocalDockPadding.current + padding.calculateBottomPadding()))
         }
     }
 
@@ -378,28 +340,28 @@ internal fun SettingScreen() {
             showOpenSourceLicenses.value = false
         }
     }
-    if (showColorDialog.value) {
-        ThemeColorDialog(
-            initialColor = Color(customThemeColor.intValue),
-            onDismiss = { showColorDialog.value = false },
-            onConfirm = {
-                setCustomThemeColor(it.toArgb())
-                showColorDialog.value = false
-            },
-        )
-    }
+    ThemeColorDialog(
+        show = showColorDialog.value,
+        initialColor = Color(customThemeColor.intValue),
+        onDismiss = { showColorDialog.value = false },
+        onConfirm = {
+            setCustomThemeColor(it.toArgb())
+            showColorDialog.value = false
+        },
+    )
 }
 
 @Composable
 private fun ThemeColorDialog(
+    show: Boolean,
     initialColor: Color,
     onDismiss: () -> Unit,
     onConfirm: (Color) -> Unit,
 ) {
-    var red by remember(initialColor) { mutableFloatStateOf(initialColor.red) }
-    var green by remember(initialColor) { mutableFloatStateOf(initialColor.green) }
-    var blue by remember(initialColor) { mutableFloatStateOf(initialColor.blue) }
-    val color = Color(red, green, blue)
+    fun hsv(color: Color) = FloatArray(3).also { android.graphics.Color.colorToHSV(color.toArgb(), it) }
+    var channels by remember(initialColor) { mutableStateOf(hsv(initialColor)) }
+    val (hue, saturation, value) = channels
+    val color = Color.hsv(hue, saturation, value)
     val presets = listOf(
         Color(0xFF216DFF),
         Color(0xFF6750A4),
@@ -408,11 +370,18 @@ private fun ThemeColorDialog(
         Color(0xFFC2410C),
         Color(0xFFB3261E),
     )
-    GuiseDialog(
+    GlassDialog(
+        show = show,
+        backdrop = LocalSceneBackdrop.current,
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.settings_choose_theme_color)) },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        onDismissFinished = { channels = hsv(initialColor) },
+        title = stringResource(R.string.settings_choose_theme_color),
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(
+                Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
                 Box(
                     Modifier
                         .fillMaxWidth()
@@ -421,9 +390,9 @@ private fun ThemeColorDialog(
                         .background(color)
                         .border(1.dp, MiuixTheme.colorScheme.outline, RoundedCornerShape(16.dp))
                 )
-                ThemeColorSlider(stringResource(R.string.color_red), red) { red = it }
-                ThemeColorSlider(stringResource(R.string.color_green), green) { green = it }
-                ThemeColorSlider(stringResource(R.string.color_blue), blue) { blue = it }
+                HsvHueSlider(hue, { channels = floatArrayOf(it, saturation, value) })
+                HsvSaturationSlider(hue, saturation, { channels = floatArrayOf(hue, it, value) })
+                HsvValueSlider(hue, saturation, value, { channels = floatArrayOf(hue, saturation, it) })
                 Text("#${color.toArgb().toUInt().toString(16).takeLast(6).uppercase()}")
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -436,32 +405,23 @@ private fun ThemeColorDialog(
                                 .clip(CircleShape)
                                 .background(preset)
                                 .border(1.dp, MiuixTheme.colorScheme.outline, CircleShape)
-                                .clickable {
-                                    red = preset.red
-                                    green = preset.green
-                                    blue = preset.blue
-                                }
+                                .clickable { channels = hsv(preset) }
                         )
                     }
                 }
             }
-        },
-        dismissButton = { ActionButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
-        confirmButton = {
-            ActionButton(onClick = { onConfirm(color) }) { Text(stringResource(R.string.confirm)) }
-        },
-    )
-}
-
-@Composable
-private fun ThemeColorSlider(label: String, value: Float, onValueChange: (Float) -> Unit) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(label, modifier = Modifier.width(42.dp))
-        Slider(value = value, onValueChange = onValueChange, modifier = Modifier.weight(1f))
-        Text(
-            "${(value * 255).roundToInt()}",
-            modifier = Modifier.width(36.dp),
-            style = MiuixTheme.textStyles.footnote1,
-        )
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                GlassDialogButton(onClick = onDismiss, modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.cancel), style = MiuixTheme.textStyles.button)
+                }
+                GlassDialogButton(
+                    onClick = { onConfirm(color) },
+                    modifier = Modifier.weight(1f),
+                    role = GlassDialogButtonRole.Primary,
+                ) {
+                    Text(stringResource(R.string.confirm), style = MiuixTheme.textStyles.button)
+                }
+            }
+        }
     }
 }

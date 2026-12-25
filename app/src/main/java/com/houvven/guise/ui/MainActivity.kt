@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.houvven.guise.ui.components.miuix.GlassMenuHost
 import com.houvven.guise.ui.routing.NavigationRoute
 import com.houvven.guise.ui.theme.GuiseTheme
 import com.houvven.guise.update.AppUpdateHost
@@ -47,7 +48,7 @@ class MainActivity : ComponentActivity() {
                         )
                     ) {
                         Box {
-                            NavigationRoute()
+                            GlassMenuHost { NavigationRoute() }
                             AppUpdateHost()
                         }
                     }

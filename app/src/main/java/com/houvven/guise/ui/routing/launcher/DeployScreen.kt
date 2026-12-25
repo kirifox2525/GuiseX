@@ -2,9 +2,9 @@ package com.houvven.guise.ui.routing.launcher
 
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -14,9 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Menu
@@ -34,7 +31,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -49,7 +45,7 @@ import com.houvven.guise.module.apps.AppSortTypes
 import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.components.AppIcon
 import com.houvven.guise.ui.components.miuix.CheckOption
-import com.houvven.guise.ui.components.simplify.NoBtnAlertDialog
+import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.xposed.config.ModuleConfig
@@ -61,14 +57,13 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
-import top.yukonga.miuix.kmp.basic.HorizontalDivider
-import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.PullToRefresh
-import top.yukonga.miuix.kmp.basic.RadioButton
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextField
+import top.yukonga.miuix.kmp.glass.GlassIconButton
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private val appSortType by derivedStateOf {
@@ -184,7 +179,6 @@ private fun AppCard(
 fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
 
     val context = LocalContext.current
-    var displayMenu by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     var searching by rememberSaveable { mutableStateOf(false) }
     var refreshing by rememberSaveable { mutableStateOf(false) }
@@ -239,12 +233,33 @@ fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
             }
         }
         val actions = @Composable {
-            if (searching.not()) IconButton(onClick = { searching = true }) {
+            if (searching.not()) GlassIconButton(onClick = { searching = true }) {
                 SimplifyIcon(Icons.Default.Search)
-            } else IconButton(onClick = cancelSearch) {
+            } else GlassIconButton(onClick = cancelSearch) {
                 SimplifyIcon(Icons.Default.Close)
             }
-            IconButton(onClick = { displayMenu = true }) { SimplifyIcon(Icons.Default.Menu) }
+            fun toggle(label: String, key: String, state: MutableState<Boolean>) =
+                DropdownItem(text = label, selected = state.value, onClick = {
+                    state.value = !state.value
+                    AppConfigKey.mmkv.encode(key, state.value)
+                })
+
+            GlassActionMenu(
+                icon = Icons.Default.Menu,
+                description = stringResource(R.string.action_deploy),
+                collapseOnSelection = false,
+                items = AppSortTypes.entries.map { sort ->
+                    DropdownItem(text = sort.depict, selected = appSortType.value == sort, onClick = {
+                        appSortType.value = sort
+                        AppConfigKey.mmkv.encode(AppConfigKey.APP_SORT_TYPE, sort.name)
+                    })
+                },
+                secondaryItems = listOf(
+                    toggle(stringResource(R.string.also_search_for_package), AppConfigKey.APP_SEARCH_BY_PACKAGE_NAME, searchByPackageName),
+                    toggle(stringResource(R.string.display_system_apps), AppConfigKey.DISPLAY_SYSTEM_APP, displaySystemApp),
+                    toggle(stringResource(R.string.apps_reverse_order), AppConfigKey.APP_REVERSE_SORT, reverseOrder),
+                ),
+            )
         }
 
         LauncherTopBar(
@@ -254,69 +269,6 @@ fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
             expandable = !searching,
             bottomContent = searchField,
         )
-    }
-
-    @Composable
-    fun Menu() {
-        val modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-
-        @Composable
-        fun RadioItem(text: String, value: AppSortTypes, state: MutableState<AppSortTypes>) {
-            Row(
-                modifier = modifier.clickable(onClick = { state.value = value }).padding(vertical = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                RadioButton(selected = value == state.value, onClick = { state.value = value })
-                Text(text, style = MiuixTheme.textStyles.body2)
-            }
-        }
-
-        @Composable
-        fun CheckboxItem(text: String, state: MutableState<Boolean>) {
-            Row(
-                modifier = modifier.clickable(onClick = { state.value = !state.value }).padding(vertical = 10.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                CheckOption(checked = state.value, onCheckedChange = { state.value = it })
-                Text(text, style = MiuixTheme.textStyles.body2)
-            }
-        }
-
-        NoBtnAlertDialog(onDismissRequest = {
-            displayMenu = false
-            AppConfigKey.mmkv.run {
-                /* putBoolean(AppConfigKey.APP_REVERSE_SORT, reverseOrder.value)
-                putBoolean(AppConfigKey.DISPLAY_SYSTEM_APP, displaySystemApp.value)
-                putBoolean(AppConfigKey.APP_SEARCH_BY_PACKAGE_NAME, searchByPackageName.value)
-                putString(AppConfigKey.APP_SORT_TYPE, appSortType.value.name) */
-                encode(AppConfigKey.APP_SORT_TYPE, appSortType.value.name)
-                encode(AppConfigKey.APP_SEARCH_BY_PACKAGE_NAME, searchByPackageName.value)
-                encode(AppConfigKey.DISPLAY_SYSTEM_APP, displaySystemApp.value)
-                encode(AppConfigKey.APP_REVERSE_SORT, reverseOrder.value)
-            }
-
-        }) {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                AppSortTypes.values().forEach { RadioItem(it.depict, it, appSortType) }
-                HorizontalDivider(Modifier.padding(vertical = 10.dp))
-                CheckboxItem(
-                    text = stringResource(R.string.also_search_for_package),
-                    state = searchByPackageName
-                )
-                CheckboxItem(
-                    text = stringResource(R.string.display_system_apps),
-                    state = displaySystemApp
-                )
-                CheckboxItem(
-                    text = stringResource(R.string.apps_reverse_order),
-                    state = reverseOrder
-                )
-            }
-        }
     }
 
     Scaffold(
@@ -333,6 +285,7 @@ fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
                 .fillMaxSize(),
         ) {
             LazyColumn(
+                contentPadding = PaddingValues(bottom = LocalDockPadding.current),
                 state = listState,
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -386,7 +339,6 @@ fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
             withFrameNanos { }
             if (LauncherState.apps.value.isEmpty()) onRefresh()
         }
-        if (displayMenu) Menu()
     }
 
     BackHandler(

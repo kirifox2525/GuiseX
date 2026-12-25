@@ -239,7 +239,7 @@ internal fun LogScreen() {
                         start = 12.dp,
                         top = 4.dp,
                         end = 12.dp,
-                        bottom = paddingValues.calculateBottomPadding() + 12.dp,
+                        bottom = paddingValues.calculateBottomPadding() + 12.dp + LocalDockPadding.current,
                     ),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {

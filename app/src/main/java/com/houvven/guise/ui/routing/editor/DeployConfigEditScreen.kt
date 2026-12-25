@@ -39,9 +39,8 @@ import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.GlobalSnackbarHost
 import com.houvven.guise.ui.components.SaveTemplate
 import com.houvven.guise.ui.components.miuix.ActionButton
+import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseDialog
-import com.houvven.guise.ui.components.miuix.GuiseMenu
-import com.houvven.guise.ui.components.simplify.SimplifyDropdownMenuItem
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.routing.PREDICTIVE_BACK_BACKGROUND_MIN_ALPHA
 import com.houvven.guise.ui.theme.predictiveBack
@@ -54,10 +53,12 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.IconButton
-import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.glass.GlassIconButton
+import top.yukonga.miuix.kmp.glass.GlassTopAppBar
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private enum class EditorExitDialog {
@@ -225,53 +226,41 @@ fun DeployConfigEditScreen(
             color = MiuixTheme.colorScheme.surface,
         ) {
             ConfigEditorView(moduleConfigManager.state) {
-                SmallTopAppBar(
-            title = name,
-            navigationIcon = {
-                IconButton(onClick = ::requestExit) {
-                    SimplifyIcon(Icons.AutoMirrored.Filled.ArrowBack)
-                }
-            },
-            actions = {
-                IconButton({
-                    moduleConfigManager.clear()
-                    GlobalSnackbarHost.showByDismissPrevious(resetPendingMessage)
-                }) { SimplifyIcon(Icons.Outlined.Delete) }
-
-                IconButton(
-                    onClick = {
-                        saveChanges()
-                        GlobalSnackbarHost.showSuccess()
+                GlassTopAppBar(
+                    expandable = false,
+                    title = name,
+                    navigationIcon = {
+                        GlassIconButton(onClick = ::requestExit) {
+                            SimplifyIcon(Icons.AutoMirrored.Filled.ArrowBack)
+                        }
                     },
-                    enabled = hasUnsavedChanges,
-                ) { SimplifyIcon(Icons.Outlined.Save) }
+                    actions = {
+                        GlassIconButton({
+                            moduleConfigManager.clear()
+                            GlobalSnackbarHost.showByDismissPrevious(resetPendingMessage)
+                        }) { SimplifyIcon(Icons.Outlined.Delete) }
 
-                var expanded by remember { mutableStateOf(false) }
-                IconButton({ expanded = true }) {
-                    SimplifyIcon(Icons.Rounded.MoreVert)
-                    GuiseMenu(
-                        show = expanded,
-                        onDismissRequest = { expanded = false }
-                    ) {
-                        SimplifyDropdownMenuItem(
-                            stringResource(R.string.one_click_random),
+                        IconButton(
                             onClick = {
-                                expanded = false
-                                coroutineScope.launch {
-                                    oneClickRandom(moduleConfigManager.state, context)
-                                }
-                            }
-                        )
-                        SimplifyDropdownMenuItem(
-                            text = stringResource(R.string.save_as_template),
-                            onClick = {
-                                expanded = false
-                                isSaveRequest.value = true
-                            }
+                                saveChanges()
+                                GlobalSnackbarHost.showSuccess()
+                            },
+                            enabled = hasUnsavedChanges,
+                        ) { SimplifyIcon(Icons.Outlined.Save) }
+
+                        GlassActionMenu(
+                            icon = Icons.Rounded.MoreVert,
+                            description = stringResource(R.string.action_deploy),
+                            items = listOf(
+                                DropdownItem(text = stringResource(R.string.one_click_random), onClick = {
+                                    coroutineScope.launch { oneClickRandom(moduleConfigManager.state, context) }
+                                }),
+                                DropdownItem(text = stringResource(R.string.save_as_template), onClick = {
+                                    isSaveRequest.value = true
+                                }),
+                            ),
                         )
                     }
-                }
-            }
                 )
             }
         }

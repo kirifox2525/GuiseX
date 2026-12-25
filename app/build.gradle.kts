@@ -131,9 +131,10 @@ dependencies {
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.compose.foundation:foundation")
-    implementation("top.yukonga.miuix.kmp:miuix-ui:0.9.5-rc06") {
-        // Miuix 0.9.5's Android UI does not use the optional M3 window-size helper.
-        exclude(group = "org.jetbrains.compose.material3", module = "material3-window-size-class")
+    listOf("miuix-ui", "miuix-glass", "miuix-blur", "miuix-preference").forEach { artifact ->
+        implementation("top.yukonga.miuix.kmp:$artifact:0.9.5-rc06") {
+            exclude(group = "org.jetbrains.compose.material3", module = "material3-window-size-class")
+        }
     }
     implementation("org.commonmark:commonmark:0.26.0")
 

@@ -47,7 +47,7 @@ import com.houvven.guise.R
 import com.houvven.guise.db.Template
 import com.houvven.guise.db.TemplateTransfer
 import com.houvven.guise.ui.GlobalSnackbarHost
-import com.houvven.guise.ui.components.miuix.FilterOption
+import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseMenu
 import com.houvven.guise.ui.components.simplify.SimplifyDropdownMenuItem
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
@@ -65,11 +65,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.FloatingActionButton
-import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Surface
+import top.yukonga.miuix.kmp.basic.TabRow
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
@@ -313,15 +314,23 @@ internal fun TemplateScreen() {
 
     val scrollBehavior = MiuixScrollBehavior()
     val topBar = @Composable {
-        var topBarMenuExpanded by remember { mutableStateOf(false) }
         var transferDialog by remember { mutableStateOf<TemplateTransferMode?>(null) }
         LauncherTopBar(
             scrollBehavior = scrollBehavior,
             title = stringResource(R.string.action_template),
             actions = {
-                IconButton(onClick = { topBarMenuExpanded = true }) {
-                    SimplifyIcon(Icons.Default.MoreVert)
-                }
+                GlassActionMenu(
+                    icon = Icons.Default.MoreVert,
+                    description = stringResource(R.string.action_template),
+                    items = listOf(
+                        DropdownItem(text = stringResource(R.string.import_data), onClick = {
+                            transferDialog = TemplateTransferMode.IMPORT
+                        }),
+                        DropdownItem(text = stringResource(R.string.export_data), onClick = {
+                            transferDialog = TemplateTransferMode.EXPORT
+                        }),
+                    ),
+                )
                 transferDialog?.let { mode ->
                     TemplateTransferDialog(
                         mode = mode,
@@ -331,31 +340,13 @@ internal fun TemplateScreen() {
                         },
                     )
                 }
-                GuiseMenu(
-                    show = topBarMenuExpanded,
-                    onDismissRequest = { topBarMenuExpanded = false },
-                ) {
-                    SimplifyDropdownMenuItem(
-                        text = stringResource(R.string.import_data),
-                        onClick = {
-                            topBarMenuExpanded = false
-                            transferDialog = TemplateTransferMode.IMPORT
-                        },
-                    )
-                    SimplifyDropdownMenuItem(
-                        text = stringResource(R.string.export_data),
-                        onClick = {
-                            topBarMenuExpanded = false
-                            transferDialog = TemplateTransferMode.EXPORT
-                        },
-                    )
-                }
             },
         )
     }
 
     val floatingButton = @Composable {
         FloatingActionButton(
+            modifier = Modifier.padding(bottom = LocalDockPadding.current),
             onClick = { navController.navigate(NavRoutingTypes.ADD_TEMPLATE.name) },
             containerColor = MiuixTheme.colorScheme.primary,
         ) {
@@ -368,35 +359,17 @@ internal fun TemplateScreen() {
         val commonCount = templates.count { it.type == Template.Type.COMMON }
         val exclusiveCount = templates.count { it.type == Template.Type.EXCLUSIVE }
 
-        @Composable
-        fun TypeFilterChip(label: String, count: Int, value: Int) {
-            FilterOption(
-                selected = typeFilter.intValue == value,
-                onClick = { typeFilter.intValue = value },
-                label = {
-                    Text(stringResource(R.string.template_type_with_count, label, count))
-                },
-            )
-        }
-        Row(modifier = Modifier.padding(start = 15.dp)) {
-            TypeFilterChip(
-                label = stringResource(R.string.template_type_all),
-                count = templates.size,
-                value = TemplateTypeFilter.ALL,
-            )
-            Spacer(modifier = Modifier.width(5.dp))
-            TypeFilterChip(
-                label = stringResource(R.string.template_type_common),
-                count = commonCount,
-                value = TemplateTypeFilter.COMMON,
-            )
-            Spacer(modifier = Modifier.width(5.dp))
-            TypeFilterChip(
-                label = stringResource(R.string.template_type_app),
-                count = exclusiveCount,
-                value = TemplateTypeFilter.EXCLUSIVE,
-            )
-        }
+        val filters = listOf(TemplateTypeFilter.ALL, TemplateTypeFilter.COMMON, TemplateTypeFilter.EXCLUSIVE)
+        TabRow(
+            tabs = listOf(
+                stringResource(R.string.template_type_with_count, stringResource(R.string.template_type_all), templates.size),
+                stringResource(R.string.template_type_with_count, stringResource(R.string.template_type_common), commonCount),
+                stringResource(R.string.template_type_with_count, stringResource(R.string.template_type_app), exclusiveCount),
+            ),
+            selectedTabIndex = filters.indexOf(typeFilter.intValue).coerceAtLeast(0),
+            onTabSelected = { typeFilter.intValue = filters[it] },
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+        )
     }
 
     Scaffold(
@@ -412,7 +385,7 @@ internal fun TemplateScreen() {
         ) {
             TypeFilter()
             LazyColumn(
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 80.dp + LocalDockPadding.current),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 val visibleTemplates = if (typeFilter.intValue == TemplateTypeFilter.ALL) {

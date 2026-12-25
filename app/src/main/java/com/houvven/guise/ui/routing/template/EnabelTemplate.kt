@@ -2,7 +2,6 @@ package com.houvven.guise.ui.routing.template
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -46,9 +45,8 @@ import com.houvven.guise.module.apps.AppInfoProvider
 import com.houvven.guise.ui.components.AppIcon
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.CheckOption
+import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseDialog
-import com.houvven.guise.ui.components.miuix.GuiseMenu
-import com.houvven.guise.ui.components.miuix.MenuEntry
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.ui.routing.LocalNavController
@@ -61,6 +59,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.PullToRefresh
 import top.yukonga.miuix.kmp.basic.Scaffold
@@ -89,7 +88,6 @@ fun EnableTemplateScreen(template: Template) {
     var selectionLoaded by remember { mutableStateOf(false) }
     var searching by rememberSaveable { mutableStateOf(false) }
     var searchQuery by rememberSaveable { mutableStateOf("") }
-    var displayMenu by rememberSaveable { mutableStateOf(false) }
     var displaySystemApps by rememberSaveable { mutableStateOf(false) }
     var searchByPackageName by rememberSaveable { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
@@ -314,36 +312,23 @@ fun EnableTemplateScreen(template: Template) {
                     }) {
                         SimplifyIcon(if (searching) Icons.Default.Close else Icons.Default.Search)
                     }
-                    Box {
-                        IconButton(onClick = { displayMenu = true }) {
-                            SimplifyIcon(Icons.Default.Menu)
-                        }
-                        GuiseMenu(
-                            show = displayMenu,
-                            onDismissRequest = { displayMenu = false },
-                        ) {
-                            MenuEntry(
-                                text = { Text(stringResource(R.string.display_system_apps)) },
+                    GlassActionMenu(
+                        icon = Icons.Default.Menu,
+                        description = stringResource(R.string.action_template),
+                        collapseOnSelection = false,
+                        items = listOf(
+                            DropdownItem(
+                                text = stringResource(R.string.display_system_apps),
+                                selected = displaySystemApps,
                                 onClick = { displaySystemApps = !displaySystemApps },
-                                leadingIcon = {
-                                    CheckOption(
-                                        checked = displaySystemApps,
-                                        onCheckedChange = null,
-                                    )
-                                },
-                            )
-                            MenuEntry(
-                                text = { Text(stringResource(R.string.also_search_for_package)) },
+                            ),
+                            DropdownItem(
+                                text = stringResource(R.string.also_search_for_package),
+                                selected = searchByPackageName,
                                 onClick = { searchByPackageName = !searchByPackageName },
-                                leadingIcon = {
-                                    CheckOption(
-                                        checked = searchByPackageName,
-                                        onCheckedChange = null,
-                                    )
-                                },
-                            )
-                        }
-                    }
+                            ),
+                        ),
+                    )
                 },
             )
         }
