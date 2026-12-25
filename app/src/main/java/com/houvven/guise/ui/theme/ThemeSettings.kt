@@ -22,7 +22,7 @@ val themeMode = mutableStateOf(
 )
 
 val dynamicColor = mutableStateOf(
-    AppConfigKey.run { mmkv.decodeBool(DYNAMIC_COLOR, true) },
+    AppConfigKey.run { mmkv.decodeBool(DYNAMIC_COLOR, false) },
 )
 
 val customThemeColor = mutableIntStateOf(

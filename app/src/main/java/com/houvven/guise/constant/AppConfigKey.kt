@@ -10,7 +10,7 @@ object AppConfigKey {
     const val DISPLAY_SYSTEM_APP = "display.system.app"
 
     const val THEME_MODE = "theme.mode"
-    const val DYNAMIC_COLOR = "dynamic.color"
+    const val DYNAMIC_COLOR = "monet.color"
     const val CUSTOM_THEME_COLOR = "custom.theme.color"
     const val PREDICTIVE_BACK = "predictive.back"
 

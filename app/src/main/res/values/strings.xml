@@ -120,9 +120,9 @@
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_dynamic_color">Dynamic color</string>
-    <string name="settings_dynamic_color_summary">Generate theme colors from the system wallpaper</string>
+    <string name="settings_dynamic_color_summary">Generate theme colors from a custom color instead of the Miuix palette</string>
     <string name="settings_custom_theme_color">Theme color</string>
-    <string name="settings_custom_theme_color_summary">Used when dynamic color is disabled</string>
+    <string name="settings_custom_theme_color_summary">Used when Monet color is enabled</string>
     <string name="settings_choose_theme_color">Choose theme color</string>
     <string name="settings_predictive_back">Predictive back</string>
     <string name="settings_predictive_back_summary">Preview the previous screen while swiping back</string>

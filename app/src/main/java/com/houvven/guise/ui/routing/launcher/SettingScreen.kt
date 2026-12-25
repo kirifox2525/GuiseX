@@ -169,7 +169,7 @@ internal fun SettingScreen() {
                 },
                 modifier = Modifier.clickable { setDynamicColor(!dynamicColor.value) },
             )
-            AnimatedVisibility(visible = !dynamicColor.value) {
+            AnimatedVisibility(visible = dynamicColor.value) {
                 PreferenceRow(
                     headlineContent = { Text(stringResource(R.string.settings_custom_theme_color)) },
                     supportingContent = {

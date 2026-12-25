@@ -22,11 +22,17 @@ fun GuiseTheme(
             Configuration.UI_MODE_NIGHT_YES
     val darkMode = themeMode.value == ThemeMode.DARK ||
         (themeMode.value == ThemeMode.SYSTEM && systemDark)
-    val seed = if (dynamicColor.value) null else Color(customThemeColor.intValue)
-    val controller = remember(seed, darkMode) {
+    val monet = dynamicColor.value
+    val seed = Color(customThemeColor.intValue)
+    val controller = remember(seed, darkMode, monet) {
         ThemeController(
-            colorSchemeMode = if (darkMode) ColorSchemeMode.MonetDark else ColorSchemeMode.MonetLight,
-            keyColor = seed,
+            colorSchemeMode = when {
+                monet && darkMode -> ColorSchemeMode.MonetDark
+                monet -> ColorSchemeMode.MonetLight
+                darkMode -> ColorSchemeMode.Dark
+                else -> ColorSchemeMode.Light
+            },
+            keyColor = if (monet) seed else null,
         )
     }
     val view = LocalView.current

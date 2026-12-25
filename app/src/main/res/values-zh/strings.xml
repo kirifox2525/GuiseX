@@ -105,9 +105,9 @@
     <string name="settings_theme_light">浅色</string>
     <string name="settings_theme_dark">深色</string>
     <string name="settings_dynamic_color">莫奈取色</string>
-    <string name="settings_dynamic_color_summary">根据系统壁纸自动生成主题配色</string>
+    <string name="settings_dynamic_color_summary">关闭时使用 Miuix 默认配色；开启后根据自定义颜色生成莫奈配色</string>
     <string name="settings_custom_theme_color">主题色</string>
-    <string name="settings_custom_theme_color_summary">关闭莫奈取色时使用</string>
+    <string name="settings_custom_theme_color_summary">开启莫奈取色时使用</string>
     <string name="settings_choose_theme_color">选择主题色</string>
     <string name="settings_predictive_back">预测性返回</string>
     <string name="settings_predictive_back_summary">滑动返回时预览上一页</string>
