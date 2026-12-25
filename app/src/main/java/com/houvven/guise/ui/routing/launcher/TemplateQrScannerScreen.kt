@@ -17,9 +17,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Image
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -41,6 +38,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.houvven.guise.R
 import com.houvven.guise.db.TemplateTransfer
 import com.houvven.guise.ui.GlobalSnackbarHost
+import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuiseTopBar
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.routing.LauncherState
@@ -177,7 +175,7 @@ internal fun TemplateQrScannerScreen() {
             GuiseTopBar(
                 title = stringResource(R.string.scan_qr_code),
                 navigationIcon = {
-                    TopBarButton(Icons.AutoMirrored.Filled.ArrowBack, onClick = { navController.popBackStack() })
+                    TopBarButton(GuiseIcons.Back, onClick = { navController.popBackStack() })
                 },
             )
         },
@@ -216,7 +214,7 @@ internal fun TemplateQrScannerScreen() {
                     )
                 }
                 Button(onClick = { imageLauncher.launch("image/*") }) {
-                    Icon(Icons.Default.Image, contentDescription = null)
+                    Icon(GuiseIcons.Image, contentDescription = null)
                     Text(stringResource(R.string.choose_qr_image), modifier = Modifier.padding(start = 8.dp))
                 }
             }

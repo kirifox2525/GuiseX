@@ -1,14 +1,11 @@
 package com.houvven.guise.ui.routing.editor
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Save
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import com.houvven.guise.db.Template
 import com.houvven.guise.ui.components.SaveEditTemplate
+import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuiseTopBar
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.routing.LocalNavController
@@ -36,12 +33,12 @@ fun EditTemplateScreen(template: Template) {
         GuiseTopBar(
             title = template.name,
             navigationIcon = {
-                TopBarButton(Icons.AutoMirrored.Filled.ArrowBack, onClick = { navHostController.popBackStack() })
+                TopBarButton(GuiseIcons.Back, onClick = { navHostController.popBackStack() })
             },
             actions = {
-                TopBarButton(Icons.Default.Delete, onClick = { moduleConfigManager.clear() })
+                TopBarButton(GuiseIcons.Delete, onClick = { moduleConfigManager.clear() })
                 TopBarButton(
-                    icon = Icons.Default.Save,
+                    icon = GuiseIcons.Save,
                     enabled = hasParameterChanges,
                     onClick = { isSaveRequest.value = true },
                 )

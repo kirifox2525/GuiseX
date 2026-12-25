@@ -1,6 +1,5 @@
 package com.houvven.guise.ui.routing.launcher
 
-import android.graphics.Bitmap
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -16,25 +15,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.Gavel
-import androidx.compose.material.icons.filled.HistoryEdu
-import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.LightMode
-import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.Payments
-import androidx.compose.material.icons.filled.Person
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,27 +27,19 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.houvven.guise.BuildConfig
 import com.houvven.guise.R
-import com.houvven.guise.constant.DonatePays
-import com.houvven.guise.module.ktx.toBitmap
 import com.houvven.guise.ui.LauncherIconController
-import com.houvven.guise.ui.components.miuix.ActionButton
-import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.LocalSceneBackdrop
 import com.houvven.guise.ui.components.miuix.PreferenceRow
 import com.houvven.guise.ui.components.miuix.UiSpacing
-import com.houvven.guise.ui.components.simplify.SimplifyImage
+import com.houvven.guise.ui.routing.LocalNavController
+import com.houvven.guise.ui.routing.NavRoutingTypes
 import com.houvven.guise.ui.theme.ThemeMode
 import com.houvven.guise.ui.theme.customThemeColor
 import com.houvven.guise.ui.theme.dynamicColor
@@ -73,11 +49,7 @@ import com.houvven.guise.ui.theme.setDynamicColor
 import com.houvven.guise.ui.theme.setPredictiveBack
 import com.houvven.guise.ui.theme.setThemeMode
 import com.houvven.guise.ui.theme.themeMode
-import com.houvven.guise.update.AppUpdateManager
-import com.houvven.guise.util.android.IntentUtils
-import top.yukonga.miuix.kmp.basic.Button
 import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
 import top.yukonga.miuix.kmp.basic.HsvHueSlider
 import top.yukonga.miuix.kmp.basic.HsvSaturationSlider
 import top.yukonga.miuix.kmp.basic.HsvValueSlider
@@ -92,30 +64,14 @@ import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 import top.yukonga.miuix.kmp.glass.GlassDropdownPreference
 import top.yukonga.miuix.kmp.preference.SwitchPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowBottomSheet
-
-@Composable
-private fun LinkSettingItem(icon: ImageVector, title: String, summary: String, url: String) {
-    PreferenceRow(
-        headlineContent = { Text(title) },
-        supportingContent = {
-            Text(summary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        },
-        leadingContent = { Icon(icon, contentDescription = null) },
-        trailingContent = {
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-        },
-        modifier = Modifier.clickable { IntentUtils.openBrowser(url) },
-    )
-}
 
 @Composable
 private fun ThemeModeSetting() {
     val modes = listOf(ThemeMode.SYSTEM, ThemeMode.LIGHT, ThemeMode.DARK)
     val icon = when (themeMode.value) {
-        ThemeMode.SYSTEM -> Icons.Default.Settings
-        ThemeMode.LIGHT -> Icons.Default.LightMode
-        ThemeMode.DARK -> Icons.Default.DarkMode
+        ThemeMode.SYSTEM -> GuiseIcons.Settings
+        ThemeMode.LIGHT -> GuiseIcons.LightMode
+        ThemeMode.DARK -> GuiseIcons.DarkMode
     }
     GlassDropdownPreference(
         title = stringResource(R.string.settings_app_style),
@@ -135,10 +91,7 @@ private fun ThemeModeSetting() {
 @Composable
 internal fun SettingScreen() {
     val context = LocalContext.current
-    val receiptCode = remember { mutableStateOf<Bitmap?>(null) }
     val showColorDialog = remember { mutableStateOf(false) }
-    val showDonationDialog = remember { mutableStateOf(false) }
-    val showOpenSourceLicenses = remember { mutableStateOf(false) }
     var launcherIconHidden by remember {
         mutableStateOf(LauncherIconController.isHidden(context))
     }
@@ -151,7 +104,7 @@ internal fun SettingScreen() {
             SwitchPreference(
                 title = stringResource(R.string.settings_dynamic_color),
                 summary = stringResource(R.string.settings_dynamic_color_summary),
-                startAction = { Icon(Icons.Default.Palette, null) },
+                startAction = { Icon(GuiseIcons.Palette, null) },
                 checked = dynamicColor.value,
                 onCheckedChange = ::setDynamicColor,
             )
@@ -172,7 +125,7 @@ internal fun SettingScreen() {
                     },
                     trailingContent = {
                         Icon(
-                            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            GuiseIcons.Forward,
                             contentDescription = null,
                         )
                     },
@@ -183,84 +136,30 @@ internal fun SettingScreen() {
             SwitchPreference(
                 title = stringResource(R.string.settings_predictive_back),
                 summary = stringResource(R.string.settings_predictive_back_summary),
-                startAction = { Icon(Icons.AutoMirrored.Filled.ArrowBack, null) },
+                startAction = { Icon(GuiseIcons.Back, null) },
                 checked = predictiveBack.value,
                 onCheckedChange = ::setPredictiveBack,
             )
             SwitchPreference(
                 title = stringResource(R.string.settings_hide_launcher_icon),
                 summary = stringResource(R.string.settings_hide_launcher_icon_summary),
-                startAction = { Icon(Icons.Default.VisibilityOff, null) },
+                startAction = { Icon(GuiseIcons.Hide, null) },
                 checked = launcherIconHidden,
                 onCheckedChange = { launcherIconHidden = LauncherIconController.setHidden(context, it) },
             )
         }
 
-        SmallTitle(text = stringResource(R.string.settings_about))
+        Spacer(Modifier.height(UiSpacing.Gap))
         Card(Modifier.padding(horizontal = UiSpacing.Page).fillMaxWidth()) {
             PreferenceRow(
-                headlineContent = { Text(stringResource(R.string.settings_version)) },
-                supportingContent = {
-                    Text(BuildConfig.VERSION_NAME)
-                },
-                leadingContent = { Icon(Icons.Default.Info, contentDescription = null) },
-                trailingContent = {
-                    ActionButton(
-                        onClick = { AppUpdateManager.check(manual = true) },
-                        enabled = !AppUpdateManager.checking,
-                    ) {
-                        if (AppUpdateManager.checking) {
-                            CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                            Spacer(Modifier.width(8.dp))
-                        }
-                        Text(
-                            text = stringResource(R.string.update_check_action),
-                            style = MiuixTheme.textStyles.button,
-                        )
-                        if (AppUpdateManager.detectedUpdate != null) {
-                            Spacer(Modifier.width(6.dp))
-                            Box(
-                                Modifier
-                                    .size(7.dp)
-                                    .clip(CircleShape)
-                                    .background(MiuixTheme.colorScheme.error),
-                            )
-                        }
+                headlineContent = { Text(stringResource(R.string.settings_about)) },
+                leadingContent = { Icon(GuiseIcons.Info, null) },
+                trailingContent = { Icon(GuiseIcons.Forward, null) },
+                modifier = Modifier.clickable {
+                    LocalNavController.current.navigate(NavRoutingTypes.ABOUT.name) {
+                        launchSingleTop = true
                     }
                 },
-            )
-            PreferenceRow(
-                headlineContent = { Text(stringResource(R.string.maintainer_name)) },
-                supportingContent = { Text(stringResource(R.string.maintainer_description)) },
-                leadingContent = { Icon(Icons.Default.Person, contentDescription = null) },
-            )
-            PreferenceRow(
-                headlineContent = { Text(stringResource(R.string.original_author_name)) },
-                supportingContent = {
-                    Text(stringResource(R.string.original_author_entry_description))
-                },
-                leadingContent = { Icon(Icons.Default.HistoryEdu, contentDescription = null) },
-                trailingContent = {
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-                },
-                modifier = Modifier.clickable { showDonationDialog.value = true },
-            )
-            LinkSettingItem(
-                icon = Icons.Default.Code,
-                title = stringResource(R.string.settings_view_source_code),
-                summary = stringResource(R.string.settings_view_source_code_summary),
-                url = "https://github.com/daxiaamu/Guise_Reborn",
-            )
-            PreferenceRow(
-                headlineContent = { Text(stringResource(R.string.settings_open_source_licenses)) },
-                supportingContent = {
-                    Text(stringResource(R.string.settings_open_source_licenses_summary))
-                },
-                leadingContent = { Icon(Icons.Default.Gavel, contentDescription = null) },
-                trailingContent = {
-                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-                },
-                modifier = Modifier.clickable { showOpenSourceLicenses.value = true },
             )
         }
     }
@@ -283,64 +182,6 @@ internal fun SettingScreen() {
         }
     }
 
-    receiptCode.value?.let { bitmap ->
-        WindowBottomSheet(show = true, onDismissRequest = { receiptCode.value = null }) {
-            Spacer(modifier = Modifier.height(1.dp))
-            SimplifyImage(bitmap.asImageBitmap(), contentScale = ContentScale.Fit)
-        }
-    }
-    if (showDonationDialog.value) {
-        GuiseDialog(
-            onDismissRequest = { showDonationDialog.value = false },
-            icon = { Icon(Icons.Default.Payments, contentDescription = null) },
-            title = { Text(stringResource(R.string.original_author_name)) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
-                    Text(stringResource(R.string.maintainer_donation_notice))
-                    Text(stringResource(R.string.original_author_donation_description))
-                    Text(
-                        text = stringResource(R.string.donation_minors_warning),
-                        style = MiuixTheme.textStyles.button,
-                        color = MiuixTheme.colorScheme.error,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Text(
-                        text = stringResource(R.string.donation_nickname_note),
-                        style = MiuixTheme.textStyles.footnote1,
-                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
-                    )
-                    Button(
-                        onClick = {
-                            showDonationDialog.value = false
-                            receiptCode.value = DonatePays.ALIPAY.base64.toBitmap()
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(R.string.donate_alipay))
-                    }
-                    Button(
-                        onClick = {
-                            showDonationDialog.value = false
-                            receiptCode.value = DonatePays.WECHAT.base64.toBitmap()
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(R.string.donate_wechat))
-                    }
-                }
-            },
-            confirmButton = {
-                ActionButton(onClick = { showDonationDialog.value = false }) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            },
-        )
-    }
-    if (showOpenSourceLicenses.value) {
-        OpenSourceLicensesSheet {
-            showOpenSourceLicenses.value = false
-        }
-    }
     ThemeColorDialog(
         show = showColorDialog.value,
         initialColor = Color(customThemeColor.intValue),

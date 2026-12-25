@@ -15,7 +15,7 @@ android {
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
-        applicationId = namespace
+        applicationId = "com.kirifox.guisex"
         minSdk = 29
         targetSdk = 37
         val versionConfig = getVersionConfig()
@@ -129,7 +129,6 @@ dependencies {
     androidTestImplementation(composeBom)
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
-    implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.compose.foundation:foundation")
     listOf("miuix-ui", "miuix-glass", "miuix-blur", "miuix-preference", "miuix-icons-symbol").forEach { artifact ->
         implementation("top.yukonga.miuix.kmp:$artifact:0.9.5-rc06") {

@@ -14,11 +14,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -47,6 +42,7 @@ import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.CheckOption
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuiseTopBar
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
@@ -283,7 +279,7 @@ fun EnableTemplateScreen(template: Template) {
                             onValueChange = { searchQuery = it },
                             label = stringResource(R.string.search_placeholder),
                             useLabelAsPlaceholder = true,
-                            leadingIcon = { SimplifyIcon(Icons.Default.Search) },
+                            leadingIcon = { SimplifyIcon(GuiseIcons.Search) },
                             singleLine = true,
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -295,14 +291,14 @@ fun EnableTemplateScreen(template: Template) {
                     }
                 },
                 navigationIcon = {
-                    TopBarButton(Icons.AutoMirrored.Filled.ArrowBack, onClick = {
+                    TopBarButton(GuiseIcons.Back, onClick = {
                         applySelectionChanges()
                         // 模拟系统返回键
                         LocalNavController.current.popBackStack()
                     })
                 },
                 actions = {
-                    TopBarButton(if (searching) Icons.Default.Close else Icons.Default.Search, onClick = {
+                    TopBarButton(if (searching) GuiseIcons.Close else GuiseIcons.Search, onClick = {
                         if (searching) {
                             searching = false
                             searchQuery = ""
@@ -311,7 +307,7 @@ fun EnableTemplateScreen(template: Template) {
                         }
                     })
                     GlassActionMenu(
-                        icon = Icons.Default.Menu,
+                        icon = GuiseIcons.Options,
                         description = stringResource(R.string.action_template),
                         collapseOnSelection = false,
                         items = listOf(

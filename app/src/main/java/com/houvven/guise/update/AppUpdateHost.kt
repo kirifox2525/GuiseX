@@ -9,8 +9,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -24,12 +22,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.houvven.guise.BuildConfig
+import com.houvven.guise.ui.appVersionLabel
 import com.houvven.guise.ContextAmbient
 import com.houvven.guise.R
 import com.houvven.guise.ui.GlobalSnackbarHost
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.GuiseIcons
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -77,7 +76,7 @@ object AppUpdateManager {
                     GlobalSnackbarHost.showByDismissPrevious(
                         ContextAmbient.current.getString(
                             R.string.update_already_latest,
-                            BuildConfig.VERSION_NAME,
+                            appVersionLabel,
                         ),
                     )
                 }
@@ -200,7 +199,7 @@ fun AppUpdateHost() {
     }
     GuiseDialog(
         onDismissRequest = AppUpdateManager::dismiss,
-        icon = { Icon(Icons.Default.SystemUpdate, contentDescription = null) },
+        icon = { Icon(GuiseIcons.Update, contentDescription = null) },
         title = { Text(stringResource(R.string.update_available_title, info.versionName)) },
         text = {
             Column(

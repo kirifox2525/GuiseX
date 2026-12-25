@@ -16,10 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.DoNotDisturbOnTotalSilence
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -48,6 +44,7 @@ import com.houvven.guise.db.Template
 import com.houvven.guise.db.TemplateTransfer
 import com.houvven.guise.ui.GlobalSnackbarHost
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
+import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuiseMenu
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.simplify.SimplifyDropdownMenuItem
@@ -113,7 +110,7 @@ private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Mod
             val modifier = Modifier.size(24.dp)
             if (exclusiveIcon == null) {
                 SimplifyImage(
-                    Icons.Default.DoNotDisturbOnTotalSilence,
+                    GuiseIcons.Unavailable,
                     modifier = modifier,
                 )
             } else {
@@ -319,7 +316,7 @@ internal fun TemplateScreen() {
             title = stringResource(R.string.action_template),
             actions = {
                 GlassActionMenu(
-                    icon = Icons.Default.MoreVert,
+                    icon = GuiseIcons.More,
                     description = stringResource(R.string.action_template),
                     items = listOf(
                         DropdownItem(text = stringResource(R.string.import_data), onClick = {
@@ -349,7 +346,7 @@ internal fun TemplateScreen() {
             onClick = { navController.navigate(NavRoutingTypes.ADD_TEMPLATE.name) },
             containerColor = MiuixTheme.colorScheme.primary,
         ) {
-            SimplifyIcon(Icons.Default.Add)
+            SimplifyIcon(GuiseIcons.Add)
         }
     }
 

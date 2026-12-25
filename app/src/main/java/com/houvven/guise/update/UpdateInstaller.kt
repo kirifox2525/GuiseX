@@ -8,6 +8,7 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -27,6 +28,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.lifecycleScope
 import com.houvven.guise.R
+import com.houvven.guise.ui.MainActivity
 import com.houvven.guise.ui.theme.GuiseTheme
 import java.io.File
 import java.io.FileInputStream
@@ -272,7 +274,7 @@ object UpdateInstaller {
                 check(expectedSize <= 0L || cachedApk.length() == expectedSize)
 
                 val source = shellQuote(cachedApk.absolutePath)
-                val component = shellQuote("${context.packageName}/.ui.MainActivity")
+                val component = shellQuote(ComponentName(context, MainActivity::class.java).flattenToString())
                 val command = buildString {
                     append("cat $source | ")
                     append("pm install -S ${cachedApk.length()} -r >/dev/null 2>&1; ")

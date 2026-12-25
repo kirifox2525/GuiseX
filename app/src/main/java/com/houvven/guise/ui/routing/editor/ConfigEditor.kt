@@ -18,8 +18,6 @@ import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.twotone.Casino
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -44,6 +42,7 @@ import com.houvven.guise.module.preset.PresetRepository
 import com.houvven.guise.module.preset.TimeZonePresetRepository
 import com.houvven.guise.ui.components.SearchBox
 import com.houvven.guise.ui.components.miuix.FilterOption
+import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.util.android.Randoms
 import com.houvven.guise.xposed.config.ModuleConfig
@@ -78,7 +77,7 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
         validate = validate,
         secondaryAction = randomGenerator?.let { generate ->
             InputFieldAction(
-                icon = Icons.TwoTone.Casino,
+                icon = GuiseIcons.Randomize,
                 contentDescription = stringResource(R.string.one_click_random),
                 onClick = { setValue(generate()) },
             )

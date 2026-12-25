@@ -19,13 +19,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.ExpandLess
-import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.Save
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -47,7 +40,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.houvven.guise.BuildConfig
+import com.houvven.guise.ui.appVersionLabel
 import com.houvven.guise.ContextAmbient
 import com.houvven.guise.R
 import com.houvven.guise.log.RuntimeLog
@@ -56,6 +49,7 @@ import com.houvven.guise.ui.GlobalSnackbarHost
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.FilterOption
 import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
@@ -128,12 +122,12 @@ internal fun LogScreen() {
                 title = stringResource(R.string.action_log),
                 actions = {
                     TopBarButton(
-                        icon = Icons.Outlined.Delete,
+                        icon = GuiseIcons.Delete,
                         onClick = { confirmClear = true },
                         enabled = logs.isNotEmpty(),
                     )
                     TopBarButton(
-                        icon = Icons.Outlined.Save,
+                        icon = GuiseIcons.Save,
                         onClick = {
                             val snapshot = logs.toList()
                             scope.launch {
@@ -189,7 +183,7 @@ internal fun LogScreen() {
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = UiSpacing.Page),
-                    leadingIcon = { SimplifyIcon(Icons.Outlined.Search) },
+                    leadingIcon = { SimplifyIcon(GuiseIcons.Search) },
                     label = stringResource(R.string.log_search_hint),
                     useLabelAsPlaceholder = true,
                     singleLine = true,
@@ -336,7 +330,7 @@ private fun LogEmptyState(hasLogs: Boolean, modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
         ) {
             SimplifyIcon(
-                imageVector = Icons.Outlined.Description,
+                imageVector = GuiseIcons.Document,
                 modifier = Modifier.size(40.dp),
                 tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
@@ -441,9 +435,9 @@ private fun RuntimeLogCard(log: RuntimeLog, modifier: Modifier) {
                     )
                     SimplifyIcon(
                         imageVector = if (expanded) {
-                            Icons.Outlined.ExpandLess
+                            GuiseIcons.ExpandLess
                         } else {
-                            Icons.Outlined.ExpandMore
+                            GuiseIcons.ExpandMore
                         },
                         tint = MiuixTheme.colorScheme.primary,
                     )
@@ -469,12 +463,11 @@ private fun RuntimeLogCard(log: RuntimeLog, modifier: Modifier) {
 private fun buildDiagnosticLog(context: android.content.Context, logs: List<RuntimeLog>): String {
     val service = ContextAmbient.xposedService
     val packageManager = context.packageManager
-    val appPackage = packageManager.getPackageInfo(context.packageName, 0)
     val formatter = SimpleDateFormat("yyyy-MM-dd HH:mm:ss.SSS Z", Locale.ROOT)
     return buildString {
         appendLine("Guise runtime diagnostic log")
         appendLine("Generated: ${formatter.format(Date())}")
-        appendLine("Guise: ${BuildConfig.VERSION_NAME} (${appPackage.longVersionCode})")
+        appendLine("Guise: $appVersionLabel")
         appendLine(
             "Android: ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}); " +
                 "${Build.MANUFACTURER} ${Build.MODEL}"

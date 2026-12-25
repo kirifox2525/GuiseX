@@ -8,10 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.twotone.List
-import androidx.compose.material.icons.twotone.Casino
-import androidx.compose.material.icons.twotone.Delete
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.remember
@@ -27,6 +23,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.houvven.guise.R
+import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Icon
@@ -181,7 +178,7 @@ internal fun InputBox(
     ) {
         FieldActions {
             if (state.value.isNotBlank()) FieldIconButton(
-                Icons.TwoTone.Delete,
+                GuiseIcons.Delete,
                 stringResource(R.string.delete),
                 tint = MiuixTheme.colorScheme.primary,
             ) {
@@ -199,7 +196,7 @@ internal fun OperateInputBox(
     supportingText: String? = null,
     showOperateIcon: Boolean = true,
     validate: (String) -> Boolean = { true },
-    operateIcon: ImageVector = Icons.AutoMirrored.TwoTone.List,
+    operateIcon: ImageVector = GuiseIcons.Presets,
     operateContentDescription: String = stringResource(R.string.choose_preset),
     secondaryAction: InputFieldAction? = null,
     clickable: () -> Unit,
@@ -240,7 +237,7 @@ internal fun OperateInputBox(
             }
             if (state.value.isNotBlank()) {
                 FieldIconButton(
-                    Icons.TwoTone.Delete,
+                    GuiseIcons.Delete,
                     stringResource(R.string.delete),
                     tint = MiuixTheme.colorScheme.primary,
                 ) {
@@ -264,7 +261,7 @@ internal fun RandomInputBox(
         label = label,
         supportingText = supportingText,
         validate = validate,
-        operateIcon = Icons.TwoTone.Casino,
+        operateIcon = GuiseIcons.Randomize,
         operateContentDescription = stringResource(R.string.one_click_random),
         clickable = { state.value = randomGenerator() }
     )

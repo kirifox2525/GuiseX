@@ -11,10 +11,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Code
-import androidx.compose.material.icons.filled.Description
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.PreferenceRow
 import com.houvven.guise.util.android.IntentUtils
 import top.yukonga.miuix.kmp.basic.Icon
@@ -50,7 +47,7 @@ private val openSourceProjects = listOf(
         licenseUrl = "https://github.com/daxiaamu/Guise_Reborn/blob/main/LICENSE",
     ),
     OpenSourceProject(
-        name = "AndroidX / Jetpack Compose / Material Icons",
+        name = "AndroidX / Jetpack Compose",
         role = R.string.open_source_role_dependency,
         license = "Apache License 2.0",
         projectUrl = "https://github.com/androidx/androidx",
@@ -150,10 +147,10 @@ internal fun OpenSourceLicensesSheet(onDismiss: () -> Unit) {
                     supportingContent = {
                         Text("${stringResource(project.role)} · ${project.license}")
                     },
-                    leadingContent = { Icon(Icons.Default.Code, contentDescription = null) },
+                    leadingContent = { Icon(GuiseIcons.SourceCode, contentDescription = null) },
                     trailingContent = {
                         Icon(
-                            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            GuiseIcons.Forward,
                             contentDescription = null,
                         )
                     },
@@ -166,7 +163,7 @@ internal fun OpenSourceLicensesSheet(onDismiss: () -> Unit) {
     selectedProject?.let { project ->
         GuiseDialog(
             onDismissRequest = { selectedProject = null },
-            icon = { Icon(Icons.Default.Description, contentDescription = null) },
+            icon = { Icon(GuiseIcons.Document, contentDescription = null) },
             title = { Text(project.name) },
             text = {
                 Column {

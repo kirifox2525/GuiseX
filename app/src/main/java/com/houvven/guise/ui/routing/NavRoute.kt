@@ -23,6 +23,7 @@ import androidx.navigation.compose.rememberNavController
 import com.houvven.guise.db.Template
 import com.houvven.guise.ui.routing.editor.AddTemplateScreen
 import com.houvven.guise.ui.routing.editor.EditTemplateScreen
+import com.houvven.guise.ui.routing.launcher.AboutScreen
 import com.houvven.guise.ui.routing.launcher.LauncherRoute
 import com.houvven.guise.ui.routing.launcher.TemplateQrScannerScreen
 import com.houvven.guise.ui.routing.template.EnableTemplateScreen
@@ -150,6 +151,10 @@ fun NavigationRoute() {
         },
     ) {
         composable(NavRoutingTypes.LAUNCHER.name) { LauncherRoute() }
+
+        composable(NavRoutingTypes.ABOUT.name) {
+            AboutScreen(onBack = { navController.popBackStack() })
+        }
 
         composable(NavRoutingTypes.ADD_TEMPLATE.name) { AddTemplateScreen() }
 

@@ -2,8 +2,6 @@ package com.houvven.guise.ui.components
 
 import android.graphics.Bitmap
 import android.util.LruCache
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Android
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -14,6 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
+import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.simplify.SimplifyImage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -64,7 +63,7 @@ fun AppIcon(
         )
     } else {
         Icon(
-            imageVector = Icons.Default.Android,
+            imageVector = GuiseIcons.AppPlaceholder,
             contentDescription = null,
             modifier = modifier,
             tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,

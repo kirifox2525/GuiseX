@@ -329,7 +329,7 @@ sdk.dir=D\:\\AndroidSDK
 应用内可在“设置 → 开放源代码许可”查看项目、数据来源和许可证，并打开项目主页或许可证原文：
 
 - [Guise Reborn](https://github.com/daxiaamu/Guise_Reborn)：[GNU GPL v3.0 or later](LICENSE)。
-- [AndroidX / Jetpack Compose / Material Icons](https://github.com/androidx/androidx)：[Apache License 2.0](https://source.android.com/docs/setup/about/licenses)。
+- [AndroidX / Jetpack Compose](https://github.com/androidx/androidx)：[Apache License 2.0](https://source.android.com/docs/setup/about/licenses)。
 - [Miuix](https://github.com/compose-miuix-ui/miuix)：[Apache License 2.0](https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE)。
 - [Kotlin / kotlinx.coroutines / kotlinx.serialization](https://github.com/JetBrains/kotlin)：[Apache License 2.0](https://github.com/JetBrains/kotlin/blob/master/license/LICENSE.txt)。
 - [libxposed API / service](https://github.com/libxposed)：[Apache License 2.0](https://github.com/libxposed/api/blob/master/LICENSE)。

@@ -14,10 +14,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Menu
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -46,6 +42,7 @@ import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.components.AppIcon
 import com.houvven.guise.ui.components.miuix.CheckOption
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
+import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
@@ -217,7 +214,7 @@ fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
                     onValueChange = { query = it },
                     label = stringResource(R.string.search_placeholder),
                     useLabelAsPlaceholder = true,
-                    leadingIcon = { SimplifyIcon(Icons.Default.Search) },
+                    leadingIcon = { SimplifyIcon(GuiseIcons.Search) },
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
@@ -235,7 +232,7 @@ fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
         }
         val actions = @Composable {
             TopBarButton(
-                icon = if (searching) Icons.Default.Close else Icons.Default.Search,
+                icon = if (searching) GuiseIcons.Close else GuiseIcons.Search,
                 onClick = if (searching) cancelSearch else ({ searching = true }),
             )
             fun toggle(label: String, key: String, state: MutableState<Boolean>) =
@@ -245,7 +242,7 @@ fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
                 })
 
             GlassActionMenu(
-                icon = Icons.Default.Menu,
+                icon = GuiseIcons.Options,
                 description = stringResource(R.string.action_deploy),
                 collapseOnSelection = false,
                 items = AppSortTypes.entries.map { sort ->

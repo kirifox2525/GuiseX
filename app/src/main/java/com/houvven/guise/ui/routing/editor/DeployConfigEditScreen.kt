@@ -12,11 +12,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.Save
-import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
@@ -41,6 +36,7 @@ import com.houvven.guise.ui.components.SaveTemplate
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuiseTopBar
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.routing.PREDICTIVE_BACK_BACKGROUND_MIN_ALPHA
@@ -227,16 +223,16 @@ fun DeployConfigEditScreen(
                 GuiseTopBar(
                     title = name,
                     navigationIcon = {
-                        TopBarButton(Icons.AutoMirrored.Filled.ArrowBack, onClick = ::requestExit)
+                        TopBarButton(GuiseIcons.Back, onClick = ::requestExit)
                     },
                     actions = {
-                        TopBarButton(Icons.Outlined.Delete, onClick = {
+                        TopBarButton(GuiseIcons.Delete, onClick = {
                             moduleConfigManager.clear()
                             GlobalSnackbarHost.showByDismissPrevious(resetPendingMessage)
                         })
 
                         TopBarButton(
-                            icon = Icons.Outlined.Save,
+                            icon = GuiseIcons.Save,
                             onClick = {
                                 saveChanges()
                                 GlobalSnackbarHost.showSuccess()
@@ -245,7 +241,7 @@ fun DeployConfigEditScreen(
                         )
 
                         GlassActionMenu(
-                            icon = Icons.Rounded.MoreVert,
+                            icon = GuiseIcons.More,
                             description = stringResource(R.string.action_deploy),
                             items = listOf(
                                 DropdownItem(text = stringResource(R.string.one_click_random), onClick = {
