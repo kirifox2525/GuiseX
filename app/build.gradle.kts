@@ -9,7 +9,9 @@ plugins {
 
 android {
     namespace = "com.houvven.guise"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
@@ -127,11 +129,13 @@ dependencies {
     androidTestImplementation(composeBom)
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
-    implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material:material-icons-extended")
-    implementation("androidx.compose.material3:material3")
-    implementation("com.mikepenz:multiplatform-markdown-renderer-m3:0.41.0")
-    implementation("com.materialkolor:material-kolor:4.1.1")
+    implementation("androidx.compose.foundation:foundation")
+    implementation("top.yukonga.miuix.kmp:miuix-ui:0.9.5-rc06") {
+        // Miuix 0.9.5's Android UI does not use the optional M3 window-size helper.
+        exclude(group = "org.jetbrains.compose.material3", module = "material3-window-size-class")
+    }
+    implementation("org.commonmark:commonmark:0.26.0")
 
     implementation("androidx.navigation:navigation-compose:2.10.0-alpha06")
 
@@ -139,7 +143,6 @@ dependencies {
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-    debugImplementation("androidx.compose.ui:ui-tooling")
     debugImplementation("androidx.compose.ui:ui-test-manifest")
 }
 

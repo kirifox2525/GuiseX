@@ -1,9 +1,9 @@
 package com.houvven.guise.ui.components.simplify
 
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.RadioButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
+import com.houvven.guise.ui.components.miuix.CheckOption
+import top.yukonga.miuix.kmp.basic.RadioButton
 
 @Composable
 fun <T> SimplifyRadioButton(value: T, state: MutableState<T>) {
@@ -12,5 +12,5 @@ fun <T> SimplifyRadioButton(value: T, state: MutableState<T>) {
 
 @Composable
 fun SimplifyCheckBox(state: MutableState<Boolean>) {
-    Checkbox(state.value, { state.value = !state.value })
+    CheckOption(state.value, { state.value = !state.value })
 }

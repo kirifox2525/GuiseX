@@ -1,9 +1,6 @@
 package com.houvven.guise.ui.components.simplify
 
-
 import androidx.compose.foundation.Image
-import androidx.compose.material3.Icon
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -16,7 +13,8 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
-
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.theme.LocalContentColor
 
 @Composable
 fun SimplifyIcon(
@@ -27,7 +25,6 @@ fun SimplifyIcon(
     Icon(painter, null, modifier, tint)
 }
 
-
 @Composable
 fun SimplifyIcon(
     imageVector: ImageVector,
@@ -36,7 +33,6 @@ fun SimplifyIcon(
 ) {
     Icon(imageVector, null, modifier, tint)
 }
-
 
 @Composable
 fun SimplifyIcon(

@@ -18,8 +18,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -35,23 +35,6 @@ import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
-import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Slider
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -65,18 +48,21 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.BuildConfig
 import com.houvven.guise.R
 import com.houvven.guise.constant.DonatePays
 import com.houvven.guise.module.ktx.toBitmap
 import com.houvven.guise.ui.LauncherIconController
+import com.houvven.guise.ui.components.miuix.ActionButton
+import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.PreferenceRow
 import com.houvven.guise.ui.components.simplify.SimplifyImage
 import com.houvven.guise.ui.theme.ThemeMode
 import com.houvven.guise.ui.theme.customThemeColor
@@ -90,20 +76,24 @@ import com.houvven.guise.ui.theme.themeMode
 import com.houvven.guise.update.AppUpdateManager
 import com.houvven.guise.util.android.IntentUtils
 import kotlin.math.roundToInt
-
-@Composable
-private fun Title(text: String, topPadding: Dp = 30.dp) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.titleSmall,
-        color = MaterialTheme.colorScheme.primary,
-        modifier = Modifier.padding(start = 20.dp, top = topPadding),
-    )
-}
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Slider
+import top.yukonga.miuix.kmp.basic.SmallTitle
+import top.yukonga.miuix.kmp.basic.Switch
+import top.yukonga.miuix.kmp.basic.TabRow
+import top.yukonga.miuix.kmp.basic.TabRowDefaults
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.window.WindowBottomSheet
 
 @Composable
 private fun LinkSettingItem(icon: ImageVector, title: String, summary: String, url: String) {
-    ListItem(
+    PreferenceRow(
         headlineContent = { Text(title) },
         supportingContent = {
             Text(summary, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -116,11 +106,10 @@ private fun LinkSettingItem(icon: ImageVector, title: String, summary: String, u
     )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ThemeModeSetting() {
     Column(Modifier.fillMaxWidth()) {
-        ListItem(
+        PreferenceRow(
             headlineContent = { Text(stringResource(R.string.settings_app_style)) },
             supportingContent = { Text(stringResource(R.string.settings_app_style_summary)) },
             leadingContent = {
@@ -134,42 +123,24 @@ private fun ThemeModeSetting() {
                 )
             },
         )
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(start = 56.dp, end = 16.dp, bottom = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            listOf(
-                ThemeMode.SYSTEM to stringResource(R.string.settings_theme_system),
-                ThemeMode.LIGHT to stringResource(R.string.settings_theme_light),
-                ThemeMode.DARK to stringResource(R.string.settings_theme_dark),
-            ).forEach { (mode, label) ->
-                val selected = themeMode.value == mode
-                OutlinedButton(
-                    onClick = { setThemeMode(mode) },
-                    modifier = Modifier.weight(1f),
-                    colors = ButtonDefaults.outlinedButtonColors(
-                        containerColor = if (selected) {
-                            MaterialTheme.colorScheme.primaryContainer
-                        } else {
-                            Color.Transparent
-                        },
-                        contentColor = if (selected) {
-                            MaterialTheme.colorScheme.onPrimaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.onSurface
-                        },
-                    ),
-                ) {
-                    Text(label)
-                }
-            }
-        }
+        val modes = listOf(ThemeMode.SYSTEM, ThemeMode.LIGHT, ThemeMode.DARK)
+        TabRow(
+            colors = TabRowDefaults.tabRowColors(
+                selectedBackgroundColor = MiuixTheme.colorScheme.primary,
+                selectedContentColor = MiuixTheme.colorScheme.onPrimary,
+            ),
+            tabs = listOf(
+                stringResource(R.string.settings_theme_system),
+                stringResource(R.string.settings_theme_light),
+                stringResource(R.string.settings_theme_dark),
+            ),
+            selectedTabIndex = modes.indexOf(themeMode.value),
+            onTabSelected = { setThemeMode(modes[it]) },
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 12.dp),
+        )
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun SettingScreen() {
     val context = LocalContext.current
@@ -183,153 +154,160 @@ internal fun SettingScreen() {
 
     @Composable
     fun content() {
-        Title(text = stringResource(R.string.settings_appearance))
-        ThemeModeSetting()
-        ListItem(
-            headlineContent = { Text(stringResource(R.string.settings_dynamic_color)) },
-            supportingContent = { Text(stringResource(R.string.settings_dynamic_color_summary)) },
-            leadingContent = { Icon(Icons.Default.Palette, contentDescription = null) },
-            trailingContent = {
-                Switch(
-                    checked = dynamicColor.value,
-                    onCheckedChange = ::setDynamicColor,
+        SmallTitle(text = stringResource(R.string.settings_appearance))
+        Card(Modifier.padding(horizontal = 16.dp).fillMaxWidth()) {
+            ThemeModeSetting()
+            PreferenceRow(
+                headlineContent = { Text(stringResource(R.string.settings_dynamic_color)) },
+                supportingContent = { Text(stringResource(R.string.settings_dynamic_color_summary)) },
+                leadingContent = { Icon(Icons.Default.Palette, contentDescription = null) },
+                trailingContent = {
+                    Switch(
+                        checked = dynamicColor.value,
+                        onCheckedChange = ::setDynamicColor,
+                    )
+                },
+                modifier = Modifier.clickable { setDynamicColor(!dynamicColor.value) },
+            )
+            AnimatedVisibility(visible = !dynamicColor.value) {
+                PreferenceRow(
+                    headlineContent = { Text(stringResource(R.string.settings_custom_theme_color)) },
+                    supportingContent = {
+                        Text(stringResource(R.string.settings_custom_theme_color_summary))
+                    },
+                    leadingContent = {
+                        Box(
+                            Modifier
+                                .size(32.dp)
+                                .clip(CircleShape)
+                                .background(Color(customThemeColor.intValue))
+                                .border(1.dp, MiuixTheme.colorScheme.outline, CircleShape)
+                        )
+                    },
+                    trailingContent = {
+                        Icon(
+                            Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                            contentDescription = null,
+                        )
+                    },
+                    modifier = Modifier.clickable { showColorDialog.value = true },
                 )
-            },
-            modifier = Modifier.clickable { setDynamicColor(!dynamicColor.value) },
-        )
-        AnimatedVisibility(visible = !dynamicColor.value) {
-            ListItem(
-                headlineContent = { Text(stringResource(R.string.settings_custom_theme_color)) },
+            }
+
+            PreferenceRow(
+                headlineContent = { Text(stringResource(R.string.settings_predictive_back)) },
                 supportingContent = {
-                    Text(stringResource(R.string.settings_custom_theme_color_summary))
+                    Text(stringResource(R.string.settings_predictive_back_summary))
                 },
                 leadingContent = {
-                    Box(
-                        Modifier
-                            .size(32.dp)
-                            .clip(CircleShape)
-                            .background(Color(customThemeColor.intValue))
-                            .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
-                    )
+                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
                 },
                 trailingContent = {
-                    Icon(
-                        Icons.AutoMirrored.Filled.KeyboardArrowRight,
-                        contentDescription = null,
+                    Switch(
+                        checked = predictiveBack.value,
+                        onCheckedChange = ::setPredictiveBack,
                     )
                 },
-                modifier = Modifier.clickable { showColorDialog.value = true },
+                modifier = Modifier.clickable { setPredictiveBack(!predictiveBack.value) },
+            )
+            PreferenceRow(
+                headlineContent = { Text(stringResource(R.string.settings_hide_launcher_icon)) },
+                supportingContent = {
+                    Text(stringResource(R.string.settings_hide_launcher_icon_summary))
+                },
+                leadingContent = {
+                    Icon(Icons.Default.VisibilityOff, contentDescription = null)
+                },
+                trailingContent = {
+                    Switch(
+                        checked = launcherIconHidden,
+                        onCheckedChange = null,
+                    )
+                },
+                modifier = Modifier.clickable {
+                    launcherIconHidden = LauncherIconController.setHidden(
+                        context,
+                        !launcherIconHidden,
+                    )
+                },
             )
         }
 
-        ListItem(
-            headlineContent = { Text(stringResource(R.string.settings_predictive_back)) },
-            supportingContent = {
-                Text(stringResource(R.string.settings_predictive_back_summary))
-            },
-            leadingContent = {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = null)
-            },
-            trailingContent = {
-                Switch(
-                    checked = predictiveBack.value,
-                    onCheckedChange = ::setPredictiveBack,
-                )
-            },
-            modifier = Modifier.clickable { setPredictiveBack(!predictiveBack.value) },
-        )
-        ListItem(
-            headlineContent = { Text(stringResource(R.string.settings_hide_launcher_icon)) },
-            supportingContent = {
-                Text(stringResource(R.string.settings_hide_launcher_icon_summary))
-            },
-            leadingContent = {
-                Icon(Icons.Default.VisibilityOff, contentDescription = null)
-            },
-            trailingContent = {
-                Switch(
-                    checked = launcherIconHidden,
-                    onCheckedChange = null,
-                )
-            },
-            modifier = Modifier.clickable {
-                launcherIconHidden = LauncherIconController.setHidden(
-                    context,
-                    !launcherIconHidden,
-                )
-            },
-        )
-
-        HorizontalDivider(Modifier.padding(horizontal = 16.dp))
-        Title(text = stringResource(R.string.settings_about))
-        ListItem(
-            headlineContent = { Text(stringResource(R.string.settings_version)) },
-            supportingContent = {
-                Text(BuildConfig.VERSION_NAME)
-            },
-            leadingContent = { Icon(Icons.Default.Info, contentDescription = null) },
-            trailingContent = {
-                TextButton(
-                    onClick = { AppUpdateManager.check(manual = true) },
-                    enabled = !AppUpdateManager.checking,
-                ) {
-                    if (AppUpdateManager.checking) {
-                        CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                        Spacer(Modifier.width(8.dp))
-                    }
-                    Text(
-                        text = stringResource(R.string.update_check_action),
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                    if (AppUpdateManager.detectedUpdate != null) {
-                        Spacer(Modifier.width(6.dp))
-                        Box(
-                            Modifier
-                                .size(7.dp)
-                                .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.error),
+        SmallTitle(text = stringResource(R.string.settings_about))
+        Card(Modifier.padding(horizontal = 16.dp).fillMaxWidth()) {
+            PreferenceRow(
+                headlineContent = { Text(stringResource(R.string.settings_version)) },
+                supportingContent = {
+                    Text(BuildConfig.VERSION_NAME)
+                },
+                leadingContent = { Icon(Icons.Default.Info, contentDescription = null) },
+                trailingContent = {
+                    ActionButton(
+                        onClick = { AppUpdateManager.check(manual = true) },
+                        enabled = !AppUpdateManager.checking,
+                    ) {
+                        if (AppUpdateManager.checking) {
+                            CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                            Spacer(Modifier.width(8.dp))
+                        }
+                        Text(
+                            text = stringResource(R.string.update_check_action),
+                            style = MiuixTheme.textStyles.button,
                         )
+                        if (AppUpdateManager.detectedUpdate != null) {
+                            Spacer(Modifier.width(6.dp))
+                            Box(
+                                Modifier
+                                    .size(7.dp)
+                                    .clip(CircleShape)
+                                    .background(MiuixTheme.colorScheme.error),
+                            )
+                        }
                     }
-                }
-            },
-        )
-        ListItem(
-            headlineContent = { Text(stringResource(R.string.maintainer_name)) },
-            supportingContent = { Text(stringResource(R.string.maintainer_description)) },
-            leadingContent = { Icon(Icons.Default.Person, contentDescription = null) },
-        )
-        ListItem(
-            headlineContent = { Text(stringResource(R.string.original_author_name)) },
-            supportingContent = {
-                Text(stringResource(R.string.original_author_entry_description))
-            },
-            leadingContent = { Icon(Icons.Default.HistoryEdu, contentDescription = null) },
-            trailingContent = {
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-            },
-            modifier = Modifier.clickable { showDonationDialog.value = true },
-        )
-        LinkSettingItem(
-            icon = Icons.Default.Code,
-            title = stringResource(R.string.settings_view_source_code),
-            summary = stringResource(R.string.settings_view_source_code_summary),
-            url = "https://github.com/daxiaamu/Guise_Reborn",
-        )
-        ListItem(
-            headlineContent = { Text(stringResource(R.string.settings_open_source_licenses)) },
-            supportingContent = {
-                Text(stringResource(R.string.settings_open_source_licenses_summary))
-            },
-            leadingContent = { Icon(Icons.Default.Gavel, contentDescription = null) },
-            trailingContent = {
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
-            },
-            modifier = Modifier.clickable { showOpenSourceLicenses.value = true },
-        )
+                },
+            )
+            PreferenceRow(
+                headlineContent = { Text(stringResource(R.string.maintainer_name)) },
+                supportingContent = { Text(stringResource(R.string.maintainer_description)) },
+                leadingContent = { Icon(Icons.Default.Person, contentDescription = null) },
+            )
+            PreferenceRow(
+                headlineContent = { Text(stringResource(R.string.original_author_name)) },
+                supportingContent = {
+                    Text(stringResource(R.string.original_author_entry_description))
+                },
+                leadingContent = { Icon(Icons.Default.HistoryEdu, contentDescription = null) },
+                trailingContent = {
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                },
+                modifier = Modifier.clickable { showDonationDialog.value = true },
+            )
+            LinkSettingItem(
+                icon = Icons.Default.Code,
+                title = stringResource(R.string.settings_view_source_code),
+                summary = stringResource(R.string.settings_view_source_code_summary),
+                url = "https://github.com/daxiaamu/Guise_Reborn",
+            )
+            PreferenceRow(
+                headlineContent = { Text(stringResource(R.string.settings_open_source_licenses)) },
+                supportingContent = {
+                    Text(stringResource(R.string.settings_open_source_licenses_summary))
+                },
+                leadingContent = { Icon(Icons.Default.Gavel, contentDescription = null) },
+                trailingContent = {
+                    Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
+                },
+                modifier = Modifier.clickable { showOpenSourceLicenses.value = true },
+            )
+        }
     }
 
+    val scrollBehavior = MiuixScrollBehavior()
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.action_setting)) }) },
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
+        topBar = {
+            LauncherTopBar(title = stringResource(R.string.action_setting), scrollBehavior = scrollBehavior)
+        },
     ) { padding ->
         Column(
             modifier = Modifier
@@ -343,13 +321,13 @@ internal fun SettingScreen() {
     }
 
     receiptCode.value?.let { bitmap ->
-        ModalBottomSheet(onDismissRequest = { receiptCode.value = null }) {
+        WindowBottomSheet(show = true, onDismissRequest = { receiptCode.value = null }) {
             Spacer(modifier = Modifier.height(1.dp))
             SimplifyImage(bitmap.asImageBitmap(), contentScale = ContentScale.Fit)
         }
     }
     if (showDonationDialog.value) {
-        AlertDialog(
+        GuiseDialog(
             onDismissRequest = { showDonationDialog.value = false },
             icon = { Icon(Icons.Default.Payments, contentDescription = null) },
             title = { Text(stringResource(R.string.original_author_name)) },
@@ -359,16 +337,16 @@ internal fun SettingScreen() {
                     Text(stringResource(R.string.original_author_donation_description))
                     Text(
                         text = stringResource(R.string.donation_minors_warning),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.error,
+                        style = MiuixTheme.textStyles.button,
+                        color = MiuixTheme.colorScheme.error,
                         fontWeight = FontWeight.Bold,
                     )
                     Text(
                         text = stringResource(R.string.donation_nickname_note),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MiuixTheme.textStyles.footnote1,
+                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     )
-                    FilledTonalButton(
+                    Button(
                         onClick = {
                             showDonationDialog.value = false
                             receiptCode.value = DonatePays.ALIPAY.base64.toBitmap()
@@ -377,7 +355,7 @@ internal fun SettingScreen() {
                     ) {
                         Text(stringResource(R.string.donate_alipay))
                     }
-                    FilledTonalButton(
+                    Button(
                         onClick = {
                             showDonationDialog.value = false
                             receiptCode.value = DonatePays.WECHAT.base64.toBitmap()
@@ -389,7 +367,7 @@ internal fun SettingScreen() {
                 }
             },
             confirmButton = {
-                TextButton(onClick = { showDonationDialog.value = false }) {
+                ActionButton(onClick = { showDonationDialog.value = false }) {
                     Text(stringResource(android.R.string.cancel))
                 }
             },
@@ -430,7 +408,7 @@ private fun ThemeColorDialog(
         Color(0xFFC2410C),
         Color(0xFFB3261E),
     )
-    AlertDialog(
+    GuiseDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.settings_choose_theme_color)) },
         text = {
@@ -441,7 +419,7 @@ private fun ThemeColorDialog(
                         .height(72.dp)
                         .clip(RoundedCornerShape(16.dp))
                         .background(color)
-                        .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(16.dp))
+                        .border(1.dp, MiuixTheme.colorScheme.outline, RoundedCornerShape(16.dp))
                 )
                 ThemeColorSlider(stringResource(R.string.color_red), red) { red = it }
                 ThemeColorSlider(stringResource(R.string.color_green), green) { green = it }
@@ -457,7 +435,7 @@ private fun ThemeColorDialog(
                                 .size(36.dp)
                                 .clip(CircleShape)
                                 .background(preset)
-                                .border(1.dp, MaterialTheme.colorScheme.outline, CircleShape)
+                                .border(1.dp, MiuixTheme.colorScheme.outline, CircleShape)
                                 .clickable {
                                     red = preset.red
                                     green = preset.green
@@ -468,9 +446,9 @@ private fun ThemeColorDialog(
                 }
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
+        dismissButton = { ActionButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) } },
         confirmButton = {
-            TextButton(onClick = { onConfirm(color) }) { Text(stringResource(R.string.confirm)) }
+            ActionButton(onClick = { onConfirm(color) }) { Text(stringResource(R.string.confirm)) }
         },
     )
 }
@@ -483,7 +461,7 @@ private fun ThemeColorSlider(label: String, value: Float, onValueChange: (Float)
         Text(
             "${(value * 255).roundToInt()}",
             modifier = Modifier.width(36.dp),
-            style = MaterialTheme.typography.bodySmall,
+            style = MiuixTheme.textStyles.footnote1,
         )
     }
 }

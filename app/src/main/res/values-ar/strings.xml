@@ -216,4 +216,6 @@
     <string name="bundled_template_force_screenshots_summary">السماح بلقطات الشاشة حتى عندما يمنعها التطبيق المستهدف</string>
     <string name="template_badge_common">عام</string>
     <string name="template_badge_exclusive">مخصص</string>
+    <string name="nav_to_side">نقل التنقل إلى الجانب</string>
+    <string name="nav_to_top">نقل التنقل إلى الأعلى</string>
 </resources>

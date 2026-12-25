@@ -1,18 +1,11 @@
 package com.houvven.guise.ui.components
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
@@ -26,10 +19,15 @@ import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
 import com.houvven.guise.db.Template
 import com.houvven.guise.ui.GlobalSnackbarHost
+import com.houvven.guise.ui.components.miuix.ActionButton
+import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.xposed.config.ModuleConfig
+import top.yukonga.miuix.kmp.basic.TabRow
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextField
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun TemplateTypeSelector(
     type: Int,
@@ -39,36 +37,14 @@ private fun TemplateTypeSelector(
         Template.Type.COMMON to stringResource(R.string.template_type_common),
         Template.Type.EXCLUSIVE to stringResource(R.string.template_type_app),
     )
-    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-        options.forEachIndexed { index, (value, label) ->
-            val isExclusive = value == Template.Type.EXCLUSIVE
-            val activeContainerColor = if (isExclusive) {
-                MaterialTheme.colorScheme.tertiary
-            } else {
-                MaterialTheme.colorScheme.primary
-            }
-            val activeContentColor = if (isExclusive) {
-                MaterialTheme.colorScheme.onTertiary
-            } else {
-                MaterialTheme.colorScheme.onPrimary
-            }
-            SegmentedButton(
-                selected = type == value,
-                onClick = { onTypeChanged(value) },
-                shape = SegmentedButtonDefaults.itemShape(index, options.size),
-                colors = SegmentedButtonDefaults.colors(
-                    activeContainerColor = activeContainerColor,
-                    activeContentColor = activeContentColor,
-                    activeBorderColor = activeContainerColor,
-                ),
-                icon = {},
-                label = { Text(label) },
-            )
-        }
-    }
+    TabRow(
+        tabs = options.map { it.second },
+        selectedTabIndex = options.indexOfFirst { it.first == type }.coerceAtLeast(0),
+        onTabSelected = { onTypeChanged(options[it].first) },
+        modifier = Modifier.fillMaxWidth(),
+    )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SaveTemplate(
     dialogState: MutableState<Boolean>,
@@ -84,60 +60,57 @@ fun SaveTemplate(
     var nameError by remember { mutableStateOf(false) }
     var packageName by remember { mutableStateOf(moduleConfig.packageName) }
 
-    AlertDialog(
+    GuiseDialog(
         onDismissRequest = { dialogState.value = false },
         title = {
             Text(
                 text = stringResource(R.string.save_template),
-                style = MaterialTheme.typography.titleMedium
+                style = MiuixTheme.textStyles.subtitle
             )
         },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 TemplateTypeSelector(type = type, onTypeChanged = { type = it })
                 if (type == Template.Type.EXCLUSIVE && moduleConfig.packageName.isBlank()) {
-                    OutlinedTextField(
+                    TextField(
                         value = packageName,
                         onValueChange = { packageName = it },
                         singleLine = true,
-                        label = { Text(stringResource(R.string.package_name)) },
-                        shape = RoundedCornerShape(10.dp)
+                        label = stringResource(R.string.package_name),
+                        cornerRadius = 12.dp
                     )
                 }
-                OutlinedTextField(
+                TextField(
                     value = name,
                     onValueChange = {
                         name = it
                         if (nameError && name.isNotBlank()) nameError = false
                     },
                     singleLine = true,
-                    label = { Text(stringResource(R.string.name)) },
-                    shape = RoundedCornerShape(10.dp),
-                    isError = nameError,
-                    supportingText = {
-                        if (nameError) {
-                            Text(
-                                text = stringResource(R.string.template_name_required),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.error
-                            )
-                        }
-                    }
+                    label = stringResource(R.string.name),
+                    cornerRadius = 12.dp,
                 )
-                OutlinedTextField(
+                if (nameError) {
+                    Text(
+                        text = stringResource(R.string.template_name_required),
+                        style = MiuixTheme.textStyles.footnote1,
+                        color = MiuixTheme.colorScheme.error
+                    )
+                }
+                TextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text(stringResource(R.string.description)) },
+                    label = stringResource(R.string.description),
                     modifier = Modifier.height(150.dp),
-                    shape = RoundedCornerShape(10.dp)
+                    cornerRadius = 12.dp
                 )
             }
         },
         confirmButton = {
-            TextButton(onClick = {
+            ActionButton(onClick = {
                 if (name.isBlank()) {
                     nameError = true
-                    return@TextButton
+                    return@ActionButton
                 }
                 Template(
                     name = name,
@@ -157,15 +130,13 @@ fun SaveTemplate(
             }
         },
         dismissButton = {
-            TextButton(onClick = {
+            ActionButton(onClick = {
                 dialogState.value = false
             }) { Text(stringResource(R.string.cancel)) }
         }
     )
 }
 
-
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SaveEditTemplate(
     dialogState: MutableState<Boolean>,
@@ -183,60 +154,57 @@ fun SaveEditTemplate(
     var nameError by remember { mutableStateOf(false) }
     var packageName by remember { mutableStateOf(template.packageName ?: "") }
 
-    AlertDialog(
+    GuiseDialog(
         onDismissRequest = { dialogState.value = false },
         title = {
             Text(
                 text = stringResource(R.string.save_template),
-                style = MaterialTheme.typography.titleMedium
+                style = MiuixTheme.textStyles.subtitle
             )
         },
         text = {
-            Column {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 TemplateTypeSelector(type = type, onTypeChanged = { type = it })
                 if (type == Template.Type.EXCLUSIVE && template.packageName.isNullOrBlank()) {
-                    OutlinedTextField(
+                    TextField(
                         value = packageName,
                         onValueChange = { packageName = it },
                         singleLine = true,
-                        label = { Text(stringResource(R.string.package_name)) },
-                        shape = RoundedCornerShape(10.dp)
+                        label = stringResource(R.string.package_name),
+                        cornerRadius = 12.dp
                     )
                 }
-                OutlinedTextField(
+                TextField(
                     value = name,
                     onValueChange = {
                         name = it
                         if (nameError && name.isNotBlank()) nameError = false
                     },
                     singleLine = true,
-                    label = { Text(stringResource(R.string.name)) },
-                    shape = RoundedCornerShape(10.dp),
-                    isError = nameError,
-                    supportingText = {
-                        if (nameError) {
-                            Text(
-                                text = stringResource(R.string.template_name_required),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.error
-                            )
-                        }
-                    }
+                    label = stringResource(R.string.name),
+                    cornerRadius = 12.dp,
                 )
-                OutlinedTextField(
+                if (nameError) {
+                    Text(
+                        text = stringResource(R.string.template_name_required),
+                        style = MiuixTheme.textStyles.footnote1,
+                        color = MiuixTheme.colorScheme.error
+                    )
+                }
+                TextField(
                     value = description,
                     onValueChange = { description = it },
-                    label = { Text(stringResource(R.string.description)) },
+                    label = stringResource(R.string.description),
                     modifier = Modifier.height(150.dp),
-                    shape = RoundedCornerShape(10.dp)
+                    cornerRadius = 12.dp
                 )
             }
         },
         confirmButton = {
-            TextButton(onClick = {
+            ActionButton(onClick = {
                 if (name.isBlank()) {
                     nameError = true
-                    return@TextButton
+                    return@ActionButton
                 }
                 prepareConfigForSave()
                 LauncherState.updateTemplate(template.also {
@@ -256,7 +224,7 @@ fun SaveEditTemplate(
             }
         },
         dismissButton = {
-            TextButton(onClick = {
+            ActionButton(onClick = {
                 dialogState.value = false
             }) { Text(stringResource(R.string.cancel)) }
         }

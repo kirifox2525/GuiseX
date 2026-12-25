@@ -20,22 +20,6 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Checkbox
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -45,8 +29,8 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -60,6 +44,11 @@ import com.houvven.guise.db.Template
 import com.houvven.guise.module.apps.AppInfo
 import com.houvven.guise.module.apps.AppInfoProvider
 import com.houvven.guise.ui.components.AppIcon
+import com.houvven.guise.ui.components.miuix.ActionButton
+import com.houvven.guise.ui.components.miuix.CheckOption
+import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.GuiseMenu
+import com.houvven.guise.ui.components.miuix.MenuEntry
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.ui.routing.LocalNavController
@@ -70,6 +59,15 @@ import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.PullToRefresh
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.SmallTopAppBar
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextField
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private data class TemplateSelectionSnapshot(
     val apps: List<AppInfo>,
@@ -78,7 +76,6 @@ private data class TemplateSelectionSnapshot(
     val templateNamesBySignature: Map<String, String>,
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EnableTemplateScreen(template: Template) {
 
@@ -225,15 +222,15 @@ fun EnableTemplateScreen(template: Template) {
     fun AppCard(appInfo: AppInfo) {
         val selected = selects.containsKey(appInfo.packageName)
         val containerColor = if (selected) {
-            MaterialTheme.colorScheme.surfaceVariant
+            MiuixTheme.colorScheme.surfaceVariant
         } else {
             Color.Transparent
         }
 
-        OutlinedCard(
+        Card(
             modifier = Modifier.fillMaxWidth(),
             onClick = { toggleSelection(appInfo) },
-            colors = CardDefaults.outlinedCardColors(containerColor = containerColor),
+            colors = CardDefaults.defaultColors(color = containerColor),
         ) {
             Row(
                 modifier = Modifier
@@ -249,7 +246,7 @@ fun EnableTemplateScreen(template: Template) {
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = appInfo.label,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MiuixTheme.textStyles.body1,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -260,13 +257,13 @@ fun EnableTemplateScreen(template: Template) {
                     }
                     Text(
                         text = details,
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.62f),
+                        style = MiuixTheme.textStyles.footnote2,
+                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary.copy(alpha = 0.62f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                Checkbox(
+                CheckOption(
                     checked = selected,
                     onCheckedChange = { toggleSelection(appInfo) },
                     modifier = Modifier.size(36.dp),
@@ -277,33 +274,24 @@ fun EnableTemplateScreen(template: Template) {
 
     Scaffold(
         topBar = {
-            TopAppBar(
-                title = {
+            SmallTopAppBar(
+                title = if (searching) "" else template.name,
+                bottomContent = {
                     if (searching) {
                         val focusRequester = remember { FocusRequester() }
-                        OutlinedTextField(
+                        TextField(
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
-                            placeholder = { Text(stringResource(R.string.search_placeholder)) },
+                            label = stringResource(R.string.search_placeholder),
+                            useLabelAsPlaceholder = true,
                             leadingIcon = { SimplifyIcon(Icons.Default.Search) },
                             singleLine = true,
-                            colors = OutlinedTextFieldDefaults.colors(
-                                focusedBorderColor = Color.Transparent,
-                                unfocusedBorderColor = Color.Transparent,
-                            ),
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .focusRequester(focusRequester),
-                            textStyle = MaterialTheme.typography.bodyLarge,
+                            textStyle = MiuixTheme.textStyles.body1,
                         )
                         LaunchedEffect(searching) { focusRequester.requestFocus() }
-                    } else {
-                        Text(
-                            text = template.name,
-                            style = MaterialTheme.typography.titleMedium,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
                     }
                 },
                 navigationIcon = {
@@ -330,25 +318,25 @@ fun EnableTemplateScreen(template: Template) {
                         IconButton(onClick = { displayMenu = true }) {
                             SimplifyIcon(Icons.Default.Menu)
                         }
-                        DropdownMenu(
-                            expanded = displayMenu,
+                        GuiseMenu(
+                            show = displayMenu,
                             onDismissRequest = { displayMenu = false },
                         ) {
-                            DropdownMenuItem(
+                            MenuEntry(
                                 text = { Text(stringResource(R.string.display_system_apps)) },
                                 onClick = { displaySystemApps = !displaySystemApps },
                                 leadingIcon = {
-                                    Checkbox(
+                                    CheckOption(
                                         checked = displaySystemApps,
                                         onCheckedChange = null,
                                     )
                                 },
                             )
-                            DropdownMenuItem(
+                            MenuEntry(
                                 text = { Text(stringResource(R.string.also_search_for_package)) },
                                 onClick = { searchByPackageName = !searchByPackageName },
                                 leadingIcon = {
-                                    Checkbox(
+                                    CheckOption(
                                         checked = searchByPackageName,
                                         onCheckedChange = null,
                                     )
@@ -360,7 +348,7 @@ fun EnableTemplateScreen(template: Template) {
             )
         }
     ) {
-        PullToRefreshBox(
+        PullToRefresh(
             isRefreshing = refreshing,
             onRefresh = ::refreshInstalledApps,
             modifier = Modifier
@@ -386,7 +374,7 @@ fun EnableTemplateScreen(template: Template) {
                 ?.parameterSignature()
                 ?.let(templateNamesBySignature::get)
                 ?: stringResource(R.string.template_custom_configuration)
-            AlertDialog(
+            GuiseDialog(
                 onDismissRequest = { pendingReplacement = null },
                 title = { Text(stringResource(R.string.template_replace_title)) },
                 text = {
@@ -399,7 +387,7 @@ fun EnableTemplateScreen(template: Template) {
                     )
                 },
                 confirmButton = {
-                    TextButton(onClick = {
+                    ActionButton(onClick = {
                         approvedReplacements[appInfo.packageName] = Unit
                         selects[appInfo.packageName] = Unit
                         pendingReplacement = null
@@ -408,7 +396,7 @@ fun EnableTemplateScreen(template: Template) {
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = { pendingReplacement = null }) {
+                    ActionButton(onClick = { pendingReplacement = null }) {
                         Text(stringResource(R.string.cancel))
                     }
                 },

@@ -207,4 +207,6 @@
     <string name="bundled_template_force_screenshots_summary">対象アプリが禁止していてもスクリーンショットを許可します</string>
     <string name="template_badge_common">共通</string>
     <string name="template_badge_exclusive">専用</string>
+    <string name="nav_to_side">サイドナビゲーションに切り替え</string>
+    <string name="nav_to_top">上部ナビゲーションに切り替え</string>
 </resources>

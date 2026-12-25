@@ -17,8 +17,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Description
@@ -26,19 +26,6 @@ import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LinearProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -49,6 +36,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -56,24 +44,36 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.houvven.guise.BuildConfig
 import com.houvven.guise.ContextAmbient
 import com.houvven.guise.R
 import com.houvven.guise.log.RuntimeLog
 import com.houvven.guise.log.RuntimeLogStore
 import com.houvven.guise.ui.GlobalSnackbarHost
+import com.houvven.guise.ui.components.miuix.ActionButton
+import com.houvven.guise.ui.components.miuix.FilterOption
+import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.utils.saveFileToDownloadDir
 import com.houvven.ktx_xposed.logger.XposedLogger
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.LinearProgressIndicator
+import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Surface
+import top.yukonga.miuix.kmp.basic.Switch
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextField
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private enum class LogFilter {
     ALL,
@@ -82,7 +82,6 @@ private enum class LogFilter {
     DEBUG,
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun LogScreen() {
     val context = LocalContext.current
@@ -119,10 +118,13 @@ internal fun LogScreen() {
         }
     }
 
+    val scrollBehavior = MiuixScrollBehavior()
     Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(R.string.action_log)) },
+            LauncherTopBar(
+                scrollBehavior = scrollBehavior,
+                title = stringResource(R.string.action_log),
                 actions = {
                     IconButton(
                         onClick = { confirmClear = true },
@@ -182,14 +184,15 @@ internal fun LogScreen() {
             )
 
             if (logs.isNotEmpty()) {
-                OutlinedTextField(
+                TextField(
                     value = query,
                     onValueChange = { query = it },
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = 16.dp),
                     leadingIcon = { SimplifyIcon(Icons.Outlined.Search) },
-                    placeholder = { Text(stringResource(R.string.log_search_hint)) },
+                    label = stringResource(R.string.log_search_hint),
+                    useLabelAsPlaceholder = true,
                     singleLine = true,
                 )
                 LazyRow(
@@ -241,7 +244,7 @@ internal fun LogScreen() {
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     items(visibleLogs, key = RuntimeLog::id) { log ->
-                        RuntimeLogCard(log)
+                        RuntimeLogCard(log, Modifier.animateItem())
                     }
                 }
             }
@@ -249,17 +252,17 @@ internal fun LogScreen() {
     }
 
     if (confirmClear) {
-        AlertDialog(
+        GuiseDialog(
             onDismissRequest = { confirmClear = false },
             title = { Text(stringResource(R.string.clear_logs_title)) },
             text = { Text(stringResource(R.string.clear_logs_message)) },
             dismissButton = {
-                TextButton(onClick = { confirmClear = false }) {
+                ActionButton(onClick = { confirmClear = false }) {
                     Text(stringResource(android.R.string.cancel))
                 }
             },
             confirmButton = {
-                TextButton(onClick = {
+                ActionButton(onClick = {
                     confirmClear = false
                     RuntimeLogStore.clear()
                 }) {
@@ -280,7 +283,7 @@ private fun DetailedLoggingControl(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 16.dp, vertical = 8.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer,
+        color = MiuixTheme.colorScheme.surfaceContainer,
         shape = RoundedCornerShape(16.dp),
     ) {
         Row(
@@ -292,7 +295,7 @@ private fun DetailedLoggingControl(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.detailed_logging),
-                    style = MaterialTheme.typography.titleMedium,
+                    style = MiuixTheme.textStyles.subtitle,
                 )
                 Text(
                     text = stringResource(
@@ -302,8 +305,8 @@ private fun DetailedLoggingControl(
                             R.string.detailed_logging_unavailable
                         }
                     ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MiuixTheme.textStyles.footnote1,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
             }
             Switch(
@@ -317,7 +320,7 @@ private fun DetailedLoggingControl(
 
 @Composable
 private fun LogFilterChip(selected: Boolean, text: String, onClick: () -> Unit) {
-    FilterChip(
+    FilterOption(
         selected = selected,
         onClick = onClick,
         label = { Text(text) },
@@ -335,19 +338,19 @@ private fun LogEmptyState(hasLogs: Boolean, modifier: Modifier = Modifier) {
             SimplifyIcon(
                 imageVector = Icons.Outlined.Description,
                 modifier = Modifier.size(40.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
             Text(
                 text = stringResource(
                     if (hasLogs) R.string.no_matching_logs else R.string.no_logs_found
                 ),
-                style = MaterialTheme.typography.titleMedium,
+                style = MiuixTheme.textStyles.subtitle,
             )
             if (!hasLogs) {
                 Text(
                     text = stringResource(R.string.runtime_log_recording_notice),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MiuixTheme.textStyles.body2,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     textAlign = TextAlign.Center,
                 )
             }
@@ -356,14 +359,14 @@ private fun LogEmptyState(hasLogs: Boolean, modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun RuntimeLogCard(log: RuntimeLog) {
+private fun RuntimeLogCard(log: RuntimeLog, modifier: Modifier) {
     var expanded by rememberSaveable(log.id) { mutableStateOf(false) }
     val hasDetails = log.stackTrace.isNotBlank()
     val timeFormatter = remember { SimpleDateFormat("MM-dd HH:mm:ss.SSS", Locale.getDefault()) }
     val levelColor = when (log.level) {
-        XposedLogger.Level.ERROR -> MaterialTheme.colorScheme.error
-        XposedLogger.Level.DEBUG -> MaterialTheme.colorScheme.primary
-        else -> MaterialTheme.colorScheme.tertiary
+        XposedLogger.Level.ERROR -> MiuixTheme.colorScheme.error
+        XposedLogger.Level.DEBUG -> MiuixTheme.colorScheme.primary
+        else -> MiuixTheme.colorScheme.tertiaryContainer
     }
     val levelLabel = when (log.level) {
         XposedLogger.Level.ERROR -> stringResource(R.string.log_filter_error)
@@ -372,8 +375,8 @@ private fun RuntimeLogCard(log: RuntimeLog) {
     }
 
     Surface(
-        modifier = Modifier.fillMaxWidth(),
-        color = MaterialTheme.colorScheme.surfaceContainerLow,
+        modifier = modifier.fillMaxWidth(),
+        color = MiuixTheme.colorScheme.surfaceContainer,
         shape = RoundedCornerShape(14.dp),
     ) {
         Column(modifier = Modifier.padding(14.dp)) {
@@ -381,15 +384,15 @@ private fun RuntimeLogCard(log: RuntimeLog) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = log.packageName,
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MiuixTheme.textStyles.body1,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     if (log.processName != log.packageName) {
                         Text(
                             text = log.processName,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            style = MiuixTheme.textStyles.footnote2,
+                            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
@@ -403,21 +406,21 @@ private fun RuntimeLogCard(log: RuntimeLog) {
                     Text(
                         text = levelLabel,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
-                        style = MaterialTheme.typography.labelSmall,
+                        style = MiuixTheme.textStyles.footnote2,
                     )
                 }
             }
             Spacer(Modifier.height(6.dp))
             Text(
                 text = "${timeFormatter.format(Date(log.timestamp))} · ${log.category}",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MiuixTheme.textStyles.footnote2,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
             Spacer(Modifier.height(6.dp))
             SelectionContainer {
                 Text(
                     text = log.message,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MiuixTheme.textStyles.body2,
                 )
             }
             if (hasDetails) {
@@ -433,8 +436,8 @@ private fun RuntimeLogCard(log: RuntimeLog) {
                         text = stringResource(
                             if (expanded) R.string.log_hide_details else R.string.log_show_details
                         ),
-                        color = MaterialTheme.colorScheme.primary,
-                        style = MaterialTheme.typography.labelMedium,
+                        color = MiuixTheme.colorScheme.primary,
+                        style = MiuixTheme.textStyles.footnote1,
                     )
                     SimplifyIcon(
                         imageVector = if (expanded) {
@@ -442,7 +445,7 @@ private fun RuntimeLogCard(log: RuntimeLog) {
                         } else {
                             Icons.Outlined.ExpandMore
                         },
-                        tint = MaterialTheme.colorScheme.primary,
+                        tint = MiuixTheme.colorScheme.primary,
                     )
                 }
             }
@@ -452,9 +455,9 @@ private fun RuntimeLogCard(log: RuntimeLog) {
                     SelectionContainer {
                         Text(
                             text = log.stackTrace,
-                            style = MaterialTheme.typography.bodySmall,
+                            style = MiuixTheme.textStyles.footnote1,
                             fontFamily = FontFamily.Monospace,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         )
                     }
                 }

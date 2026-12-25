@@ -18,13 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.twotone.Casino
-import androidx.compose.material3.ElevatedAssistChip
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -35,7 +28,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -48,15 +40,19 @@ import com.houvven.guise.module.preset.CarrierPresetRepository
 import com.houvven.guise.module.preset.PresetRepository
 import com.houvven.guise.module.preset.TimeZonePresetRepository
 import com.houvven.guise.ui.components.SearchBox
+import com.houvven.guise.ui.components.miuix.FilterOption
 import com.houvven.guise.util.android.Randoms
 import com.houvven.guise.xposed.config.ModuleConfig
 import com.houvven.guise.xposed.config.ModuleConfigState
 import kotlin.math.roundToInt
-
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Surface
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.window.WindowBottomSheet
 
 private val localSetValue = mutableStateOf({ _: String -> })
 private val localPreset = mutableStateOf(emptyList<PresetAdapter>())
-
 
 @Composable
 private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
@@ -90,7 +86,6 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
         },
     )
 
-
     val context = LocalContext.current
     val deviceCatalog by produceState<DeviceCatalog?>(null, context) {
         value = DeviceCatalogRepository.get(context)
@@ -117,7 +112,6 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
     val densitySummary = equivalentSmallestWidthDp?.let {
         stringResource(R.string.device_display_density_summary_with_dp, it)
     } ?: stringResource(R.string.device_display_density_summary)
-
 
     Title(text = stringResource(R.string.title_device_parameter), topPadding = 1.dp)
     PresetInputBox(
@@ -202,7 +196,6 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
         )
     }
 
-
     Title(text = stringResource(R.string.title_net_info))
     PresetInputBox(
         state = state.networkType,
@@ -212,7 +205,6 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
     InputBox(state.wifiSSID, stringResource(R.string.net_wifi_ssid))
     InputBox(state.wifiBSSID, stringResource(R.string.net_wifi_bssid))
     InputBox(state.wifiMacAddress, stringResource(R.string.net_wifi_mac))
-
 
     Title(text = stringResource(R.string.title_sim))
     PresetInputBox(
@@ -229,7 +221,6 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
     InputBox(state.simOperatorName, stringResource(R.string.net_sim_name))
     InputBox(state.simCountry, stringResource(R.string.net_sim_iso))
 
-
     Title(text = stringResource(R.string.title_unique_id))
     RandomInputBox(
         state = state.imei,
@@ -244,11 +235,9 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
         Randoms.randomAndroidId()
     }
 
-
     Title(text = stringResource(R.string.title_cell_location))
     InputBox(state.lac, stringResource(R.string.gsm_lac))
     InputBox(state.cid, stringResource(R.string.gsm_cid))
-
 
     Title(
         text = stringResource(R.string.title_location_info),
@@ -288,11 +277,9 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
         supportingText = stringResource(R.string.location_cell_fail_summary),
     )
 
-
     Title(text = stringResource(R.string.title_build_config))
     InputBox(state.versionCode, stringResource(R.string.build_config_version_code))
     InputBox(state.versionName, stringResource(R.string.build_config_version_name))
-
 
     Title(text = stringResource(R.string.title_other))
     RandomInputBox(
@@ -324,7 +311,6 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
         supportingText = stringResource(R.string.other_allow_force_screenshots_summary),
     )
 
-
     Title(text = stringResource(R.string.title_blank_pass))
     ContainerSwitch(state.passContacts, stringResource(R.string.pass_contacts))
     ContainerSwitch(state.passPhoto, stringResource(R.string.pass_photo))
@@ -336,13 +322,11 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
         supportingText = stringResource(R.string.pass_applications_summary),
     )
 
-
     // bottom blank 底部留白
     Spacer(modifier = Modifier.height(50.dp))
 }
 @Composable
 @OptIn(
-    ExperimentalMaterial3Api::class,
     ExperimentalFoundationApi::class
 )
 internal fun ConfigEditorView(
@@ -357,7 +341,7 @@ internal fun ConfigEditorView(
     }
 
     val content = @Composable {
-        Surface(color = MaterialTheme.colorScheme.surface) {
+        Surface(color = MiuixTheme.colorScheme.surface) {
             Column(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -375,7 +359,7 @@ internal fun ConfigEditorView(
                     contentPadding = PaddingValues(horizontal = 15.dp),
                 ) {
                     items(presets) {
-                        ElevatedAssistChip(
+                        FilterOption(
                             onClick = { localSetValue.value(it.value); showPresets = false },
                             label = { Row(Modifier.padding(vertical = 15.dp)) { Text(it.label) } },
                             modifier = Modifier.padding(horizontal = 5.dp, vertical = 4.dp)
@@ -392,7 +376,7 @@ internal fun ConfigEditorView(
             modifier = Modifier
                 .padding(top = it.calculateTopPadding())
                 .fillMaxSize(),
-            color = MaterialTheme.colorScheme.surface
+            color = MiuixTheme.colorScheme.surface
         ) {
             Column(
                 modifier = Modifier
@@ -406,7 +390,7 @@ internal fun ConfigEditorView(
     }
 
     if (showPresets) {
-        ModalBottomSheet(onDismissRequest = { showPresets = false }) { content() }
+        WindowBottomSheet(show = true, onDismissRequest = { showPresets = false }) { content() }
     }
 
 }

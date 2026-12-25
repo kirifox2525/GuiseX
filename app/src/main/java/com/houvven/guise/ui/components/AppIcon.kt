@@ -4,8 +4,6 @@ import android.graphics.Bitmap
 import android.util.LruCache
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Android
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -19,6 +17,8 @@ import androidx.core.graphics.drawable.toBitmap
 import com.houvven.guise.ui.components.simplify.SimplifyImage
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private object AppIconCache {
     private val cache = object : LruCache<String, Bitmap>(8 * 1024) {
@@ -67,7 +67,7 @@ fun AppIcon(
             imageVector = Icons.Default.Android,
             contentDescription = null,
             modifier = modifier,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            tint = MiuixTheme.colorScheme.onSurfaceVariantSummary,
         )
     }
 }

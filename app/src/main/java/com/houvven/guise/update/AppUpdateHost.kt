@@ -5,27 +5,21 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.SystemUpdate
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -34,12 +28,18 @@ import com.houvven.guise.BuildConfig
 import com.houvven.guise.ContextAmbient
 import com.houvven.guise.R
 import com.houvven.guise.ui.GlobalSnackbarHost
+import com.houvven.guise.ui.components.miuix.ActionButton
+import com.houvven.guise.ui.components.miuix.GuiseDialog
+import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.util.concurrent.atomic.AtomicBoolean
+import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 object AppUpdateManager {
     private val updater = AppUpdater()
@@ -198,7 +198,7 @@ fun AppUpdateHost() {
             }
         }
     }
-    AlertDialog(
+    GuiseDialog(
         onDismissRequest = AppUpdateManager::dismiss,
         icon = { Icon(Icons.Default.SystemUpdate, contentDescription = null) },
         title = { Text(stringResource(R.string.update_available_title, info.versionName)) },
@@ -212,17 +212,17 @@ fun AppUpdateHost() {
                 if (info.notes.isNotBlank()) {
                     Text(
                         stringResource(R.string.update_notes),
-                        style = MaterialTheme.typography.titleSmall,
+                        style = MiuixTheme.textStyles.body1,
                     )
                     UpdateNotesText(info.notes)
                 }
                 error?.let {
-                    Text(it, color = MaterialTheme.colorScheme.error)
+                    Text(it, color = MiuixTheme.colorScheme.error)
                 }
             }
         },
         confirmButton = {
-            TextButton(
+            ActionButton(
                 enabled = downloadId == null,
                 onClick = {
                     error = null
@@ -269,10 +269,10 @@ fun AppUpdateHost() {
         },
         dismissButton = {
             Row {
-                TextButton(onClick = { AppUpdateManager.ignore(info) }) {
+                ActionButton(onClick = { AppUpdateManager.ignore(info) }) {
                     Text(stringResource(R.string.update_ignore_version))
                 }
-                TextButton(onClick = AppUpdateManager::dismiss) {
+                ActionButton(onClick = AppUpdateManager::dismiss) {
                     Text(stringResource(R.string.update_later))
                 }
             }

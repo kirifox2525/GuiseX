@@ -1,6 +1,5 @@
 package com.houvven.guise.ui.routing.editor
 
-
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -9,17 +8,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.twotone.List
 import androidx.compose.material.icons.twotone.Casino
 import androidx.compose.material.icons.twotone.Delete
-import androidx.compose.material3.Card
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Switch
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.remember
@@ -35,7 +27,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.houvven.guise.R
-import com.houvven.guise.ui.components.ElevatedTextField
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.Switch
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextField
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private val FieldActionButtonSize = 32.dp
 private val FieldActionIconSize = 22.dp
@@ -51,8 +49,8 @@ internal fun Title(
         Text(
             text = text,
             modifier = Modifier.padding(top = topPadding, start = 25.dp, bottom = 5.dp),
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.primary,
+            style = MiuixTheme.textStyles.subtitle,
+            color = MiuixTheme.colorScheme.primary,
         )
     }
 }
@@ -65,7 +63,7 @@ internal fun Container(content: @Composable () -> Unit) {
         modifier = Modifier
             .padding(horizontal = 15.dp, vertical = 3.dp)
             .fillMaxSize(),
-        shape = RoundedCornerShape(15.dp)
+        cornerRadius = 16.dp
     ) {
         Row(
             modifier = Modifier
@@ -87,7 +85,7 @@ internal fun ContainerSwitch(
 ) {
     ConfigItem(supportingText) {
         Container {
-            Text(text = label, fontSize = 16.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(text = label, fontSize = 16.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
             Switch(checked = state.value, onCheckedChange = { state.value = it })
         }
     }
@@ -104,8 +102,8 @@ private fun ConfigItem(
             Text(
                 text = text,
                 modifier = Modifier.padding(start = 31.dp, top = 1.dp, end = 31.dp, bottom = 9.dp),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MiuixTheme.textStyles.footnote1,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
         }
     }
@@ -115,7 +113,7 @@ private fun ConfigItem(
 private fun FieldIconButton(
     icon: ImageVector,
     contentDescription: String,
-    tint: Color = MaterialTheme.colorScheme.primary,
+    tint: Color = MiuixTheme.colorScheme.primary,
     clickable: () -> Unit,
 ) {
     IconButton(onClick = clickable, modifier = Modifier.size(FieldActionButtonSize)) {
@@ -151,17 +149,16 @@ private fun BasicInputBox(
         .padding(horizontal = 15.dp, vertical = 3.dp)
         .fillMaxWidth()
     ConfigItem(supportingText) {
-        ElevatedTextField(
+        TextField(
             value = state.value,
             onValueChange = { state.value = if (validate(it)) it else state.value },
             modifier = modifier,
             singleLine = true,
-            label = { Text(text = label) },
+            label = label,
             trailingIcon = trailingIcon,
         )
     }
 }
-
 
 @Composable
 internal fun InputBox(
@@ -180,14 +177,13 @@ internal fun InputBox(
             if (state.value.isNotBlank()) FieldIconButton(
                 Icons.TwoTone.Delete,
                 stringResource(R.string.delete),
-                tint = MaterialTheme.colorScheme.primary,
+                tint = MiuixTheme.colorScheme.primary,
             ) {
                 state.value = ""
             }
         }
     }
 }
-
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -207,9 +203,9 @@ internal fun OperateInputBox(
     val initialValue = remember(state) { state.value }
     val hasConfiguredValueOrChange = state.value.isNotBlank() || state.value != initialValue
     val operateIconTint = if (hasConfiguredValueOrChange) {
-        MaterialTheme.colorScheme.primary
+        MiuixTheme.colorScheme.primary
     } else {
-        MaterialTheme.colorScheme.onSurfaceVariant
+        MiuixTheme.colorScheme.onSurfaceVariantSummary
     }
 
     fun runAction(action: () -> Unit) {
@@ -240,7 +236,7 @@ internal fun OperateInputBox(
                 FieldIconButton(
                     Icons.TwoTone.Delete,
                     stringResource(R.string.delete),
-                    tint = MaterialTheme.colorScheme.primary,
+                    tint = MiuixTheme.colorScheme.primary,
                 ) {
                     state.value = ""
                 }

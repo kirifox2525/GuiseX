@@ -4,11 +4,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Save
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -18,8 +13,9 @@ import com.houvven.guise.ui.components.SaveTemplate
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.routing.LocalNavController
 import com.houvven.guise.xposed.config.ModuleConfigManager
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AddTemplateScreen() {
     val navHostController = LocalNavController.current
@@ -33,13 +29,8 @@ fun AddTemplateScreen() {
     )
 
     ConfigEditorView(moduleConfigManager.state) {
-        TopAppBar(
-            title = {
-                Text(
-                    text = stringResource(R.string.add_template),
-                    style = MaterialTheme.typography.titleMedium
-                )
-            },
+        SmallTopAppBar(
+            title = stringResource(R.string.add_template),
             navigationIcon = {
                 IconButton(onClick = { navHostController.popBackStack() }) {
                     SimplifyIcon(Icons.AutoMirrored.Filled.ArrowBack)

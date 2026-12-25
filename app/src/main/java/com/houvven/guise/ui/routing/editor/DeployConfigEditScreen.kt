@@ -10,31 +10,22 @@ import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -47,6 +38,9 @@ import com.houvven.guise.R
 import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.GlobalSnackbarHost
 import com.houvven.guise.ui.components.SaveTemplate
+import com.houvven.guise.ui.components.miuix.ActionButton
+import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.GuiseMenu
 import com.houvven.guise.ui.components.simplify.SimplifyDropdownMenuItem
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.routing.PREDICTIVE_BACK_BACKGROUND_MIN_ALPHA
@@ -54,12 +48,17 @@ import com.houvven.guise.ui.theme.predictiveBack
 import com.houvven.guise.ui.utils.oneClickRandom
 import com.houvven.guise.xposed.config.ModuleConfig
 import com.houvven.guise.xposed.config.ModuleConfigManager
+import kotlin.math.abs
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.math.abs
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.SmallTopAppBar
+import top.yukonga.miuix.kmp.basic.Surface
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private enum class EditorExitDialog {
     NONE,
@@ -67,7 +66,6 @@ private enum class EditorExitDialog {
     APPLY_CHANGES,
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
 @Composable
 fun DeployConfigEditScreen(
@@ -201,7 +199,7 @@ fun DeployConfigEditScreen(
     SideEffect {
         onBackProgressChanged(backProgress, backFromRight)
     }
-    val scrimColor = MaterialTheme.colorScheme.scrim
+    val scrimColor = MiuixTheme.colorScheme.windowDimming
     Box(
         Modifier
             .fillMaxSize()
@@ -224,11 +222,11 @@ fun DeployConfigEditScreen(
                     translationX = backOffsetX.value
                     shadowElevation = 12.dp.toPx() * backProgress
                 },
-            color = MaterialTheme.colorScheme.surface,
+            color = MiuixTheme.colorScheme.surface,
         ) {
             ConfigEditorView(moduleConfigManager.state) {
-                TopAppBar(
-            title = { Text(name, style = MaterialTheme.typography.titleMedium) },
+                SmallTopAppBar(
+            title = name,
             navigationIcon = {
                 IconButton(onClick = ::requestExit) {
                     SimplifyIcon(Icons.AutoMirrored.Filled.ArrowBack)
@@ -251,8 +249,8 @@ fun DeployConfigEditScreen(
                 var expanded by remember { mutableStateOf(false) }
                 IconButton({ expanded = true }) {
                     SimplifyIcon(Icons.Rounded.MoreVert)
-                    DropdownMenu(
-                        expanded = expanded,
+                    GuiseMenu(
+                        show = expanded,
                         onDismissRequest = { expanded = false }
                     ) {
                         SimplifyDropdownMenuItem(
@@ -280,12 +278,12 @@ fun DeployConfigEditScreen(
     }
 
     if (exitDialog == EditorExitDialog.SAVE_CHANGES) {
-        AlertDialog(
+        GuiseDialog(
             onDismissRequest = { exitDialog = EditorExitDialog.NONE },
             title = { Text(stringResource(R.string.unsaved_config_title)) },
             text = { Text(stringResource(R.string.unsaved_config_message, name)) },
             confirmButton = {
-                TextButton(onClick = {
+                ActionButton(onClick = {
                     saveChanges()
                     requestApplyChoice()
                 }) {
@@ -293,7 +291,7 @@ fun DeployConfigEditScreen(
                 }
             },
             dismissButton = {
-                TextButton(onClick = {
+                ActionButton(onClick = {
                     if (savedChangesNeedApply) requestApplyChoice() else leaveEditor()
                 }) {
                     Text(stringResource(R.string.discard_changes))
@@ -303,12 +301,12 @@ fun DeployConfigEditScreen(
     }
 
     if (exitDialog == EditorExitDialog.APPLY_CHANGES) {
-        AlertDialog(
+        GuiseDialog(
             onDismissRequest = {},
             title = { Text(stringResource(R.string.apply_config_title)) },
             text = { Text(stringResource(R.string.apply_config_message, name)) },
             confirmButton = {
-                TextButton(onClick = {
+                ActionButton(onClick = {
                     runProcessAction { moduleConfigManager.restartApp() }
                 }) {
                     Text(stringResource(R.string.restart_app))
@@ -316,10 +314,10 @@ fun DeployConfigEditScreen(
             },
             dismissButton = {
                 Row {
-                    TextButton(onClick = ::leaveEditor) {
+                    ActionButton(onClick = ::leaveEditor) {
                         Text(stringResource(R.string.ignore))
                     }
-                    TextButton(onClick = {
+                    ActionButton(onClick = {
                         runProcessAction { moduleConfigManager.stopApp() }
                     }) {
                         Text(stringResource(R.string.stop_app))

@@ -8,11 +8,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -30,6 +25,9 @@ import com.houvven.guise.R
 import com.houvven.guise.db.Template
 import com.houvven.guise.db.TemplateTransfer
 import com.houvven.guise.ui.GlobalSnackbarHost
+import com.houvven.guise.ui.components.miuix.ActionButton
+import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.PreferenceRow
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.ui.utils.encodeTemplateQrBitmaps
 import com.houvven.guise.ui.utils.saveBitmapToDownloadDir
@@ -40,6 +38,8 @@ import java.net.URI
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.basic.TextField
 
 internal enum class TemplateTransferMode { IMPORT, EXPORT }
 
@@ -126,7 +126,7 @@ internal fun TemplateTransferDialog(
         }
     }
 
-    AlertDialog(
+    GuiseDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(if (mode == TemplateTransferMode.IMPORT) R.string.import_data else R.string.export_data)) },
         text = {
@@ -153,24 +153,24 @@ internal fun TemplateTransferDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
+            ActionButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         },
     )
 
     if (showUrlDialog) {
-        AlertDialog(
+        GuiseDialog(
             onDismissRequest = { showUrlDialog = false },
             title = { Text(stringResource(R.string.import_from_url)) },
             text = {
-                OutlinedTextField(
+                TextField(
                     value = importUrl,
                     onValueChange = { importUrl = it },
-                    label = { Text(stringResource(R.string.template_url)) },
+                    label = stringResource(R.string.template_url),
                     singleLine = true,
                 )
             },
             confirmButton = {
-                TextButton(enabled = importUrl.isNotBlank(), onClick = {
+                ActionButton(enabled = importUrl.isNotBlank(), onClick = {
                     val source = importUrl.trim()
                     showUrlDialog = false
                     scope.launch {
@@ -182,7 +182,7 @@ internal fun TemplateTransferDialog(
                 }) { Text(stringResource(R.string.import_data)) }
             },
             dismissButton = {
-                TextButton(onClick = { showUrlDialog = false }) {
+                ActionButton(onClick = { showUrlDialog = false }) {
                     Text(stringResource(R.string.cancel))
                 }
             },
@@ -196,7 +196,7 @@ internal fun TemplateTransferDialog(
             qrPreview = null
             onDismiss()
         }
-        AlertDialog(
+        GuiseDialog(
             onDismissRequest = ::closePreview,
             title = {
                 Text(
@@ -213,11 +213,11 @@ internal fun TemplateTransferDialog(
                     )
                     if (bitmaps.size > 1) {
                         Row(modifier = Modifier.fillMaxWidth()) {
-                            TextButton(
+                            ActionButton(
                                 enabled = qrPage > 0,
                                 onClick = { qrPage-- },
                             ) { Text(stringResource(R.string.previous_qr_code)) }
-                            TextButton(
+                            ActionButton(
                                 enabled = qrPage < bitmaps.lastIndex,
                                 onClick = { qrPage++ },
                             ) { Text(stringResource(R.string.next_qr_code)) }
@@ -226,12 +226,12 @@ internal fun TemplateTransferDialog(
                 }
             },
             confirmButton = {
-                TextButton(onClick = ::closePreview) {
+                ActionButton(onClick = ::closePreview) {
                     Text(stringResource(R.string.close))
                 }
             },
             dismissButton = {
-                TextButton(onClick = {
+                ActionButton(onClick = {
                     scope.launch {
                         runCatching {
                             withContext(Dispatchers.IO) {
@@ -264,7 +264,7 @@ internal fun TemplateTransferDialog(
 
 @Composable
 private fun TransferChoice(text: String, onClick: () -> Unit) {
-    ListItem(
+    PreferenceRow(
         headlineContent = { Text(text) },
         modifier = Modifier.clickable(onClick = onClick),
     )

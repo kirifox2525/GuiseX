@@ -14,7 +14,7 @@
 [![Modern Xposed API 102](https://img.shields.io/badge/Modern%20Xposed-API%20102-8b5cf6?style=flat-square)](https://github.com/libxposed)
 [![Kotlin](https://img.shields.io/github/languages/top/daxiaamu/Guise_Reborn?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
-[![Material 3](https://img.shields.io/badge/Design-Material%203-6750A4?style=flat-square&logo=materialdesign&logoColor=white)](https://m3.material.io/)
+[![Miuix](https://img.shields.io/badge/Design-Miuix-3482FF?style=flat-square)](https://github.com/compose-miuix-ui/miuix)
 
 [![Stars](https://img.shields.io/github/stars/daxiaamu/Guise_Reborn?style=flat-square&logo=github&label=Stars)](https://github.com/daxiaamu/Guise_Reborn/stargazers)
 [![Forks](https://img.shields.io/github/forks/daxiaamu/Guise_Reborn?style=flat-square&logo=github&label=Forks)](https://github.com/daxiaamu/Guise_Reborn/forks)
@@ -45,7 +45,7 @@ Guise Reborn 是 Guise 的社区维护续作，是一个面向 LSPosed/Modern Xp
 | CPU 架构 | 仅 `arm64-v8a` |
 | Java/Kotlin | Java 17 字节码、Kotlin 2.4.10 |
 | 构建系统 | Gradle 9.6.1、Android Gradle Plugin 9.3.1、KSP 2.3.6 |
-| UI | Jetpack Compose BOM `2026.06.01`、Material 3、edge-to-edge |
+| UI | Jetpack Compose BOM `2026.06.01`、Miuix `0.9.5-rc06`、edge-to-edge |
 | Xposed | libxposed Modern API 102 与 Xposed service 102 |
 | 数据与异步 | MMKV 2.4.1、Room 2.8.4、kotlinx.coroutines 1.11.0、kotlinx.serialization 1.11.0 |
 | 发布优化 | Release 启用 R8、资源收缩及 Baseline Profile |
@@ -75,7 +75,7 @@ Guise Reborn 并非只为原版更换界面。维护版保留按应用伪装的�
 ### 1. 整体工程与底层架构
 
 - 从旧 Android/Xposed 工程迁移到 API 37、AGP 9、Kotlin 2.4 与当前 AndroidX 组件。
-- 管理界面全面迁移到 Jetpack Compose 与 Material 3，移除旧 View/过时主题实现所带来的维护包袱。
+- 管理界面全面迁移到 Jetpack Compose 与 Miuix，移除旧 View/过时主题实现所带来的维护包袱。
 - 模块入口、包加载回调、Hook 辅助层、日志和配置访问迁移到 Modern Xposed API 102；旧 XposedBridge/XposedHelpers 入口不再作为主线实现维护。
 - 使用应用私有存储作为配置持久化源，并通过 Xposed Remote Preferences 向目标进程提供只读镜像；移除世界可读配置、旧 `XSharedPreferences` 读取和直接修改 LSPosed 数据库的做法。
 - 日志链路重新设计为“Xposed 官方日志 + 显式组件批量投递 + 管理端 Room 归档”：移除原来导出的日志 `ContentProvider`、目标进程逐条写管理端数据库以及依赖 Activity 生命周期批量落盘的实现。目标进程只保留每进程最近 12 条待投递记录，管理端去重后最多保存 2,000 条，避免日志无限增长。
@@ -179,11 +179,11 @@ Guise Reborn 并非只为原版更换界面。维护版保留按应用伪装的�
 
 ### 9. 外观、主题与页面交互
 
-- 原版管理端的旧 View/主题界面已整体替换；主界面、应用列表、配置编辑、模板、日志、设置、关于、许可证和更新弹窗统一使用 Material 3。
+- 原版管理端的旧 View/主题界面已整体替换；主界面、应用列表、配置编辑、模板、日志、设置、关于、许可证和更新弹窗统一使用 Miuix。
 - 全面适配 edge-to-edge、系统状态栏/导航栏明暗图标、底部手势区域和原生风格底部导航。
 - 主题模式支持“跟随系统、浅色、深色”。
-- 支持 Monet 动态取色：根据系统壁纸生成配色；关闭后可使用自定义主题色，而不是强制使用 Guise 自有取色算法。
-- 壁纸取色提示、未连接 Xposed service 提示、Snackbar 和选中态均跟随当前 Material 色板。
+- 支持 Monet 动态取色：使用系统提供的动态配色；关闭后可使用自定义主题色，而不是强制使用 Guise 自有取色算法。
+- 壁纸取色提示、未连接 Xposed service 提示、Snackbar 和选中态均跟随当前 Miuix 色板。
 - 设置项补齐图标、分组标题与分割线；可进入的项目使用统一的尾部指示样式。
 - 预测性返回默认开启，支持页面随手势进度移动；从右侧返回时页面向右退出，从左侧返回时向左退出，不人为放大手势距离。
 - 预测性返回在主页面、配置、模板编辑和模板应用选择等导航层级使用同一套前景、背景、遮罩及完成/取消动画，修复停在半截、配置页响应延迟和页面层级混淆。Android 13 及以上还需要系统启用预测性返回；改变系统开关后通常需要重启应用。
@@ -222,7 +222,7 @@ Guise Reborn 并非只为原版更换界面。维护版保留按应用伪装的�
 
 - Android 12+ 首帧就绪后立即移除系统 Splash 的退出动画，不添加人为延时或 KeepOnScreenCondition。
 - Room 日志数据库只在 Application 初始化时取得惰性数据库句柄，旧日志库清理和实际 I/O 均进入后台调度器；不再由 ContentProvider 抢在 Application 之前启动数据库。
-- 壁纸颜色读取移到 `Dispatchers.IO`，MaterialKolor 配色计算移到 `Dispatchers.Default`；首帧先使用系统动态色或基础色板。
+- 通过 Miuix ThemeController 跟随系统配色，或从用户指定的种子色生成浅色和深色主题。
 - 应用包扫描延后一帧并移到 IO 调度器，不阻塞第一个 Compose 帧。
 - 完整应用扫描不再预先解码所有图标；只为屏幕上实际参与组合的项目加载图标，并使用 8 MiB LRU 缓存。
 - Release APK 加入 Guise 自身与 Xposed 适配层的 Baseline Profile，并继续合并 AndroidX 依赖提供的 Profile。
@@ -302,7 +302,7 @@ Android 13 及以上可通过系统“应用语言”设置单独切换。新增
 需要：
 
 - JDK 17 或兼容当前 Gradle/AGP 的更新 JDK；项目 Java/Kotlin 目标为 17。
-- Android SDK Platform 37。
+- Android SDK Platform 37.2（仅编译平台，targetSdk 仍为 37）。
 - Android SDK Build-Tools 37.0.0。
 
 在仓库根目录创建不纳入版本控制的 `local.properties`：
@@ -329,12 +329,13 @@ sdk.dir=D\:\\AndroidSDK
 应用内可在“设置 → 开放源代码许可”查看项目、数据来源和许可证，并打开项目主页或许可证原文：
 
 - [Guise Reborn](https://github.com/daxiaamu/Guise_Reborn)：[GNU GPL v3.0 or later](LICENSE)。
-- [AndroidX / Jetpack Compose / Material 3](https://github.com/androidx/androidx)：[Apache License 2.0](https://source.android.com/docs/setup/about/licenses)。
+- [AndroidX / Jetpack Compose / Material Icons](https://github.com/androidx/androidx)：[Apache License 2.0](https://source.android.com/docs/setup/about/licenses)。
+- [Miuix](https://github.com/compose-miuix-ui/miuix)：[Apache License 2.0](https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE)。
 - [Kotlin / kotlinx.coroutines / kotlinx.serialization](https://github.com/JetBrains/kotlin)：[Apache License 2.0](https://github.com/JetBrains/kotlin/blob/master/license/LICENSE.txt)。
 - [libxposed API / service](https://github.com/libxposed)：[Apache License 2.0](https://github.com/libxposed/api/blob/master/LICENSE)。
 - [MaterialKolor](https://github.com/jordond/MaterialKolor)：主体为 [MIT License](https://github.com/jordond/MaterialKolor/blob/main/LICENSE)，Material Color Utilities 为 [Apache License 2.0](https://github.com/material-foundation/material-color-utilities/blob/main/LICENSE)。
 - [MMKV](https://github.com/Tencent/MMKV)：[BSD 3-Clause License](https://github.com/Tencent/MMKV/blob/master/LICENSE.TXT)。
-- [Multiplatform Markdown Renderer](https://github.com/mikepenz/multiplatform-markdown-renderer)：[Apache License 2.0](https://github.com/mikepenz/multiplatform-markdown-renderer/blob/develop/LICENSE)。
+- [commonmark-java](https://github.com/commonmark/commonmark-java)：[BSD 2-Clause](https://github.com/commonmark/commonmark-java/blob/main/LICENSE.txt)。
 - [MobileModels / MobileModels-csv](https://github.com/KHwang9883/MobileModels)：[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)。
 - [mcc-mnc-list](https://github.com/pbakondy/mcc-mnc-list)：[MIT License](https://github.com/pbakondy/mcc-mnc-list/blob/master/LICENSE)。
 

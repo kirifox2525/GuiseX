@@ -1,8 +1,6 @@
 package com.houvven.guise.ui.routing.launcher
 
 import android.graphics.Bitmap
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -22,17 +20,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.DoNotDisturbOnTotalSilence
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material3.Card
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -45,12 +32,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.Lifecycle
@@ -60,6 +47,8 @@ import com.houvven.guise.R
 import com.houvven.guise.db.Template
 import com.houvven.guise.db.TemplateTransfer
 import com.houvven.guise.ui.GlobalSnackbarHost
+import com.houvven.guise.ui.components.miuix.FilterOption
+import com.houvven.guise.ui.components.miuix.GuiseMenu
 import com.houvven.guise.ui.components.simplify.SimplifyDropdownMenuItem
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.components.simplify.SimplifyImage
@@ -75,6 +64,14 @@ import com.houvven.guise.xposed.config.ModuleConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.FloatingActionButton
+import top.yukonga.miuix.kmp.basic.IconButton
+import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
+import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.basic.Surface
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private object TemplateTypeFilter {
     const val ALL = -1
@@ -88,7 +85,7 @@ private val requestEnableTemplate = mutableStateOf<Template?>(null)
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun TemplateCard(template: Template, appliedAppCount: Int) {
+private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Modifier) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
@@ -141,21 +138,21 @@ private fun TemplateCard(template: Template, appliedAppCount: Int) {
                     Text(
                         text = template.name,
                         modifier = Modifier.weight(1f),
-                        style = MaterialTheme.typography.titleMedium,
+                        style = MiuixTheme.textStyles.subtitle,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Surface(
                         color = if (isExclusive) {
-                            MaterialTheme.colorScheme.tertiary
+                            MiuixTheme.colorScheme.tertiaryContainer
                         } else {
-                            MaterialTheme.colorScheme.primary
+                            MiuixTheme.colorScheme.primary
                         },
                         contentColor = if (isExclusive) {
-                            MaterialTheme.colorScheme.onTertiary
+                            MiuixTheme.colorScheme.onTertiaryContainer
                         } else {
-                            MaterialTheme.colorScheme.onPrimary
+                            MiuixTheme.colorScheme.onPrimary
                         },
                         shape = RoundedCornerShape(4.dp),
                     ) {
@@ -168,7 +165,7 @@ private fun TemplateCard(template: Template, appliedAppCount: Int) {
                                 }
                             ),
                             modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp),
-                            style = MaterialTheme.typography.labelSmall,
+                            style = MiuixTheme.textStyles.footnote2,
                             maxLines = 1,
                         )
                     }
@@ -177,8 +174,8 @@ private fun TemplateCard(template: Template, appliedAppCount: Int) {
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = template.description!!,
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        style = MiuixTheme.textStyles.footnote1,
+                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -191,11 +188,11 @@ private fun TemplateCard(template: Template, appliedAppCount: Int) {
                     appliedAppCount,
                     appliedAppCount,
                 ),
-                style = MaterialTheme.typography.labelMedium,
+                style = MiuixTheme.textStyles.footnote1,
                 color = if (appliedAppCount > 0) {
-                    MaterialTheme.colorScheme.primary
+                    MiuixTheme.colorScheme.primary
                 } else {
-                    MaterialTheme.colorScheme.onSurfaceVariant
+                    MiuixTheme.colorScheme.onSurfaceVariantSummary
                 },
                 maxLines = 1,
             )
@@ -203,7 +200,7 @@ private fun TemplateCard(template: Template, appliedAppCount: Int) {
     }
 
     Card(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .combinedClickable(
                 onClick = {
@@ -224,13 +221,11 @@ private fun TemplateCard(template: Template, appliedAppCount: Int) {
                 },
                 onLongClick = { expanded = true },
             ),
-        shape = RoundedCornerShape(10.dp),
     ) {
         content()
-        DropdownMenu(
-            expanded = expanded,
+        GuiseMenu(
+            show = expanded,
             onDismissRequest = { expanded = false },
-            offset = DpOffset(10.dp, (-5).dp),
         ) {
             SimplifyDropdownMenuItem(text = stringResource(R.string.edit), onClick = {
                 expanded = false
@@ -280,7 +275,7 @@ private fun TemplateCard(template: Template, appliedAppCount: Int) {
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun TemplateScreen() {
     val context = LocalContext.current
@@ -316,11 +311,13 @@ internal fun TemplateScreen() {
         }
     }
 
+    val scrollBehavior = MiuixScrollBehavior()
     val topBar = @Composable {
         var topBarMenuExpanded by remember { mutableStateOf(false) }
         var transferDialog by remember { mutableStateOf<TemplateTransferMode?>(null) }
-        TopAppBar(
-            title = { Text(stringResource(R.string.action_template)) },
+        LauncherTopBar(
+            scrollBehavior = scrollBehavior,
+            title = stringResource(R.string.action_template),
             actions = {
                 IconButton(onClick = { topBarMenuExpanded = true }) {
                     SimplifyIcon(Icons.Default.MoreVert)
@@ -334,8 +331,8 @@ internal fun TemplateScreen() {
                         },
                     )
                 }
-                DropdownMenu(
-                    expanded = topBarMenuExpanded,
+                GuiseMenu(
+                    show = topBarMenuExpanded,
                     onDismissRequest = { topBarMenuExpanded = false },
                 ) {
                     SimplifyDropdownMenuItem(
@@ -360,7 +357,7 @@ internal fun TemplateScreen() {
     val floatingButton = @Composable {
         FloatingActionButton(
             onClick = { navController.navigate(NavRoutingTypes.ADD_TEMPLATE.name) },
-            containerColor = MaterialTheme.colorScheme.primary,
+            containerColor = MiuixTheme.colorScheme.primary,
         ) {
             SimplifyIcon(Icons.Default.Add)
         }
@@ -373,7 +370,7 @@ internal fun TemplateScreen() {
 
         @Composable
         fun TypeFilterChip(label: String, count: Int, value: Int) {
-            FilterChip(
+            FilterOption(
                 selected = typeFilter.intValue == value,
                 onClick = { typeFilter.intValue = value },
                 label = {
@@ -403,6 +400,7 @@ internal fun TemplateScreen() {
     }
 
     Scaffold(
+        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = topBar,
         floatingActionButton = floatingButton,
     ) { paddingValues ->
@@ -424,6 +422,7 @@ internal fun TemplateScreen() {
                 }
                 items(visibleTemplates, key = { it.id }) { template ->
                     TemplateCard(
+                        modifier = Modifier.animateItem(),
                         template = template,
                         appliedAppCount = appliedCounts[template.id] ?: 0,
                     )

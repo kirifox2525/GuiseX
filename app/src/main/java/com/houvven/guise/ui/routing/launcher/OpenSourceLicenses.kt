@@ -15,15 +15,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.Description
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -33,7 +24,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
+import com.houvven.guise.ui.components.miuix.ActionButton
+import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.PreferenceRow
 import com.houvven.guise.util.android.IntentUtils
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.window.WindowBottomSheet
 
 private data class OpenSourceProject(
     val name: String,
@@ -52,7 +50,7 @@ private val openSourceProjects = listOf(
         licenseUrl = "https://github.com/daxiaamu/Guise_Reborn/blob/main/LICENSE",
     ),
     OpenSourceProject(
-        name = "AndroidX / Jetpack Compose / Material 3",
+        name = "AndroidX / Jetpack Compose / Material Icons",
         role = R.string.open_source_role_dependency,
         license = "Apache License 2.0",
         projectUrl = "https://github.com/androidx/androidx",
@@ -87,11 +85,18 @@ private val openSourceProjects = listOf(
         licenseUrl = "https://github.com/Tencent/MMKV/blob/master/LICENSE.TXT",
     ),
     OpenSourceProject(
-        name = "Multiplatform Markdown Renderer",
+        name = "commonmark-java",
+        role = R.string.open_source_role_dependency,
+        license = "BSD 2-Clause",
+        projectUrl = "https://github.com/commonmark/commonmark-java",
+        licenseUrl = "https://github.com/commonmark/commonmark-java/blob/main/LICENSE.txt",
+    ),
+    OpenSourceProject(
+        name = "Miuix",
         role = R.string.open_source_role_dependency,
         license = "Apache License 2.0",
-        projectUrl = "https://github.com/mikepenz/multiplatform-markdown-renderer",
-        licenseUrl = "https://github.com/mikepenz/multiplatform-markdown-renderer/blob/develop/LICENSE",
+        projectUrl = "https://github.com/compose-miuix-ui/miuix",
+        licenseUrl = "https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE",
     ),
     OpenSourceProject(
         name = "MobileModels / MobileModels-csv",
@@ -109,15 +114,13 @@ private val openSourceProjects = listOf(
     ),
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun OpenSourceLicensesSheet(onDismiss: () -> Unit) {
     var selectedProject by remember { mutableStateOf<OpenSourceProject?>(null) }
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    ModalBottomSheet(
+    WindowBottomSheet(
+        show = true,
         onDismissRequest = onDismiss,
-        sheetState = sheetState,
     ) {
         LazyColumn(
             modifier = Modifier
@@ -130,19 +133,19 @@ internal fun OpenSourceLicensesSheet(onDismiss: () -> Unit) {
                 Text(
                     text = stringResource(R.string.settings_open_source_licenses),
                     modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
-                    style = MaterialTheme.typography.titleLarge,
+                    style = MiuixTheme.textStyles.title3,
                 )
             }
             item {
                 Text(
                     text = stringResource(R.string.settings_open_source_licenses_summary),
                     modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 12.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    style = MiuixTheme.textStyles.body2,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
             }
             items(openSourceProjects, key = { it.name }) { project ->
-                ListItem(
+                PreferenceRow(
                     headlineContent = { Text(project.name) },
                     supportingContent = {
                         Text("${stringResource(project.role)} · ${project.license}")
@@ -161,7 +164,7 @@ internal fun OpenSourceLicensesSheet(onDismiss: () -> Unit) {
     }
 
     selectedProject?.let { project ->
-        AlertDialog(
+        GuiseDialog(
             onDismissRequest = { selectedProject = null },
             icon = { Icon(Icons.Default.Description, contentDescription = null) },
             title = { Text(project.name) },
@@ -174,21 +177,21 @@ internal fun OpenSourceLicensesSheet(onDismiss: () -> Unit) {
                             project.license,
                         ),
                         modifier = Modifier.padding(top = 8.dp),
-                        style = MaterialTheme.typography.bodyLarge,
+                        style = MiuixTheme.textStyles.body1,
                     )
                 }
             },
             confirmButton = {
-                TextButton(onClick = { selectedProject = null }) {
+                ActionButton(onClick = { selectedProject = null }) {
                     Text(stringResource(R.string.close))
                 }
             },
             dismissButton = {
                 Row {
-                    TextButton(onClick = { IntentUtils.openBrowser(project.projectUrl) }) {
+                    ActionButton(onClick = { IntentUtils.openBrowser(project.projectUrl) }) {
                         Text(stringResource(R.string.open_source_project_homepage))
                     }
-                    TextButton(onClick = { IntentUtils.openBrowser(project.licenseUrl) }) {
+                    ActionButton(onClick = { IntentUtils.openBrowser(project.licenseUrl) }) {
                         Text(stringResource(R.string.open_source_view_license))
                     }
                 }

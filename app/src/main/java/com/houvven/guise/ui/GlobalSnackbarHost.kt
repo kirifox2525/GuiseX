@@ -1,7 +1,5 @@
 package com.houvven.guise.ui
 
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -11,6 +9,8 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import top.yukonga.miuix.kmp.basic.SnackbarDuration
+import top.yukonga.miuix.kmp.basic.SnackbarHostState
 
 object GlobalSnackbarHost {
 
@@ -41,7 +41,7 @@ object GlobalSnackbarHost {
         withDismissAction: Boolean = false,
         duration: SnackbarDuration = defaultDuration(actionLabel),
     ) {
-        if (state.currentSnackbarData == null) show(message, actionLabel, withDismissAction, duration)
+        scope.launch { if (state.newestSnackbarData() == null) show(message, actionLabel, withDismissAction, duration) }
     }
 
     @JvmStatic
@@ -51,7 +51,7 @@ object GlobalSnackbarHost {
         withDismissAction: Boolean = false,
         duration: SnackbarDuration = defaultDuration(actionLabel),
     ) {
-        if (state.currentSnackbarData == null) showOnError(message, actionLabel, withDismissAction, duration)
+        scope.launch { if (state.newestSnackbarData() == null) showOnError(message, actionLabel, withDismissAction, duration) }
     }
 
     @JvmStatic
@@ -87,7 +87,7 @@ object GlobalSnackbarHost {
     ) {
         scope.launch {
             onError.value = error
-            if (dismissPrevious) state.currentSnackbarData?.dismiss()
+            if (dismissPrevious) state.newestSnackbarData()?.dismiss()
             state.showSnackbar(message, actionLabel, withDismissAction, duration)
         }
     }
