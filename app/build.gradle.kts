@@ -131,7 +131,7 @@ dependencies {
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.compose.foundation:foundation")
-    listOf("miuix-ui", "miuix-glass", "miuix-blur", "miuix-preference").forEach { artifact ->
+    listOf("miuix-ui", "miuix-glass", "miuix-blur", "miuix-preference", "miuix-icons-symbol").forEach { artifact ->
         implementation("top.yukonga.miuix.kmp:$artifact:0.9.5-rc06") {
             exclude(group = "org.jetbrains.compose.material3", module = "material3-window-size-class")
         }

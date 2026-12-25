@@ -6,8 +6,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
@@ -27,6 +25,12 @@ import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.*
 import top.yukonga.miuix.kmp.blur.layerBackdrop
 import top.yukonga.miuix.kmp.glass.*
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.All
+import top.yukonga.miuix.kmp.icon.symbol.AppSettings
+import top.yukonga.miuix.kmp.icon.symbol.Custom
+import top.yukonga.miuix.kmp.icon.symbol.Log1
+import top.yukonga.miuix.kmp.symbol.toImageVector
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private enum class LauncherScreenType(
@@ -35,19 +39,19 @@ private enum class LauncherScreenType(
 ) {
     DEPLOY(
         { stringResource(id = R.string.action_deploy) },
-        Icons.Rounded.Sell
+        MiuixIcons.Symbol.All.toImageVector(),
     ),
     TEMPLATE(
         { stringResource(id = R.string.action_template) },
-        Icons.Rounded.Layers
+        MiuixIcons.Symbol.Custom.toImageVector(),
     ),
     LOG(
         { stringResource(id = R.string.action_log) },
-        Icons.Rounded.Description
+        MiuixIcons.Symbol.Log1.toImageVector(),
     ),
     SETTINGS(
         { stringResource(id = R.string.action_setting) },
-        Icons.Rounded.Settings
+        MiuixIcons.Symbol.AppSettings.toImageVector(),
     )
 }
 
