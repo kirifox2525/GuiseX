@@ -47,6 +47,9 @@ import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.CheckOption
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.GuiseTopBar
+import com.houvven.guise.ui.components.miuix.TopBarButton
+import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.ui.routing.LocalNavController
@@ -60,10 +63,8 @@ import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.DropdownItem
-import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.PullToRefresh
 import top.yukonga.miuix.kmp.basic.Scaffold
-import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextField
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -233,7 +234,7 @@ fun EnableTemplateScreen(template: Template) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                    .padding(horizontal = 12.dp, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 AppIcon(
@@ -272,7 +273,7 @@ fun EnableTemplateScreen(template: Template) {
 
     Scaffold(
         topBar = {
-            SmallTopAppBar(
+            GuiseTopBar(
                 title = if (searching) "" else template.name,
                 bottomContent = {
                     if (searching) {
@@ -286,6 +287,7 @@ fun EnableTemplateScreen(template: Template) {
                             singleLine = true,
                             modifier = Modifier
                                 .fillMaxWidth()
+                                .padding(horizontal = UiSpacing.Page)
                                 .focusRequester(focusRequester),
                             textStyle = MiuixTheme.textStyles.body1,
                         )
@@ -293,25 +295,21 @@ fun EnableTemplateScreen(template: Template) {
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = {
+                    TopBarButton(Icons.AutoMirrored.Filled.ArrowBack, onClick = {
                         applySelectionChanges()
                         // 模拟系统返回键
                         LocalNavController.current.popBackStack()
-                    }) {
-                        SimplifyIcon(Icons.AutoMirrored.Filled.ArrowBack)
-                    }
+                    })
                 },
                 actions = {
-                    IconButton(onClick = {
+                    TopBarButton(if (searching) Icons.Default.Close else Icons.Default.Search, onClick = {
                         if (searching) {
                             searching = false
                             searchQuery = ""
                         } else {
                             searching = true
                         }
-                    }) {
-                        SimplifyIcon(if (searching) Icons.Default.Close else Icons.Default.Search)
-                    }
+                    })
                     GlassActionMenu(
                         icon = Icons.Default.Menu,
                         description = stringResource(R.string.action_template),
@@ -337,15 +335,15 @@ fun EnableTemplateScreen(template: Template) {
             isRefreshing = refreshing,
             onRefresh = ::refreshInstalledApps,
             modifier = Modifier
-                .padding(top = it.calculateTopPadding())
+                .padding(top = it.calculateTopPadding(), bottom = it.calculateBottomPadding())
                 .fillMaxSize(),
         ) {
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(minSize = 160.dp),
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(8.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(UiSpacing.Page),
+                horizontalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
+                verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
             ) {
                 items(filteredApps, key = AppInfo::packageName) { appInfo ->
                     AppCard(appInfo)

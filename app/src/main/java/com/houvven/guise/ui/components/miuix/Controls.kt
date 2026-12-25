@@ -6,17 +6,81 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.Button
 import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.Checkbox
+import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.ListPopupColumn
+import top.yukonga.miuix.kmp.glass.GlassIconButton
+import top.yukonga.miuix.kmp.glass.GlassTopAppBar
+import top.yukonga.miuix.kmp.glass.GlassTopAppBarDefaults
 import top.yukonga.miuix.kmp.theme.LocalContentColor
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.window.WindowDialog
 import top.yukonga.miuix.kmp.window.WindowListPopup
+
+internal object UiSpacing {
+    val Page = GlassTopAppBarDefaults.HorizontalPadding
+    val Gap = 12.dp
+    val Content = 16.dp
+    val Label = Page + Content
+    val ActionGap = 8.dp
+    val ActionIcon = 28.dp
+}
+
+@Composable
+internal fun TopBarActions(content: @Composable RowScope.() -> Unit) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(UiSpacing.ActionGap),
+        verticalAlignment = Alignment.CenterVertically,
+        content = content,
+    )
+}
+
+@Composable
+internal fun GuiseTopBar(
+    title: String,
+    navigationIcon: @Composable () -> Unit,
+    actions: @Composable RowScope.() -> Unit = {},
+    bottomContent: @Composable () -> Unit = {},
+) {
+    GlassTopAppBar(
+        title = title,
+        expandable = false,
+        isContentScrolled = false,
+        navigationIcon = navigationIcon,
+        actions = { TopBarActions(actions) },
+        bottomContent = bottomContent,
+    )
+}
+
+@Composable
+internal fun TopBarButton(
+    icon: ImageVector,
+    onClick: () -> Unit,
+    enabled: Boolean = true,
+    description: String? = null,
+    modifier: Modifier = Modifier,
+    iconModifier: Modifier = Modifier,
+) {
+    val size = GlassTopAppBarDefaults.ButtonSize
+    if (enabled) {
+        GlassIconButton(onClick = onClick, modifier = modifier, size = size) {
+            Icon(icon, description, Modifier.size(UiSpacing.ActionIcon).then(iconModifier))
+        }
+    } else {
+        // GlassIconButton has no disabled state. Keep the slot but remove the click target.
+        Box(modifier.size(size).semantics { disabled() }, contentAlignment = Alignment.Center) {
+            Icon(icon, description, Modifier.size(UiSpacing.ActionIcon), tint = MiuixTheme.colorScheme.onSurface.copy(alpha = 0.38f))
+        }
+    }
+}
 
 private val LocalConfirmAction = compositionLocalOf { false }
 
@@ -31,15 +95,15 @@ internal fun GuiseDialog(
     confirmButton: (@Composable () -> Unit)? = null,
 ) {
     WindowDialog(show = true, modifier = modifier, onDismissRequest = onDismissRequest) {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
             icon?.let { Box(Modifier.align(Alignment.CenterHorizontally)) { it() } }
             title?.let { Box(Modifier.align(Alignment.CenterHorizontally)) { it() } }
             text?.let { Box(Modifier.weight(1f, fill = false)) { it() } }
             if (dismissButton != null || confirmButton != null) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    dismissButton?.let { Box(Modifier.weight(1f)) { it() } }
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    dismissButton?.let { Box(Modifier.weight(1f), propagateMinConstraints = true) { it() } }
                     confirmButton?.let { confirm ->
-                        Box(Modifier.weight(1f)) {
+                        Box(Modifier.weight(1f), propagateMinConstraints = true) {
                             CompositionLocalProvider(LocalConfirmAction provides true) { confirm() }
                         }
                     }

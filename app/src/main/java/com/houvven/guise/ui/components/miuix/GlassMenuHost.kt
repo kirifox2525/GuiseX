@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.basic.DropdownEntry
@@ -64,7 +63,7 @@ internal fun GlassActionMenu(
                 show = expanded,
                 onDismissRequest = { expanded = false },
                 anchor = anchor,
-                anchorContent = { Icon(icon, null, Modifier.size(24.dp)) },
+                anchorContent = { Icon(icon, null, Modifier.size(UiSpacing.ActionIcon)) },
                 entries = entries,
                 backdrop = scene,
                 sizing = GlassPopupSizing(maxWidth = 360.dp, safeMargin = 16.dp),
@@ -76,15 +75,15 @@ internal fun GlassActionMenu(
         menus.add(layer)
         onDispose { menus.remove(layer) }
     }
-    GlassIconButton(
+    TopBarButton(
+        icon = icon,
+        description = description,
         onClick = { expanded = !expanded },
-        modifier = Modifier.glassPopupAnchor(anchor, cornerRadius = 20.dp),
-        size = 40.dp,
-        fill = Color.Transparent,
-        stroke = null,
-        shadow = null,
-    ) {
-        Icon(icon, description, Modifier.size(24.dp).glassPopupAnchorContent(anchor))
-    }
+        modifier = Modifier.glassPopupAnchor(
+            anchor = anchor,
+            cornerRadius = GlassTopAppBarDefaults.ButtonSize / 2,
+            floating = true,
+        ),
+        iconModifier = Modifier.glassPopupAnchorContent(anchor),
+    )
 }
-

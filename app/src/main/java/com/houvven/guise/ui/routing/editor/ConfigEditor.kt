@@ -3,13 +3,15 @@ package com.houvven.guise.ui.routing.editor
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clipScrollableContainer
 import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
@@ -31,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
 import com.houvven.guise.device.DeviceCatalog
@@ -41,6 +44,7 @@ import com.houvven.guise.module.preset.PresetRepository
 import com.houvven.guise.module.preset.TimeZonePresetRepository
 import com.houvven.guise.ui.components.SearchBox
 import com.houvven.guise.ui.components.miuix.FilterOption
+import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.util.android.Randoms
 import com.houvven.guise.xposed.config.ModuleConfig
 import com.houvven.guise.xposed.config.ModuleConfigState
@@ -113,7 +117,7 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
         stringResource(R.string.device_display_density_summary_with_dp, it)
     } ?: stringResource(R.string.device_display_density_summary)
 
-    Title(text = stringResource(R.string.title_device_parameter), topPadding = 1.dp)
+    Title(text = stringResource(R.string.title_device_parameter))
     PresetInputBox(
         state = state.brand,
         label = stringResource(R.string.device_brand),
@@ -323,7 +327,6 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
     )
 
     // bottom blank 底部留白
-    Spacer(modifier = Modifier.height(50.dp))
 }
 @Composable
 @OptIn(
@@ -356,17 +359,23 @@ internal fun ConfigEditorView(
                 SearchBox(value = key, onValueChange = { key = it })
                 LazyVerticalStaggeredGrid(
                     columns = StaggeredGridCells.Fixed(2),
-                    contentPadding = PaddingValues(horizontal = 15.dp),
+                    contentPadding = PaddingValues(
+                        start = UiSpacing.Page,
+                        end = UiSpacing.Page,
+                        top = UiSpacing.Gap,
+                        bottom = UiSpacing.Gap + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
+                    ),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalItemSpacing = 8.dp,
                 ) {
                     items(presets) {
                         FilterOption(
                             onClick = { localSetValue.value(it.value); showPresets = false },
-                            label = { Row(Modifier.padding(vertical = 15.dp)) { Text(it.label) } },
-                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 4.dp)
+                            label = { Row(Modifier.padding(vertical = UiSpacing.Gap)) { Text(it.label) } },
+                            modifier = Modifier.fillMaxWidth(),
                         )
                     }
                 }
-                Spacer(Modifier.height(50.dp))
             }
         }
     }
@@ -374,7 +383,7 @@ internal fun ConfigEditorView(
     Scaffold(topBar = topBar) {
         Surface(
             modifier = Modifier
-                .padding(top = it.calculateTopPadding())
+                .padding(top = it.calculateTopPadding(), bottom = it.calculateBottomPadding())
                 .fillMaxSize(),
             color = MiuixTheme.colorScheme.surface
         ) {
@@ -390,7 +399,11 @@ internal fun ConfigEditorView(
     }
 
     if (showPresets) {
-        WindowBottomSheet(show = true, onDismissRequest = { showPresets = false }) { content() }
+        WindowBottomSheet(
+            show = true,
+            onDismissRequest = { showPresets = false },
+            insideMargin = DpSize(0.dp, 0.dp),
+        ) { content() }
     }
 
 }

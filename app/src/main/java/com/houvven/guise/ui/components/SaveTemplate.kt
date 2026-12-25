@@ -21,11 +21,12 @@ import com.houvven.guise.db.Template
 import com.houvven.guise.ui.GlobalSnackbarHost
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.xposed.config.ModuleConfig
-import top.yukonga.miuix.kmp.basic.TabRow
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextField
+import top.yukonga.miuix.kmp.glass.GlassTabRow
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
@@ -37,10 +38,11 @@ private fun TemplateTypeSelector(
         Template.Type.COMMON to stringResource(R.string.template_type_common),
         Template.Type.EXCLUSIVE to stringResource(R.string.template_type_app),
     )
-    TabRow(
+    GlassTabRow(
+        backdrop = null,
         tabs = options.map { it.second },
-        selectedTabIndex = options.indexOfFirst { it.first == type }.coerceAtLeast(0),
-        onTabSelected = { onTypeChanged(options[it].first) },
+        selectedIndex = options.indexOfFirst { it.first == type }.coerceAtLeast(0),
+        onSelect = { onTypeChanged(options[it].first) },
         modifier = Modifier.fillMaxWidth(),
     )
 }
@@ -69,7 +71,7 @@ fun SaveTemplate(
             )
         },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
                 TemplateTypeSelector(type = type, onTypeChanged = { type = it })
                 if (type == Template.Type.EXCLUSIVE && moduleConfig.packageName.isBlank()) {
                     TextField(
@@ -163,7 +165,7 @@ fun SaveEditTemplate(
             )
         },
         text = {
-            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
                 TemplateTypeSelector(type = type, onTypeChanged = { type = it })
                 if (type == Template.Type.EXCLUSIVE && template.packageName.isNullOrBlank()) {
                     TextField(

@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
+import com.houvven.guise.ui.components.miuix.TopBarActions
 import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
 import com.houvven.guise.ui.routing.PREDICTIVE_BACK_BACKGROUND_MIN_SCALE
 import com.houvven.guise.ui.routing.PREDICTIVE_BACK_BACKGROUND_OFFSET_DIVISOR
@@ -70,7 +71,7 @@ internal fun LauncherTopBar(
         centerObstructionStart = if (rail != null && !rail.expanded && rail.collapsedWidth > 0.dp) {
             rail.collapsedStart
         } else Dp.Unspecified,
-        actions = actions,
+        actions = { TopBarActions(actions) },
         bottomContent = bottomContent,
     )
 }

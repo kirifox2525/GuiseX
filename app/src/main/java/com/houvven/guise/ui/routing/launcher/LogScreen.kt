@@ -56,6 +56,8 @@ import com.houvven.guise.ui.GlobalSnackbarHost
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.FilterOption
 import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.TopBarButton
+import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.utils.saveFileToDownloadDir
 import com.houvven.ktx_xposed.logger.XposedLogger
@@ -65,7 +67,6 @@ import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.LinearProgressIndicator
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.Scaffold
@@ -126,13 +127,13 @@ internal fun LogScreen() {
                 scrollBehavior = scrollBehavior,
                 title = stringResource(R.string.action_log),
                 actions = {
-                    IconButton(
+                    TopBarButton(
+                        icon = Icons.Outlined.Delete,
                         onClick = { confirmClear = true },
                         enabled = logs.isNotEmpty(),
-                    ) {
-                        SimplifyIcon(Icons.Outlined.Delete)
-                    }
-                    IconButton(
+                    )
+                    TopBarButton(
+                        icon = Icons.Outlined.Save,
                         onClick = {
                             val snapshot = logs.toList()
                             scope.launch {
@@ -158,9 +159,7 @@ internal fun LogScreen() {
                             }
                         },
                         enabled = logs.isNotEmpty(),
-                    ) {
-                        SimplifyIcon(Icons.Outlined.Save)
-                    }
+                    )
                 },
             )
         },
@@ -189,14 +188,14 @@ internal fun LogScreen() {
                     onValueChange = { query = it },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = UiSpacing.Page),
                     leadingIcon = { SimplifyIcon(Icons.Outlined.Search) },
                     label = stringResource(R.string.log_search_hint),
                     useLabelAsPlaceholder = true,
                     singleLine = true,
                 )
                 LazyRow(
-                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+                    contentPadding = PaddingValues(horizontal = UiSpacing.Page, vertical = 8.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     item {
@@ -236,12 +235,12 @@ internal fun LogScreen() {
                 LazyColumn(
                     modifier = Modifier.weight(1f),
                     contentPadding = PaddingValues(
-                        start = 12.dp,
+                        start = UiSpacing.Page,
                         top = 4.dp,
-                        end = 12.dp,
+                        end = UiSpacing.Page,
                         bottom = paddingValues.calculateBottomPadding() + 12.dp + LocalDockPadding.current,
                     ),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
                 ) {
                     items(visibleLogs, key = RuntimeLog::id) { log ->
                         RuntimeLogCard(log, Modifier.animateItem())
@@ -282,14 +281,15 @@ private fun DetailedLoggingControl(
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
+            .padding(horizontal = UiSpacing.Page)
+            .padding(top = 6.dp, bottom = UiSpacing.Gap),
         color = MiuixTheme.colorScheme.surfaceContainer,
         shape = RoundedCornerShape(16.dp),
     ) {
         Row(
             modifier = Modifier
                 .clickable(enabled = connected) { onEnabledChange(!enabled) }
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = UiSpacing.Content, vertical = UiSpacing.Gap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
@@ -333,7 +333,7 @@ private fun LogEmptyState(hasLogs: Boolean, modifier: Modifier = Modifier) {
         Column(
             modifier = Modifier.padding(horizontal = 32.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
         ) {
             SimplifyIcon(
                 imageVector = Icons.Outlined.Description,
@@ -379,7 +379,7 @@ private fun RuntimeLogCard(log: RuntimeLog, modifier: Modifier) {
         color = MiuixTheme.colorScheme.surfaceContainer,
         shape = RoundedCornerShape(14.dp),
     ) {
-        Column(modifier = Modifier.padding(14.dp)) {
+        Column(modifier = Modifier.padding(UiSpacing.Content)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(

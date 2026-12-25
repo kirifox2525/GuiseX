@@ -10,11 +10,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 import com.houvven.guise.R
 import com.houvven.guise.ui.components.SaveTemplate
-import com.houvven.guise.ui.components.simplify.SimplifyIcon
+import com.houvven.guise.ui.components.miuix.GuiseTopBar
+import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.routing.LocalNavController
 import com.houvven.guise.xposed.config.ModuleConfigManager
-import top.yukonga.miuix.kmp.basic.IconButton
-import top.yukonga.miuix.kmp.basic.SmallTopAppBar
 
 @Composable
 fun AddTemplateScreen() {
@@ -29,23 +28,17 @@ fun AddTemplateScreen() {
     )
 
     ConfigEditorView(moduleConfigManager.state) {
-        SmallTopAppBar(
+        GuiseTopBar(
             title = stringResource(R.string.add_template),
             navigationIcon = {
-                IconButton(onClick = { navHostController.popBackStack() }) {
-                    SimplifyIcon(Icons.AutoMirrored.Filled.ArrowBack)
-                }
+                TopBarButton(Icons.AutoMirrored.Filled.ArrowBack, onClick = { navHostController.popBackStack() })
             },
             actions = {
-                IconButton(onClick = { moduleConfigManager.clear() }) {
-                    SimplifyIcon(Icons.Default.Delete)
-                }
-                IconButton(onClick = {
+                TopBarButton(Icons.Default.Delete, onClick = { moduleConfigManager.clear() })
+                TopBarButton(Icons.Default.Save, onClick = {
                     moduleConfigManager.updateConfigFromState()
                     isSaveRequest.value = true
-                }) {
-                    SimplifyIcon(Icons.Default.Save)
-                }
+                })
             }
         )
     }

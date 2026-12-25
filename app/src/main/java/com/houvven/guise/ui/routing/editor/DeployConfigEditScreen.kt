@@ -41,7 +41,8 @@ import com.houvven.guise.ui.components.SaveTemplate
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseDialog
-import com.houvven.guise.ui.components.simplify.SimplifyIcon
+import com.houvven.guise.ui.components.miuix.GuiseTopBar
+import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.routing.PREDICTIVE_BACK_BACKGROUND_MIN_ALPHA
 import com.houvven.guise.ui.theme.predictiveBack
 import com.houvven.guise.ui.utils.oneClickRandom
@@ -54,11 +55,8 @@ import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.DropdownItem
-import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.glass.GlassIconButton
-import top.yukonga.miuix.kmp.glass.GlassTopAppBar
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private enum class EditorExitDialog {
@@ -226,27 +224,25 @@ fun DeployConfigEditScreen(
             color = MiuixTheme.colorScheme.surface,
         ) {
             ConfigEditorView(moduleConfigManager.state) {
-                GlassTopAppBar(
-                    expandable = false,
+                GuiseTopBar(
                     title = name,
                     navigationIcon = {
-                        GlassIconButton(onClick = ::requestExit) {
-                            SimplifyIcon(Icons.AutoMirrored.Filled.ArrowBack)
-                        }
+                        TopBarButton(Icons.AutoMirrored.Filled.ArrowBack, onClick = ::requestExit)
                     },
                     actions = {
-                        GlassIconButton({
+                        TopBarButton(Icons.Outlined.Delete, onClick = {
                             moduleConfigManager.clear()
                             GlobalSnackbarHost.showByDismissPrevious(resetPendingMessage)
-                        }) { SimplifyIcon(Icons.Outlined.Delete) }
+                        })
 
-                        IconButton(
+                        TopBarButton(
+                            icon = Icons.Outlined.Save,
                             onClick = {
                                 saveChanges()
                                 GlobalSnackbarHost.showSuccess()
                             },
                             enabled = hasUnsavedChanges,
-                        ) { SimplifyIcon(Icons.Outlined.Save) }
+                        )
 
                         GlassActionMenu(
                             icon = Icons.Rounded.MoreVert,

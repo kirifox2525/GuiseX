@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import top.yukonga.miuix.kmp.basic.Surface
+import com.houvven.guise.ui.components.miuix.UiSpacing
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
@@ -30,11 +31,11 @@ fun SearchBox(value: String, onValueChange: (String) -> Unit) {
             shadowElevation = 3.dp,
             color = MiuixTheme.colorScheme.background,
             modifier = Modifier
-                .padding(horizontal = 15.dp, vertical = 3.dp)
+                .padding(horizontal = UiSpacing.Page, vertical = 6.dp)
                 .fillMaxWidth()
         ) {
             Row(
-                modifier = Modifier.padding(horizontal = 15.dp, vertical = 10.dp),
+                modifier = Modifier.padding(horizontal = UiSpacing.Content, vertical = UiSpacing.Gap),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 SimplifyIcon(

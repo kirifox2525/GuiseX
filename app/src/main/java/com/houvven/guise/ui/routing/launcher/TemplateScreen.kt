@@ -49,6 +49,7 @@ import com.houvven.guise.db.TemplateTransfer
 import com.houvven.guise.ui.GlobalSnackbarHost
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseMenu
+import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.simplify.SimplifyDropdownMenuItem
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.components.simplify.SimplifyImage
@@ -70,8 +71,8 @@ import top.yukonga.miuix.kmp.basic.FloatingActionButton
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Surface
-import top.yukonga.miuix.kmp.basic.TabRow
 import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.glass.GlassTabRow
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private object TemplateTypeFilter {
@@ -109,9 +110,7 @@ private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Mod
 
     val headIcon = @Composable {
         if (isExclusive) {
-            val modifier = Modifier
-                .size(25.dp)
-                .padding(bottom = 5.dp)
+            val modifier = Modifier.size(24.dp)
             if (exclusiveIcon == null) {
                 SimplifyImage(
                     Icons.Default.DoNotDisturbOnTotalSilence,
@@ -127,12 +126,12 @@ private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Mod
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 12.dp, vertical = 10.dp),
+                .padding(horizontal = UiSpacing.Content, vertical = UiSpacing.Gap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             headIcon()
             if (isExclusive) {
-                Spacer(modifier = Modifier.width(10.dp))
+                Spacer(modifier = Modifier.width(UiSpacing.Gap))
             }
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -360,15 +359,18 @@ internal fun TemplateScreen() {
         val exclusiveCount = templates.count { it.type == Template.Type.EXCLUSIVE }
 
         val filters = listOf(TemplateTypeFilter.ALL, TemplateTypeFilter.COMMON, TemplateTypeFilter.EXCLUSIVE)
-        TabRow(
+        GlassTabRow(
+            backdrop = null,
             tabs = listOf(
                 stringResource(R.string.template_type_with_count, stringResource(R.string.template_type_all), templates.size),
                 stringResource(R.string.template_type_with_count, stringResource(R.string.template_type_common), commonCount),
                 stringResource(R.string.template_type_with_count, stringResource(R.string.template_type_app), exclusiveCount),
             ),
-            selectedTabIndex = filters.indexOf(typeFilter.intValue).coerceAtLeast(0),
-            onTabSelected = { typeFilter.intValue = filters[it] },
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+            selectedIndex = filters.indexOf(typeFilter.intValue).coerceAtLeast(0),
+            onSelect = { typeFilter.intValue = filters[it] },
+            modifier = Modifier.fillMaxWidth()
+                .padding(horizontal = UiSpacing.Page)
+                .padding(top = 6.dp, bottom = UiSpacing.Gap),
         )
     }
 
@@ -385,8 +387,12 @@ internal fun TemplateScreen() {
         ) {
             TypeFilter()
             LazyColumn(
-                contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 4.dp, bottom = 80.dp + LocalDockPadding.current),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                contentPadding = PaddingValues(
+                    start = UiSpacing.Page,
+                    end = UiSpacing.Page,
+                    bottom = 80.dp + LocalDockPadding.current,
+                ),
+                verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
             ) {
                 val visibleTemplates = if (typeFilter.intValue == TemplateTypeFilter.ALL) {
                     templates

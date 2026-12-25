@@ -62,6 +62,7 @@ import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.LocalSceneBackdrop
 import com.houvven.guise.ui.components.miuix.PreferenceRow
+import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.simplify.SimplifyImage
 import com.houvven.guise.ui.theme.ThemeMode
 import com.houvven.guise.ui.theme.customThemeColor
@@ -145,7 +146,7 @@ internal fun SettingScreen() {
     @Composable
     fun content() {
         SmallTitle(text = stringResource(R.string.settings_appearance))
-        Card(Modifier.padding(horizontal = 16.dp).fillMaxWidth()) {
+        Card(Modifier.padding(horizontal = UiSpacing.Page).fillMaxWidth()) {
             ThemeModeSetting()
             SwitchPreference(
                 title = stringResource(R.string.settings_dynamic_color),
@@ -196,7 +197,7 @@ internal fun SettingScreen() {
         }
 
         SmallTitle(text = stringResource(R.string.settings_about))
-        Card(Modifier.padding(horizontal = 16.dp).fillMaxWidth()) {
+        Card(Modifier.padding(horizontal = UiSpacing.Page).fillMaxWidth()) {
             PreferenceRow(
                 headlineContent = { Text(stringResource(R.string.settings_version)) },
                 supportingContent = {
@@ -294,7 +295,7 @@ internal fun SettingScreen() {
             icon = { Icon(Icons.Default.Payments, contentDescription = null) },
             title = { Text(stringResource(R.string.original_author_name)) },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
                     Text(stringResource(R.string.maintainer_donation_notice))
                     Text(stringResource(R.string.original_author_donation_description))
                     Text(

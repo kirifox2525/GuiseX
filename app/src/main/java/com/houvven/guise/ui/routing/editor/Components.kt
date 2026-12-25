@@ -3,7 +3,7 @@ package com.houvven.guise.ui.routing.editor
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.houvven.guise.R
+import com.houvven.guise.ui.components.miuix.UiSpacing
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
@@ -42,13 +43,12 @@ private val FieldActionsWidth = FieldActionButtonSize * 3
 @Composable
 internal fun Title(
     text: String,
-    topPadding: Dp = 22.dp,
     supportingText: String? = null,
 ) {
-    ConfigItem(supportingText) {
+    ConfigItem(supportingText, bottom = if (supportingText == null) 0.dp else UiSpacing.Gap) {
         Text(
             text = text,
-            modifier = Modifier.padding(top = topPadding, start = 25.dp, bottom = 5.dp),
+            modifier = Modifier.padding(horizontal = UiSpacing.Label, vertical = 8.dp),
             style = MiuixTheme.textStyles.subtitle,
             color = MiuixTheme.colorScheme.primary,
         )
@@ -58,16 +58,16 @@ internal fun Title(
  * 自定义容器 默认为水平排列
  */
 @Composable
-internal fun Container(content: @Composable () -> Unit) {
+internal fun Container(content: @Composable RowScope.() -> Unit) {
     Card(
         modifier = Modifier
-            .padding(horizontal = 15.dp, vertical = 3.dp)
-            .fillMaxSize(),
+            .padding(horizontal = UiSpacing.Page)
+            .fillMaxWidth(),
         cornerRadius = 16.dp
     ) {
         Row(
             modifier = Modifier
-                .padding(horizontal = 15.dp, vertical = 3.dp)
+                .padding(horizontal = UiSpacing.Content, vertical = UiSpacing.Gap)
                 .fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
@@ -85,7 +85,12 @@ internal fun ContainerSwitch(
 ) {
     ConfigItem(supportingText) {
         Container {
-            Text(text = label, fontSize = 16.sp, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
+            Text(
+                text = label,
+                modifier = Modifier.weight(1f).padding(end = UiSpacing.Gap),
+                fontSize = 16.sp,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+            )
             Switch(checked = state.value, onCheckedChange = { state.value = it })
         }
     }
@@ -94,14 +99,15 @@ internal fun ContainerSwitch(
 @Composable
 private fun ConfigItem(
     supportingText: String?,
+    bottom: Dp = UiSpacing.Gap,
     content: @Composable () -> Unit,
 ) {
-    Column(modifier = Modifier.fillMaxWidth()) {
+    Column(modifier = Modifier.fillMaxWidth().padding(bottom = bottom)) {
         content()
         supportingText?.let { text ->
             Text(
                 text = text,
-                modifier = Modifier.padding(start = 31.dp, top = 1.dp, end = 31.dp, bottom = 9.dp),
+                modifier = Modifier.padding(start = UiSpacing.Label, top = 4.dp, end = UiSpacing.Label),
                 style = MiuixTheme.textStyles.footnote1,
                 color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
@@ -146,7 +152,7 @@ private fun BasicInputBox(
     trailingIcon: @Composable () -> Unit = {},
 ) {
     val modifier = Modifier
-        .padding(horizontal = 15.dp, vertical = 3.dp)
+        .padding(horizontal = UiSpacing.Page)
         .fillMaxWidth()
     ConfigItem(supportingText) {
         TextField(

@@ -46,6 +46,8 @@ import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.components.AppIcon
 import com.houvven.guise.ui.components.miuix.CheckOption
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
+import com.houvven.guise.ui.components.miuix.TopBarButton
+import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.xposed.config.ModuleConfig
@@ -63,7 +65,6 @@ import top.yukonga.miuix.kmp.basic.PullToRefresh
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextField
-import top.yukonga.miuix.kmp.glass.GlassIconButton
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private val appSortType by derivedStateOf {
@@ -123,7 +124,7 @@ private fun AppCard(
     onEnabledChange: (Boolean) -> Unit,
 ) {
     Card(
-        modifier = modifier.padding(horizontal = 16.dp).fillMaxWidth(),
+        modifier = modifier.padding(horizontal = UiSpacing.Page).fillMaxWidth(),
         onClick = { onOpenConfig(appInfo) },
         colors = CardDefaults.defaultColors(
             color = if (appInfo.isEnable) MiuixTheme.colorScheme.primaryContainer
@@ -131,11 +132,11 @@ private fun AppCard(
         ),
     ) {
         Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 12.dp),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = UiSpacing.Content, vertical = UiSpacing.Gap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val iconModifier = Modifier
-                .padding(horizontal = 8.dp)
+                .padding(end = UiSpacing.Gap)
                 .size(36.dp)
             AppIcon(appInfo.packageName, iconModifier)
             val typography = MiuixTheme.textStyles
@@ -220,7 +221,7 @@ fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
                     singleLine = true,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 16.dp)
+                        .padding(horizontal = UiSpacing.Page)
                         .focusRequester(focusRequester),
                     textStyle = MiuixTheme.textStyles.body1
                 )
@@ -233,11 +234,10 @@ fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
             }
         }
         val actions = @Composable {
-            if (searching.not()) GlassIconButton(onClick = { searching = true }) {
-                SimplifyIcon(Icons.Default.Search)
-            } else GlassIconButton(onClick = cancelSearch) {
-                SimplifyIcon(Icons.Default.Close)
-            }
+            TopBarButton(
+                icon = if (searching) Icons.Default.Close else Icons.Default.Search,
+                onClick = if (searching) cancelSearch else ({ searching = true }),
+            )
             fun toggle(label: String, key: String, state: MutableState<Boolean>) =
                 DropdownItem(text = label, selected = state.value, onClick = {
                     state.value = !state.value
@@ -285,9 +285,9 @@ fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
                 .fillMaxSize(),
         ) {
             LazyColumn(
-                contentPadding = PaddingValues(bottom = LocalDockPadding.current),
+                contentPadding = PaddingValues(top = 6.dp, bottom = UiSpacing.Gap + LocalDockPadding.current),
                 state = listState,
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
             ) {
                 items(
                     items = generateApps(prioritizedPackages, query),
