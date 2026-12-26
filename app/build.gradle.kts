@@ -20,7 +20,20 @@ android {
         targetSdk = 37
         val versionConfig = getVersionConfig()
         versionCode = providers.gradleProperty("versionCodeOverride").orNull?.toInt()
-            ?: versionConfig["versionCode"].toString().toInt()
+            ?: run {
+                val base = versionConfig["versionCodeBase"] as String
+                val count = providers.exec {
+                    workingDir(rootProject.projectDir)
+                    commandLine("git", "rev-list", "--count", "$base..HEAD")
+                    isIgnoreExitValue = true
+                }
+                check(count.result.get().exitValue == 0) {
+                    "Unable to count GuiseX commits. Fetch the full Git history or pass -PversionCodeOverride."
+                }
+                count.standardOutput.asText.get().trim().toInt().also {
+                    require(it > 0) { "Version code must be positive." }
+                }
+            }
         versionName = providers.gradleProperty("versionNameOverride").orNull
             ?: versionConfig["versionName"].toString()
 
@@ -78,8 +91,6 @@ tasks.register("updateVersion") {
         val file = rootProject.file("./app/version.properties")
         file.inputStream().use { versionConfig.load(it) }
 
-        val versionCode = versionConfig["versionCode"].toString().toInt()
-        versionConfig["versionCode"] = (versionCode + 1).toString()
         val versionName = versionConfig["versionName"].toString()
         val versionNameSplit = versionName.split(".")
         val (major, minor, patch) = versionNameSplit

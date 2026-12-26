@@ -36,7 +36,6 @@ jobs:
         run: |
           set -euo pipefail
 
-          version_code="$(sed -n 's/^versionCode=//p' app/version.properties | tr -d '\r')"
           version_name="$(sed -n 's/^versionName=//p' app/version.properties | tr -d '\r')"
           expected_tag="v${version_name}"
           if [[ "${RELEASE_TAG}" != "${expected_tag}" ]]; then
@@ -44,6 +43,13 @@ jobs:
             echo "SKIP_MANIFEST=true" >> "${GITHUB_ENV}"
             exit 0
           fi
+
+          # Use the tagged source, not the number of commits on main after the release.
+          release_commit="$(git rev-parse --verify "refs/tags/${RELEASE_TAG}^{commit}")"
+          version_base="$(git show "${release_commit}:app/version.properties" | sed -n 's/^versionCodeBase=//p' | tr -d '\r')"
+          test -n "${version_base}"
+          version_code="$(git rev-list --count "${version_base}..${release_commit}")"
+          test "${version_code}" -gt 0
 
           asset_name="Guise-${version_name}.apk"
           gh release download "${RELEASE_TAG}" \

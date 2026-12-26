@@ -2,6 +2,7 @@ package com.houvven.guise.ui.routing.launcher
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,7 +17,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -27,13 +27,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -51,6 +51,7 @@ import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.PreferenceRow
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
+import com.houvven.guise.ui.components.miuix.effect.Os3Background
 import com.houvven.guise.ui.components.simplify.SimplifyImage
 import com.houvven.guise.update.AppUpdateManager
 import com.houvven.guise.util.android.IntentUtils
@@ -67,34 +68,43 @@ import top.yukonga.miuix.kmp.window.WindowBottomSheet
 
 @Composable
 internal fun AboutScreen(onBack: () -> Unit) {
+    val scroll = rememberScrollState()
+    val fadeDistance = with(LocalDensity.current) { 340.dp.toPx() }
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        Os3Background(
+            wide = useWideNavigation(maxWidth, maxHeight),
+            modifier = Modifier.fillMaxSize(),
+            alpha = { 1f - (scroll.value / fadeDistance).coerceIn(0f, 1f) },
+        ) {
+            AboutContent(onBack = onBack, scroll = scroll)
+        }
+    }
+}
+
+@Composable
+internal fun AboutContent(onBack: () -> Unit, scroll: ScrollState, modifier: Modifier = Modifier) {
     val receiptCode = remember { mutableStateOf<Bitmap?>(null) }
     val showDonationDialog = remember { mutableStateOf(false) }
     val showOpenSourceLicenses = remember { mutableStateOf(false) }
 
     val colors = MiuixTheme.colorScheme
     val dark = colors.surface.luminance() < 0.5f
-    val background = Brush.linearGradient(
-        listOf(
-            lerp(colors.surface, Color(0xFF65468D), if (dark) 0.43f else 0.10f),
-            lerp(colors.surface, Color(0xFF423D97), if (dark) 0.40f else 0.07f),
-            lerp(colors.surface, Color(0xFF795086), if (dark) 0.36f else 0.09f),
-        ),
-    )
     val cardColors = CardDefaults.defaultColors(
         color = colors.onSurface.copy(alpha = if (dark) 0.085f else 0.05f),
         contentColor = colors.onSurface,
     )
-    val scroll = rememberScrollState()
+    val rail = LocalRail.current
+    val titleDistance = with(LocalDensity.current) { 64.dp.toPx() }
     Scaffold(
-        modifier = Modifier.fillMaxSize().background(background),
+        modifier = modifier.fillMaxSize(),
         containerColor = Color.Transparent,
         topBar = {
             GlassTopAppBar(
                 title = stringResource(R.string.settings_about),
                 isContentScrolled = scroll.canScrollBackward,
                 expandable = false,
-                titleAlpha = { (scroll.value / 180f).coerceAtMost(1f) },
-                backgroundAlpha = { (scroll.value / 180f).coerceAtMost(1f) },
+                titleAlpha = { (scroll.value / titleDistance).coerceAtMost(1f) * (rail?.progress ?: 1f) },
+                backgroundAlpha = { (scroll.value / titleDistance).coerceAtMost(1f) },
                 navigationIcon = { TopBarButton(GuiseIcons.Back, onClick = onBack) },
             )
         },
@@ -104,7 +114,6 @@ internal fun AboutScreen(onBack: () -> Unit) {
             Column(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
-                    .widthIn(max = 1040.dp)
                     .fillMaxWidth()
                     .verticalScroll(scroll)
                     .padding(horizontal = UiSpacing.Page)
@@ -129,7 +138,7 @@ internal fun AboutScreen(onBack: () -> Unit) {
                         modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
                         fontSize = 35.sp,
                         fontWeight = FontWeight.Bold,
-                        color = lerp(colors.onSurface, colors.primary, 0.65f),
+                        color = lerp(colors.onSurface, if (dark) Color(0xFF9273E4) else colors.primary, 0.72f),
                     )
                     Text(
                         text = appVersionLabel,

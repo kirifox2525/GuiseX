@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_not_launchable">This app has no launchable activity</string>
-    <string name="app_name" translatable="false">Guise</string>
+    <string name="app_name" translatable="false">GuiseX</string>
     <string name="action_deploy">Deploy</string>
     <string name="action_template">Template</string>
     <string name="action_log">Log</string>

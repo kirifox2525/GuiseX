@@ -38,8 +38,6 @@ import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.LocalSceneBackdrop
 import com.houvven.guise.ui.components.miuix.PreferenceRow
 import com.houvven.guise.ui.components.miuix.UiSpacing
-import com.houvven.guise.ui.routing.LocalNavController
-import com.houvven.guise.ui.routing.NavRoutingTypes
 import com.houvven.guise.ui.theme.ThemeMode
 import com.houvven.guise.ui.theme.customThemeColor
 import com.houvven.guise.ui.theme.dynamicColor
@@ -89,7 +87,7 @@ private fun ThemeModeSetting() {
 }
 
 @Composable
-internal fun SettingScreen() {
+internal fun SettingScreen(onAbout: () -> Unit) {
     val context = LocalContext.current
     val showColorDialog = remember { mutableStateOf(false) }
     var launcherIconHidden by remember {
@@ -155,11 +153,7 @@ internal fun SettingScreen() {
                 headlineContent = { Text(stringResource(R.string.settings_about)) },
                 leadingContent = { Icon(GuiseIcons.Info, null) },
                 trailingContent = { Icon(GuiseIcons.Forward, null) },
-                modifier = Modifier.clickable {
-                    LocalNavController.current.navigate(NavRoutingTypes.ABOUT.name) {
-                        launchSingleTop = true
-                    }
-                },
+                modifier = Modifier.clickable(onClick = onAbout),
             )
         }
     }
