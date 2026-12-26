@@ -158,8 +158,10 @@ internal fun SettingScreen(onAbout: () -> Unit) {
         }
     }
 
+    val listState = rememberScrollState()
     val scrollBehavior = MiuixScrollBehavior()
     GuisePageScaffold(
+        isContentScrolled = { listState.canScrollBackward },
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             LauncherTopBar(title = stringResource(R.string.action_setting), scrollBehavior = scrollBehavior)
@@ -167,7 +169,7 @@ internal fun SettingScreen(onAbout: () -> Unit) {
     ) { padding ->
         Column(
             modifier = Modifier
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(listState)
                 .padding(top = padding.calculateTopPadding())
                 .clipScrollableContainer(Orientation.Vertical),
         ) {

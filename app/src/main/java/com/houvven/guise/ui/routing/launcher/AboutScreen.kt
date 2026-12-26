@@ -1,10 +1,11 @@
 package com.houvven.guise.ui.routing.launcher
 
 import android.graphics.Bitmap
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -19,28 +20,29 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableIntState
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.houvven.guise.R
@@ -52,178 +54,139 @@ import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuisePageScaffold
 import com.houvven.guise.ui.components.miuix.LocalPageBackdrop
-import com.houvven.guise.ui.components.miuix.PreferenceRow
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.miuix.effect.Os3Background
+import com.houvven.guise.ui.components.miuix.rememberCombinedBackdrop
+import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
 import com.houvven.guise.ui.components.simplify.SimplifyImage
 import com.houvven.guise.update.AppUpdateManager
 import com.houvven.guise.util.android.IntentUtils
 import top.yukonga.miuix.kmp.basic.Button
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.blur.Backdrop
+import top.yukonga.miuix.kmp.blur.layerBackdrop
+import top.yukonga.miuix.kmp.glass.GlassCard
 import top.yukonga.miuix.kmp.glass.GlassTopAppBar
+import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.window.WindowBottomSheet
 
 @Composable
 internal fun AboutScreen(onBack: () -> Unit) {
     val scroll = rememberScrollState()
-    val fadeDistance = with(LocalDensity.current) { 340.dp.toPx() }
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        Os3Background(
-            wide = useWideNavigation(maxWidth, maxHeight),
-            modifier = Modifier.fillMaxSize(),
-            alpha = { 1f - (scroll.value / fadeDistance).coerceIn(0f, 1f) },
-        ) {
-            AboutContent(onBack = onBack, scroll = scroll)
-        }
+        AboutScene(wide = useWideNavigation(maxWidth, maxHeight), onBack = onBack, scroll = scroll)
     }
 }
 
 @Composable
-internal fun AboutContent(onBack: () -> Unit, scroll: ScrollState, modifier: Modifier = Modifier) {
+internal fun AboutScene(
+    wide: Boolean,
+    onBack: () -> Unit,
+    scroll: ScrollState,
+    contentModifier: Modifier = Modifier,
+) {
+    val heroTravel = remember { mutableIntStateOf(0) }
+    val progress = remember(scroll) {
+        { (scroll.value.toFloat() / heroTravel.intValue.coerceAtLeast(1)).coerceIn(0f, 1f) }
+    }
+    val background = rememberSceneBackdrop()
+    Os3Background(
+        wide = wide,
+        modifier = Modifier.fillMaxSize(),
+        bgModifier = if (background != null) Modifier.layerBackdrop(background) else Modifier,
+        alpha = { 1f - progress() },
+    ) {
+        AboutContent(onBack, scroll, contentModifier, background, heroTravel, progress)
+    }
+}
+
+@Composable
+private fun AboutContent(
+    onBack: () -> Unit,
+    scroll: ScrollState,
+    modifier: Modifier,
+    background: Backdrop?,
+    heroTravel: MutableIntState,
+    progress: () -> Float,
+) {
     val receiptCode = remember { mutableStateOf<Bitmap?>(null) }
     val showDonationDialog = remember { mutableStateOf(false) }
     val showOpenSourceLicenses = remember { mutableStateOf(false) }
 
-    val colors = MiuixTheme.colorScheme
-    val dark = colors.surface.luminance() < 0.5f
-    val cardColors = CardDefaults.defaultColors(
-        color = colors.onSurface.copy(alpha = if (dark) 0.085f else 0.05f),
-        contentColor = colors.onSurface,
-    )
     val rail = LocalRail.current
-    val titleDistance = with(LocalDensity.current) { 64.dp.toPx() }
+    val showTitle by remember(progress) { derivedStateOf { progress() >= 0.45f } }
+    val titleAlpha by animateFloatAsState(if (showTitle) 1f else 0f, tween(200))
     GuisePageScaffold(
         modifier = modifier.fillMaxSize(),
         containerColor = Color.Transparent,
         topBar = {
-            val contentBackdrop = LocalPageBackdrop.current
+            val content = LocalPageBackdrop.current
+            val contentBackdrop = if (background != null && content != null) {
+                rememberCombinedBackdrop(background, content)
+            } else background
             GlassTopAppBar(
                 title = stringResource(R.string.settings_about),
                 isContentScrolled = scroll.canScrollBackward,
                 expandable = false,
                 backdrop = contentBackdrop,
                 progressiveBlur = contentBackdrop != null,
-                titleAlpha = { (scroll.value / titleDistance).coerceAtMost(1f) * (rail?.progress ?: 1f) },
-                backgroundAlpha = { (scroll.value / titleDistance).coerceAtMost(1f) },
+                // The background is already fading while the cards travel through the hero.
+                // Reveal the blur band only as the first card gets close to the bar.
+                backgroundAlpha = { ((progress() - 0.8f) / 0.2f).coerceIn(0f, 1f) },
+                titleAlpha = { titleAlpha * (rail?.progress ?: 1f) },
                 navigationIcon = { TopBarButton(GuiseIcons.Back, onClick = onBack) },
             )
         },
     ) { padding ->
         BoxWithConstraints(Modifier.fillMaxSize()) {
-            val viewportHeight = maxHeight - padding.calculateTopPadding() - padding.calculateBottomPadding()
-            val heroHeight = (viewportHeight * 0.46f).coerceIn(212.dp, 360.dp)
-            Column(
-                modifier = Modifier
-                    .align(Alignment.TopCenter)
-                    .fillMaxWidth()
-                    .verticalScroll(scroll)
-                    .padding(padding)
-                    .padding(horizontal = UiSpacing.Page)
-                    .padding(bottom = UiSpacing.Content),
-                verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
-            ) {
-                Column(
-                    modifier = Modifier.fillMaxWidth().heightIn(min = heroHeight).padding(vertical = 24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.Center,
-                ) {
-                    Image(
-                        painter = painterResource(R.drawable.ic_launcher_foreground),
-                        contentDescription = null,
-                        modifier = Modifier
-                            .size(88.dp)
-                            .aboutHeroExit(scroll, start = 96.dp, distance = 72.dp)
-                            .clip(RoundedCornerShape(24.dp))
-                            .background(colorResource(R.color.ic_launcher_background)),
+            val top = padding.calculateTopPadding()
+            val bottom = padding.calculateBottomPadding()
+            val viewport = (maxHeight - top - bottom).coerceAtLeast(0.dp)
+            val shortViewport = viewport < 480.dp
+            Layout(
+                modifier = Modifier.fillMaxSize(),
+                content = {
+                    AboutHero(
+                        modifier = Modifier.fillMaxWidth()
+                            .padding(padding)
+                            .padding(top = if (shortViewport) 56.dp else 92.dp,
+                                bottom = if (shortViewport) 80.dp else 126.dp),
+                        progress = progress,
                     )
-                    Text(
-                        text = stringResource(R.string.app_name),
-                        modifier = Modifier
-                            .padding(top = 12.dp, bottom = 4.dp)
-                            .aboutHeroExit(scroll, start = 48.dp, distance = 60.dp),
-                        fontSize = 35.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = lerp(colors.onSurface, if (dark) Color(0xFF9273E4) else colors.primary, 0.72f),
-                    )
-                    Text(
-                        text = appVersionLabel,
-                        modifier = Modifier.aboutHeroExit(scroll, start = 16.dp, distance = 56.dp),
-                        style = MiuixTheme.textStyles.body2,
-                        color = colors.onSurfaceVariantSummary,
-                    )
-                }
-                Card(Modifier.fillMaxWidth(), colors = cardColors) {
-                    PreferenceRow(
-                        headlineContent = { Text(stringResource(R.string.update_notification_channel)) },
-                        leadingContent = { Icon(GuiseIcons.Info, null) },
-                        trailingContent = {
-                            ActionButton(
-                                onClick = { AppUpdateManager.check(manual = true) },
-                                enabled = !AppUpdateManager.checking,
-                            ) {
-                                if (AppUpdateManager.checking) {
-                                    CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                                    Spacer(Modifier.width(8.dp))
-                                }
-                                Text(
-                                    text = stringResource(R.string.update_check_action),
-                                    style = MiuixTheme.textStyles.button,
-                                )
-                                if (AppUpdateManager.detectedUpdate != null) {
-                                    Spacer(Modifier.width(6.dp))
-                                    Box(
-                                        Modifier
-                                            .size(7.dp)
-                                            .clip(CircleShape)
-                                            .background(MiuixTheme.colorScheme.error),
-                                    )
-                                }
-                            }
-                        },
-                    )
-                }
-                Card(Modifier.fillMaxWidth(), colors = cardColors) {
-                    PreferenceRow(
-                        headlineContent = { Text(stringResource(R.string.maintainer_name)) },
-                        supportingContent = { Text(stringResource(R.string.maintainer_description)) },
-                        leadingContent = { Icon(GuiseIcons.Profile, contentDescription = null) },
-                    )
-                    PreferenceRow(
-                        headlineContent = { Text(stringResource(R.string.original_author_name)) },
-                        supportingContent = {
-                            Text(stringResource(R.string.original_author_entry_description))
-                        },
-                        leadingContent = { Icon(GuiseIcons.OriginalAuthor, contentDescription = null) },
-                        trailingContent = {
-                            Icon(GuiseIcons.Forward, contentDescription = null)
-                        },
-                        modifier = Modifier.clickable { showDonationDialog.value = true },
-                    )
-                }
-                Card(Modifier.fillMaxWidth(), colors = cardColors) {
-                    LinkSettingItem(
-                        icon = GuiseIcons.SourceCode,
-                        title = stringResource(R.string.settings_view_source_code),
-                        summary = stringResource(R.string.settings_view_source_code_summary),
-                        url = "https://github.com/kirifox2525/GuiseX",
-                    )
-                    PreferenceRow(
-                        headlineContent = { Text(stringResource(R.string.settings_open_source_licenses)) },
-                        supportingContent = {
-                            Text(stringResource(R.string.settings_open_source_licenses_summary))
-                        },
-                        leadingContent = { Icon(GuiseIcons.Licenses, contentDescription = null) },
-                        trailingContent = {
-                            Icon(GuiseIcons.Forward, contentDescription = null)
-                        },
-                        modifier = Modifier.clickable { showOpenSourceLicenses.value = true },
-                    )
+                    Column(
+                        modifier = Modifier.fillMaxSize()
+                            .verticalScroll(scroll)
+                            .padding(padding)
+                            .padding(horizontal = UiSpacing.Page),
+                    ) {
+                        // The cards scroll independently of the logo, like the Miuix demo.
+                        Spacer(Modifier.layout { measurable, constraints ->
+                            val height = heroTravel.intValue
+                            val spacer = measurable.measure(constraints.copy(
+                                minHeight = height, maxHeight = height,
+                            ))
+                            layout(spacer.width, spacer.height) { spacer.placeRelative(0, 0) }
+                        })
+                        Box(Modifier.fillMaxWidth().heightIn(min = viewport)) {
+                            AboutInfoCard(
+                                onDonate = { showDonationDialog.value = true },
+                                onLicenses = { showOpenSourceLicenses.value = true },
+                            )
+                        }
+                    }
+                },
+            ) { measurables, constraints ->
+                val hero = measurables[0].measure(constraints.copy(minHeight = 0))
+                heroTravel.intValue = (hero.height - top.roundToPx() - bottom.roundToPx()).coerceAtLeast(0)
+                val info = measurables[1].measure(constraints)
+                layout(info.width, info.height) {
+                    hero.placeRelative(0, 0)
+                    info.placeRelative(0, 0)
                 }
             }
         }
@@ -290,30 +253,100 @@ internal fun AboutContent(onBack: () -> Unit, scroll: ScrollState, modifier: Mod
 }
 
 @Composable
-private fun LinkSettingItem(icon: ImageVector, title: String, summary: String, url: String) {
-    PreferenceRow(
-        headlineContent = { Text(title) },
-        supportingContent = {
-            Text(summary, maxLines = 1, overflow = TextOverflow.Ellipsis)
-        },
-        leadingContent = { Icon(icon, contentDescription = null) },
-        trailingContent = {
-            Icon(GuiseIcons.Forward, contentDescription = null)
-        },
-        modifier = Modifier.clickable { IntentUtils.openBrowser(url) },
-    )
+private fun AboutHero(modifier: Modifier, progress: () -> Float) {
+    val colors = MiuixTheme.colorScheme
+    val fullyCollapsed by remember(progress) { derivedStateOf { progress() >= 0.5f } }
+    Column(
+        modifier = modifier.then(if (fullyCollapsed) Modifier.clearAndSetSemantics {} else Modifier),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        // The launcher foreground has adaptive-icon safe-zone padding. Zoom in on the
+        // GuiseX emblem and tint it for the theme, without the launcher tile.
+        Image(
+            painter = painterResource(R.drawable.ic_launcher_foreground),
+            contentDescription = null,
+            colorFilter = ColorFilter.tint(colors.onBackground),
+            modifier = Modifier
+                .size(100.dp)
+                .aboutHeroExit(progress, start = 0.35f)
+                .graphicsLayer {
+                    scaleX = 2.15f
+                    scaleY = 2.15f
+                },
+        )
+        Text(
+            text = stringResource(R.string.app_name),
+            modifier = Modifier.padding(top = 12.dp, bottom = 5.dp)
+                .aboutHeroExit(progress, start = 0.20f),
+            fontSize = 35.sp,
+            fontWeight = FontWeight.Bold,
+            color = colors.onBackground,
+        )
+        Text(
+            text = appVersionLabel,
+            modifier = Modifier.aboutHeroExit(progress, start = 0.05f),
+            fontSize = 14.sp,
+            color = colors.onSurfaceVariantSummary,
+        )
+    }
 }
 
 @Composable
-private fun Modifier.aboutHeroExit(scroll: ScrollState, start: Dp, distance: Dp): Modifier {
-    val density = LocalDensity.current
-    val startPx = with(density) { start.toPx() }
-    val distancePx = with(density) { distance.toPx() }
-    return graphicsLayer {
-        val progress = ((scroll.value - startPx) / distancePx).coerceIn(0f, 1f)
-        alpha = 1f - progress
-        val scale = 1f - 0.035f * progress
-        scaleX = scale
-        scaleY = scale
+private fun AboutInfoCard(onDonate: () -> Unit, onLicenses: () -> Unit) {
+    GlassCard(Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
+        BasicComponent(
+            title = stringResource(R.string.update_notification_channel),
+            endActions = {
+                ActionButton(
+                    onClick = { AppUpdateManager.check(manual = true) },
+                    enabled = !AppUpdateManager.checking,
+                ) {
+                    if (AppUpdateManager.checking) {
+                        CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                        Spacer(Modifier.width(8.dp))
+                    }
+                    Text(
+                        text = stringResource(R.string.update_check_action),
+                        style = MiuixTheme.textStyles.button,
+                    )
+                    if (AppUpdateManager.detectedUpdate != null) {
+                        Spacer(Modifier.width(6.dp))
+                        Box(Modifier.size(7.dp).clip(CircleShape).background(MiuixTheme.colorScheme.error))
+                    }
+                }
+            },
+        )
+        BasicComponent(
+            title = stringResource(R.string.maintainer_name),
+            summary = stringResource(R.string.maintainer_description),
+        )
+        ArrowPreference(
+            title = stringResource(R.string.original_author_name),
+            summary = stringResource(R.string.original_author_entry_description),
+            onClick = onDonate,
+        )
+        ArrowPreference(
+            title = stringResource(R.string.settings_view_source_code),
+            endActions = {
+                Text(
+                    text = "GitHub",
+                    style = MiuixTheme.textStyles.body2,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantActions,
+                )
+            },
+            onClick = { IntentUtils.openBrowser("https://github.com/kirifox2525/GuiseX") },
+        )
+        ArrowPreference(
+            title = stringResource(R.string.settings_open_source_licenses),
+            onClick = onLicenses,
+        )
     }
+}
+
+private fun Modifier.aboutHeroExit(progress: () -> Float, start: Float): Modifier = graphicsLayer {
+    val phase = ((progress() - start) / 0.15f).coerceIn(0f, 1f)
+    alpha = 1f - phase
+    val scale = 1f - 0.05f * phase
+    scaleX = scale
+    scaleY = scale
 }

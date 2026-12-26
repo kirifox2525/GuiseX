@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.runtime.Composable
@@ -113,8 +114,10 @@ internal fun LogScreen() {
         }
     }
 
+    val listState = rememberLazyListState()
     val scrollBehavior = MiuixScrollBehavior()
     GuisePageScaffold(
+        isContentScrolled = { listState.canScrollBackward },
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             LauncherTopBar(
@@ -159,6 +162,7 @@ internal fun LogScreen() {
         },
     ) { paddingValues ->
         LazyColumn(
+            state = listState,
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 top = paddingValues.calculateTopPadding(),

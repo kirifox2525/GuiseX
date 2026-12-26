@@ -144,7 +144,6 @@
     <string name="update_already_latest">You’re up to date (%1$s)</string>
     <string name="update_check_failed">Unable to check for updates. Please try again later.</string>
     <string name="update_available_title">New version %1$s</string>
-    <string name="update_preview_only">Upstream update preview · download disabled</string>
     <string name="update_notes">What’s new</string>
     <string name="update_action">Update</string>
     <string name="update_install">Install</string>

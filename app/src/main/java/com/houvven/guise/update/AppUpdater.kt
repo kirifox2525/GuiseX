@@ -33,13 +33,7 @@ data class UpdateDownloadProgress(
 )
 
 private const val UPDATE_REPOSITORY = "kirifox2525/GuiseX"
-private const val UPSTREAM_UPDATE_REPOSITORY = "daxiaamu/Guise_Reborn"
-// Temporary upstream feed for exercising the update prompt. Never used by release builds.
-private const val PREVIEW_UPSTREAM_UPDATE_DIALOG = true
-internal val upstreamUpdatePreviewEnabled = BuildConfig.DEBUG && PREVIEW_UPSTREAM_UPDATE_DIALOG
-private val activeUpdateRepository =
-    if (upstreamUpdatePreviewEnabled) UPSTREAM_UPDATE_REPOSITORY else UPDATE_REPOSITORY
-private val activeReleasesUrl = "https://github.com/$activeUpdateRepository/releases"
+private const val UPDATE_RELEASES_URL = "https://github.com/$UPDATE_REPOSITORY/releases"
 private const val RELEASE_MANIFEST = "latest-release.json"
 private const val PRERELEASE_MANIFEST = "latest-prerelease.json"
 
@@ -287,7 +281,7 @@ class AppUpdater {
         check(versionName.isNotBlank()) { "Missing versionName" }
         val releaseUrl = json.optString("releaseUrl")
             .ifBlank { RELEASES_URL }
-        validateUpdateReleaseUrl(releaseUrl, activeUpdateRepository)
+        validateUpdateReleaseUrl(releaseUrl)
         val apkUrls = buildList {
             json.optJSONArray("apkUrls")?.let { urls ->
                 repeat(urls.length()) { index ->
@@ -308,7 +302,7 @@ class AppUpdater {
             },
             notes = json.optString("notes").trim(),
             releaseUrl = releaseUrl,
-            apkUrls = officialReleaseAssets(apkUrls, activeUpdateRepository),
+            apkUrls = guiseXReleaseAssets(apkUrls),
             apkSha256 = apkSha256,
         )
     }
@@ -326,8 +320,8 @@ class AppUpdater {
     }.getOrDefault(emptyList())
 
     companion object {
-        val RELEASES_URL = activeReleasesUrl
-        private val MANIFEST_REPOSITORY_PATH = "$activeUpdateRepository@main"
+        const val RELEASES_URL = UPDATE_RELEASES_URL
+        private const val MANIFEST_REPOSITORY_PATH = "$UPDATE_REPOSITORY@main"
         private const val CONNECT_TIMEOUT_MS = 6_000
         private const val READ_TIMEOUT_MS = 8_000
         const val UPDATE_PREFERENCES = "app_update"
@@ -343,11 +337,11 @@ class AppUpdater {
         private val DOWNLOAD_PLAN_LOCK = Any()
         private val SHA256_PATTERN = Regex("[0-9a-f]{64}")
         private fun updateSources(manifestName: String) = listOf(
-            "https://api.github.com/repos/$activeUpdateRepository/contents/$manifestName?ref=main",
+            "https://api.github.com/repos/$UPDATE_REPOSITORY/contents/$manifestName?ref=main",
             "https://cdn.jsdelivr.net/gh/$MANIFEST_REPOSITORY_PATH/$manifestName",
             "https://fastly.jsdelivr.net/gh/$MANIFEST_REPOSITORY_PATH/$manifestName",
             "https://gcore.jsdelivr.net/gh/$MANIFEST_REPOSITORY_PATH/$manifestName",
-            "https://raw.githubusercontent.com/$activeUpdateRepository/main/$manifestName",
+            "https://raw.githubusercontent.com/$UPDATE_REPOSITORY/main/$manifestName",
         )
     }
 }
@@ -355,15 +349,14 @@ class AppUpdater {
 object UpdatePromptPreferences {
     private const val PREFERENCES = "app_update"
     // The upstream project used its own versionCode sequence.
-    private val ignoredVersionKey =
-        if (upstreamUpdatePreviewEnabled) "ignored_preview_upstream_version_code" else "ignored_guisex_version_code"
+    private const val KEY_IGNORED_VERSION = "ignored_guisex_version_code"
 
     fun ignore(context: Context, versionCode: Int) {
-        preferences(context).edit().putInt(ignoredVersionKey, versionCode).apply()
+        preferences(context).edit().putInt(KEY_IGNORED_VERSION, versionCode).apply()
     }
 
     fun isIgnored(context: Context, versionCode: Int): Boolean =
-        preferences(context).getInt(ignoredVersionKey, 0) >= versionCode
+        preferences(context).getInt(KEY_IGNORED_VERSION, 0) >= versionCode
 
     private fun preferences(context: Context) =
         context.applicationContext.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)

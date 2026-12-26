@@ -13,14 +13,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
 import com.houvven.guise.ui.components.miuix.LocalPageBackdrop
+import com.houvven.guise.ui.components.miuix.LocalPageScrolled
 import com.houvven.guise.ui.components.miuix.TopBarActions
-import com.houvven.guise.ui.components.miuix.effect.Os3Background
 import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
 import com.houvven.guise.ui.routing.LocalNavController
 import com.houvven.guise.ui.routing.NavRoutingTypes
@@ -74,6 +73,8 @@ internal fun LauncherTopBar(
     GlassTopAppBar(
         title = title,
         scrollBehavior = scrollBehavior,
+        // Nested-scroll offsets can reset independently of the items, especially on wide screens.
+        isContentScrolled = LocalPageScrolled.current(),
         backdrop = backdrop,
         progressiveBlur = backdrop != null,
         expandable = rail == null && expandable,
@@ -99,7 +100,6 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
     val items = pages.map { GlassNavigationItem(icon = it.selectedIcon, label = it.label()) }
     var aboutOpen by rememberSaveable { mutableStateOf(false) }
     val aboutScroll = rememberScrollState()
-    val fadeDistance = with(LocalDensity.current) { 340.dp.toPx() }
     val select: (Int) -> Unit = { index ->
         aboutOpen = false
         scope.launch { pager.animateScrollToPage(index) }
@@ -125,17 +125,12 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
                     label = "About pane",
                 ) { showAbout ->
                     if (showAbout) {
-                        Os3Background(
+                        AboutScene(
                             wide = wide,
-                            modifier = Modifier.fillMaxSize(),
-                            alpha = { 1f - (aboutScroll.value / fadeDistance).coerceIn(0f, 1f) },
-                        ) {
-                            AboutContent(
-                                onBack = { aboutOpen = false },
-                                scroll = aboutScroll,
-                                modifier = Modifier.padding(start = start),
-                            )
-                        }
+                            onBack = { aboutOpen = false },
+                            scroll = aboutScroll,
+                            contentModifier = Modifier.padding(start = start),
+                        )
                     } else {
                         HorizontalPager(
                             state = pager,

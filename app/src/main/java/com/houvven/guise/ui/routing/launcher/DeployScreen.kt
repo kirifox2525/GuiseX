@@ -250,6 +250,7 @@ fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
     }
 
     GuisePageScaffold(
+        isContentScrolled = { listState.canScrollBackward },
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         contentWindowInsets = WindowInsets(0),
         topBar = { Bar() }

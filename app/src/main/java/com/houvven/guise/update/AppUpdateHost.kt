@@ -126,7 +126,6 @@ fun AppUpdateHost() {
     val configuration = LocalConfiguration.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val downloadFailedMessage = stringResource(R.string.update_download_failed)
-    val previewMessage = stringResource(R.string.update_preview_only)
     val updater = remember { AppUpdater() }
     var downloadId by remember(info.versionCode) { mutableStateOf<Long?>(null) }
     var readyDownloadId by remember(info.versionCode) { mutableStateOf<Long?>(null) }
@@ -134,7 +133,6 @@ fun AppUpdateHost() {
     var error by remember(info.versionCode) { mutableStateOf<String?>(null) }
 
     LaunchedEffect(info.versionCode) {
-        if (upstreamUpdatePreviewEnabled) return@LaunchedEffect
         UpdateInstaller.pending(context, info.versionCode, info.apkSha256)
             .takeIf {
                 it >= 0L &&
@@ -229,9 +227,6 @@ fun AppUpdateHost() {
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                if (upstreamUpdatePreviewEnabled) {
-                    Text(previewMessage, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
-                }
                 if (info.notes.isNotBlank()) {
                     GlassCard(
                         modifier = Modifier.fillMaxWidth(),
@@ -261,9 +256,8 @@ fun AppUpdateHost() {
             GlassDialogButton(
                 modifier = Modifier.fillMaxWidth(),
                 role = GlassDialogButtonRole.Primary,
-                enabled = downloadId == null && !upstreamUpdatePreviewEnabled,
+                enabled = downloadId == null,
                 onClick = {
-                    if (upstreamUpdatePreviewEnabled) return@GlassDialogButton
                     error = null
                     val readyId = readyDownloadId
                     if (readyId != null) {

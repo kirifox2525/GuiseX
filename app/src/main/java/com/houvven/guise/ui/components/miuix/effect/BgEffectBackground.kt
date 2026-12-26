@@ -5,6 +5,7 @@ package com.houvven.guise.ui.components.miuix.effect
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Spacer
@@ -37,7 +38,10 @@ internal fun Os3Background(
         } else null
     }
     if (painter == null) {
-        Box(modifier = modifier, content = content)
+        Box(modifier = modifier) {
+            Spacer(Modifier.fillMaxSize().then(bgModifier).background(MiuixTheme.colorScheme.surface))
+            content()
+        }
         return
     }
     Box(
