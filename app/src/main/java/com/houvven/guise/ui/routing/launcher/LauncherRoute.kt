@@ -1,7 +1,5 @@
 package com.houvven.guise.ui.routing.launcher
 
-import android.net.Uri
-import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -21,8 +19,10 @@ import com.houvven.guise.ui.components.miuix.LocalPageBackdrop
 import com.houvven.guise.ui.components.miuix.LocalPageScrolled
 import com.houvven.guise.ui.components.miuix.TopBarActions
 import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
-import com.houvven.guise.ui.routing.LocalNavController
-import com.houvven.guise.ui.routing.NavRoutingTypes
+import com.houvven.guise.ui.routing.EntryBackHandler
+import com.houvven.guise.ui.routing.GuiseRoute
+import com.houvven.guise.ui.routing.LocalNavigator
+import com.houvven.guise.ui.routing.open
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.*
 import top.yukonga.miuix.kmp.blur.layerBackdrop
@@ -92,6 +92,7 @@ internal fun useWideNavigation(width: Dp, height: Dp): Boolean =
 
 @Composable
 private fun LauncherContent(onOpen: (String, String) -> Unit) {
+    val navigator = LocalNavigator.current
     val pages = LauncherScreenType.entries
     val pager = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
@@ -105,7 +106,7 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
         scope.launch { pager.animateScrollToPage(index) }
     }
 
-    BackHandler(enabled = aboutOpen) { aboutOpen = false }
+    EntryBackHandler(enabled = aboutOpen) { aboutOpen = false }
     BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
         val wide = useWideNavigation(maxWidth, maxHeight)
         val start = if (wide) {
@@ -148,9 +149,7 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
                                             aboutOpen = true
                                             scope.launch { aboutScroll.scrollTo(0) }
                                         } else {
-                                            LocalNavController.current.navigate(NavRoutingTypes.ABOUT.name) {
-                                                launchSingleTop = true
-                                            }
+                                            navigator.open(GuiseRoute.About)
                                         }
                                     })
                                 }
@@ -182,11 +181,8 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
 
 @Composable
 fun LauncherRoute() {
+    val navigator = LocalNavigator.current
     LauncherContent { name, packageName ->
-        LocalNavController.current.navigate(
-            "${NavRoutingTypes.DEPLOY_CONFIG.name}/${Uri.encode(packageName)}?appName=${Uri.encode(name)}",
-        ) {
-            launchSingleTop = true
-        }
+        navigator.open(GuiseRoute.AppDetails(packageName, name))
     }
 }

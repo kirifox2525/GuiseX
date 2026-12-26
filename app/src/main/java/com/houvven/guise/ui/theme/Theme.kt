@@ -8,10 +8,17 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.core.view.WindowCompat
 import top.yukonga.miuix.kmp.theme.ColorSchemeMode
 import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.theme.TextStyles
 import top.yukonga.miuix.kmp.theme.ThemeController
+
+// Match the title of Miuix BasicComponent in app-specific list and card rows.
+internal val TextStyles.itemTitle: TextStyle
+    get() = headline1.copy(fontWeight = FontWeight.Medium)
 
 @Composable
 fun GuiseTheme(

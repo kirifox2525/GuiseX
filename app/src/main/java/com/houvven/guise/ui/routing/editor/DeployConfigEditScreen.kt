@@ -2,7 +2,6 @@ package com.houvven.guise.ui.routing.editor
 
 import android.annotation.SuppressLint
 import android.widget.Toast
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -27,6 +26,7 @@ import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuiseTopBar
 import com.houvven.guise.ui.components.miuix.TopBarButton
+import com.houvven.guise.ui.routing.EntryBackHandler
 import com.houvven.guise.ui.utils.oneClickRandom
 import com.houvven.guise.xposed.config.ModuleConfig
 import com.houvven.guise.xposed.config.ModuleConfigManager
@@ -115,7 +115,7 @@ fun DeployConfigEditScreen(
     }
 
     // Let NavHost animate ordinary Back; intercept only if a decision is required.
-    BackHandler(enabled = requiresExitDecision) { requestExit() }
+    EntryBackHandler(enabled = requiresExitDecision) { requestExit() }
 
     SaveTemplate(isSaveRequest, moduleConfigManager.config)
 

@@ -1,20 +1,13 @@
 package com.houvven.guise.ui.routing
 
-import android.annotation.SuppressLint
-import android.net.Uri
-import androidx.activity.compose.BackHandler
-import androidx.activity.compose.LocalActivity
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.navigation.NamedNavArgument
-import androidx.navigation.NavBackStackEntry
-import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavHostController
-import androidx.navigation.NavType
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
-import com.houvven.guise.db.Template
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.Modifier
+import androidx.navigationevent.NavigationEventInfo
+import androidx.navigationevent.compose.NavigationBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState
 import com.houvven.guise.ui.routing.editor.AddTemplateScreen
 import com.houvven.guise.ui.routing.editor.DeployConfigEditScreen
 import com.houvven.guise.ui.routing.editor.EditTemplateScreen
@@ -23,80 +16,71 @@ import com.houvven.guise.ui.routing.launcher.LauncherRoute
 import com.houvven.guise.ui.routing.launcher.TemplateQrScannerScreen
 import com.houvven.guise.ui.routing.template.EnableTemplateScreen
 import com.houvven.guise.ui.theme.predictiveBack
+import top.yukonga.miuix.kmp.nav.core.NavController
+import top.yukonga.miuix.kmp.nav.core.NavDisplay
+import top.yukonga.miuix.kmp.nav.core.NavDisplayEffects
+import top.yukonga.miuix.kmp.nav.core.rememberNavController
+import top.yukonga.miuix.kmp.nav.core.rememberNavSystemCornerRadius
 
-@SuppressLint("StaticFieldLeak")
-object LocalNavController {
-    lateinit var current: NavHostController
+internal val LocalNavigator = staticCompositionLocalOf<NavController> {
+    error("No navigation controller")
+}
+
+internal fun NavController.open(route: GuiseRoute) {
+    if (route !in backStack) push(route)
+}
+
+// Use the entry's dispatcher so covered pages cannot consume a back gesture.
+@Composable
+internal fun EntryBackHandler(enabled: Boolean, onBack: () -> Unit) {
+    NavigationBackHandler(
+        state = rememberNavigationEventState(NavigationEventInfo.None),
+        isBackEnabled = enabled,
+        onBackCompleted = onBack,
+    )
+}
+
+@Composable
+private fun DetailEntry(onBack: () -> Unit, content: @Composable () -> Unit) {
+    // When preview is disabled, consume Back only on completion. An editor can still
+    // override this handler with its own unsaved-change confirmation.
+    EntryBackHandler(enabled = !predictiveBack.value, onBack = onBack)
+    content()
 }
 
 @Composable
 fun NavigationRoute() {
-    val navController = rememberNavController()
-    val activity = LocalActivity.current
-    LocalNavController.current = navController
-    fun NavGraphBuilder.defaultPage(
-        route: String,
-        arguments: List<NamedNavArgument> = emptyList(),
-        content: @Composable (NavBackStackEntry) -> Unit,
-    ) {
-        composable(route, arguments = arguments) { entry ->
-            // A regular Back press still works when the user turns preview off.
-            BackHandler(enabled = !predictiveBack.value) {
-                if (!navController.popBackStack()) activity?.finish()
+    val navigator = rememberNavController<GuiseRoute>(GuiseRoute.Launcher)
+    val pop: () -> Unit = { navigator.pop() }
+
+    CompositionLocalProvider(LocalNavigator provides navigator) {
+        // Don't override the transition: the display owns push, pop, and predictive back.
+        NavDisplay(
+            navController = navigator,
+            modifier = Modifier.fillMaxSize(),
+            effects = NavDisplayEffects(cornerClipRadius = rememberNavSystemCornerRadius()),
+        ) {
+            entry<GuiseRoute.Launcher> { LauncherRoute() }
+            entry<GuiseRoute.About> {
+                DetailEntry(pop) { AboutScreen(onBack = pop) }
             }
-            content(entry)
+            entry<GuiseRoute.AppDetails> { route ->
+                DetailEntry(pop) {
+                    DeployConfigEditScreen(
+                        name = route.appName.ifBlank { route.packageName },
+                        packageName = route.packageName,
+                        onExit = pop,
+                    )
+                }
+            }
+            entry<GuiseRoute.AddTemplate> { DetailEntry(pop) { AddTemplateScreen() } }
+            entry<GuiseRoute.ScanTemplateQr> { DetailEntry(pop) { TemplateQrScannerScreen() } }
+            entry<GuiseRoute.EditTemplate> { route ->
+                DetailEntry(pop) { EditTemplateScreen(route.template) }
+            }
+            entry<GuiseRoute.EnableTemplate> { route ->
+                DetailEntry(pop) { EnableTemplateScreen(route.template) }
+            }
         }
     }
-
-    NavHost(
-        navController = navController,
-        startDestination = NavRoutingTypes.LAUNCHER.name,
-    ) {
-        defaultPage(NavRoutingTypes.LAUNCHER.name) { LauncherRoute() }
-
-        defaultPage(
-            route = "${NavRoutingTypes.DEPLOY_CONFIG.name}/{packageName}?appName={appName}",
-            arguments = listOf(
-                navArgument("packageName") { type = NavType.StringType },
-                navArgument("appName") { type = NavType.StringType; nullable = true },
-            ),
-        ) { entry ->
-            val args = requireNotNull(entry.arguments)
-            val packageName = requireNotNull(args.getString("packageName"))
-            DeployConfigEditScreen(
-                name = args.getString("appName").takeUnless { it.isNullOrBlank() } ?: packageName,
-                packageName = packageName,
-                onExit = { navController.popBackStack() },
-            )
-        }
-
-        defaultPage(NavRoutingTypes.ABOUT.name) {
-            AboutScreen(onBack = { navController.popBackStack() })
-        }
-
-        defaultPage(NavRoutingTypes.ADD_TEMPLATE.name) { AddTemplateScreen() }
-
-        defaultPage(NavRoutingTypes.SCAN_TEMPLATE_QR.name) { TemplateQrScannerScreen() }
-
-        defaultPage(
-            route = "${NavRoutingTypes.EDIT_TEMPLATE.name}/{template}",
-            arguments = listOf(navArgument("template") { type = NavType.StringType })
-        ) {
-            val template = Template.deserialization(it.arguments!!.getString("template")!!)
-            EditTemplateScreen(template)
-        }
-
-        defaultPage(
-            route = "${NavRoutingTypes.ENABLE_TEMPLATE.name}/{template}",
-            arguments = listOf(navArgument("template") { type = NavType.StringType })
-        ) {
-            val template = Template.deserialization(it.arguments!!.getString("template")!!)
-            EnableTemplateScreen(template)
-        }
-    }
-}
-
-
-fun NavHostController.navigateWithTemplate(route: String, template: Template) {
-    navigate("$route/${Uri.encode(template.serialization())}")
 }

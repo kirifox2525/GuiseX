@@ -53,9 +53,9 @@ import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.simplify.SimplifyDropdownMenuItem
 import com.houvven.guise.ui.components.simplify.SimplifyImage
 import com.houvven.guise.ui.routing.LauncherState
-import com.houvven.guise.ui.routing.LocalNavController
-import com.houvven.guise.ui.routing.NavRoutingTypes
-import com.houvven.guise.ui.routing.navigateWithTemplate
+import com.houvven.guise.ui.routing.LocalNavigator
+import com.houvven.guise.ui.routing.GuiseRoute
+import com.houvven.guise.ui.routing.open
 import com.houvven.guise.ui.routing.template.EnableTemplateDialog
 import com.houvven.guise.ui.utils.encodeTemplateQrBitmaps
 import com.houvven.guise.ui.utils.saveBitmapToDownloadDir
@@ -64,6 +64,7 @@ import com.houvven.guise.xposed.config.ModuleConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
@@ -85,6 +86,7 @@ private val requestEnableTemplate = mutableStateOf<Template?>(null)
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Modifier) {
+    val navigator = LocalNavigator.current
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
@@ -135,7 +137,7 @@ private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Mod
                     Text(
                         text = template.name,
                         modifier = Modifier.weight(1f),
-                        style = MiuixTheme.textStyles.subtitle,
+                        style = MiuixTheme.textStyles.itemTitle,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -171,7 +173,7 @@ private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Mod
                     Spacer(modifier = Modifier.height(2.dp))
                     Text(
                         text = template.description!!,
-                        style = MiuixTheme.textStyles.footnote1,
+                        style = MiuixTheme.textStyles.body2,
                         color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                         maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
@@ -209,11 +211,7 @@ private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Mod
                         requestEnable.value = true
                         requestEnableTemplate.value = template
                     } else {
-                        val navHostController = LocalNavController.current
-                        navHostController.navigateWithTemplate(
-                            NavRoutingTypes.ENABLE_TEMPLATE.name,
-                            template,
-                        )
+                        navigator.open(GuiseRoute.EnableTemplate(template.copy()))
                     }
                 },
                 onLongClick = { expanded = true },
@@ -226,10 +224,7 @@ private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Mod
         ) {
             SimplifyDropdownMenuItem(text = stringResource(R.string.edit), onClick = {
                 expanded = false
-                LocalNavController.current.navigateWithTemplate(
-                    NavRoutingTypes.EDIT_TEMPLATE.name,
-                    template,
-                )
+                navigator.open(GuiseRoute.EditTemplate(template.copy()))
             })
             SimplifyDropdownMenuItem(text = stringResource(R.string.export_qr), onClick = {
                 expanded = false
@@ -277,7 +272,7 @@ private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Mod
 internal fun TemplateScreen() {
     val context = LocalContext.current
     val resources = LocalResources.current
-    val navController = LocalNavController.current
+    val navController = LocalNavigator.current
     val scope = rememberCoroutineScope()
     val templates = LauncherState.templates.value
     val configurationRevision = PackageConfig.configurationRevision.intValue
@@ -320,7 +315,7 @@ internal fun TemplateScreen() {
                     icon = GuiseIcons.Add,
                     description = stringResource(R.string.add_template),
                     onClick = {
-                        navController.navigate(NavRoutingTypes.ADD_TEMPLATE.name) { launchSingleTop = true }
+                        navController.open(GuiseRoute.AddTemplate)
                     },
                 )
                 GlassActionMenu(
@@ -340,7 +335,7 @@ internal fun TemplateScreen() {
                         mode = mode,
                         onDismiss = { transferDialog = null },
                         onScanQr = {
-                            navController.navigate(NavRoutingTypes.SCAN_TEMPLATE_QR.name)
+                            navController.open(GuiseRoute.ScanTemplateQr)
                         },
                     )
                 }

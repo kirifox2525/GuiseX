@@ -43,7 +43,7 @@ import com.houvven.guise.ui.components.miuix.GuisePageScaffold
 import com.houvven.guise.ui.components.miuix.GuiseTopBar
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.routing.LauncherState
-import com.houvven.guise.ui.routing.LocalNavController
+import com.houvven.guise.ui.routing.LocalNavigator
 import com.houvven.guise.ui.utils.QrCodeCodec
 import com.houvven.guise.ui.utils.decodeTemplateQrImage
 import java.util.concurrent.Executors
@@ -62,7 +62,7 @@ internal fun TemplateQrScannerScreen() {
     val context = LocalContext.current
     val resources = LocalResources.current
     val lifecycleOwner = LocalLifecycleOwner.current
-    val navController = LocalNavController.current
+    val navController = LocalNavigator.current
     val scope = rememberCoroutineScope()
     var cameraAllowed by remember {
         mutableStateOf(ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED)
@@ -87,7 +87,7 @@ internal fun TemplateQrScannerScreen() {
                                 GlobalSnackbarHost.showByDismissPrevious(
                                     resources.getString(R.string.import_success)
                                 )
-                                navController.popBackStack()
+                                navController.pop()
                             }
                             .onFailure {
                                 handled.set(false)
@@ -175,7 +175,7 @@ internal fun TemplateQrScannerScreen() {
             GuiseTopBar(
                 title = stringResource(R.string.scan_qr_code),
                 navigationIcon = {
-                    TopBarButton(GuiseIcons.Back, onClick = { navController.popBackStack() })
+                    TopBarButton(GuiseIcons.Back, onClick = { navController.pop() })
                 },
             )
         },

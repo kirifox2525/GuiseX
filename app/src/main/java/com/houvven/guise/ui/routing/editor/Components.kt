@@ -20,10 +20,10 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.houvven.guise.R
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.UiSpacing
+import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
@@ -83,7 +83,7 @@ internal fun ContainerSwitch(
             Text(
                 text = label,
                 modifier = Modifier.weight(1f).padding(end = UiSpacing.Gap),
-                fontSize = 16.sp,
+                style = MiuixTheme.textStyles.itemTitle,
                 color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
             Switch(checked = state.value, onCheckedChange = { state.value = it })
@@ -103,7 +103,7 @@ private fun ConfigItem(
             Text(
                 text = text,
                 modifier = Modifier.padding(start = UiSpacing.Label, top = 4.dp, end = UiSpacing.Label),
-                style = MiuixTheme.textStyles.footnote1,
+                style = MiuixTheme.textStyles.body2,
                 color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
         }

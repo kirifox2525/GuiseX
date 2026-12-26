@@ -108,10 +108,8 @@ internal fun SettingScreen(onAbout: () -> Unit) {
             )
             AnimatedVisibility(visible = dynamicColor.value) {
                 PreferenceRow(
-                    headlineContent = { Text(stringResource(R.string.settings_custom_theme_color)) },
-                    supportingContent = {
-                        Text(stringResource(R.string.settings_custom_theme_color_summary))
-                    },
+                    title = stringResource(R.string.settings_custom_theme_color),
+                    summary = stringResource(R.string.settings_custom_theme_color_summary),
                     leadingContent = {
                         Box(
                             Modifier
@@ -127,7 +125,7 @@ internal fun SettingScreen(onAbout: () -> Unit) {
                             contentDescription = null,
                         )
                     },
-                    modifier = Modifier.clickable { showColorDialog.value = true },
+                    onClick = { showColorDialog.value = true },
                 )
             }
 
@@ -150,10 +148,10 @@ internal fun SettingScreen(onAbout: () -> Unit) {
         Spacer(Modifier.height(UiSpacing.Gap))
         Card(Modifier.padding(horizontal = UiSpacing.Page).fillMaxWidth()) {
             PreferenceRow(
-                headlineContent = { Text(stringResource(R.string.settings_about)) },
+                title = stringResource(R.string.settings_about),
                 leadingContent = { Icon(GuiseIcons.Info, null) },
                 trailingContent = { Icon(GuiseIcons.Forward, null) },
-                modifier = Modifier.clickable(onClick = onAbout),
+                onClick = onAbout,
             )
         }
     }

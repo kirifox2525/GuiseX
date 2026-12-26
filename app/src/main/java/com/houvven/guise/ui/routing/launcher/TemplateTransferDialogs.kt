@@ -4,7 +4,6 @@ import android.graphics.Bitmap
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -265,8 +264,8 @@ internal fun TemplateTransferDialog(
 @Composable
 private fun TransferChoice(text: String, onClick: () -> Unit) {
     PreferenceRow(
-        headlineContent = { Text(text) },
-        modifier = Modifier.clickable(onClick = onClick),
+        title = text,
+        onClick = onClick,
     )
 }
 

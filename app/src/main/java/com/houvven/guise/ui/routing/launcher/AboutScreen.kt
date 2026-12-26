@@ -285,7 +285,7 @@ private fun AboutHero(modifier: Modifier, progress: () -> Float) {
         Text(
             text = appVersionLabel,
             modifier = Modifier.aboutHeroExit(progress, start = 0.05f),
-            fontSize = 14.sp,
+            style = MiuixTheme.textStyles.body2,
             color = colors.onSurfaceVariantSummary,
         )
     }

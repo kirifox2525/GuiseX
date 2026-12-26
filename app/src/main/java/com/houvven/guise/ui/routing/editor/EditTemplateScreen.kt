@@ -8,13 +8,13 @@ import com.houvven.guise.ui.components.SaveEditTemplate
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuiseTopBar
 import com.houvven.guise.ui.components.miuix.TopBarButton
-import com.houvven.guise.ui.routing.LocalNavController
+import com.houvven.guise.ui.routing.LocalNavigator
 import com.houvven.guise.xposed.config.ModuleConfig
 import com.houvven.guise.xposed.config.ModuleConfigManager
 
 @Composable
 fun EditTemplateScreen(template: Template) {
-    val navHostController = LocalNavController.current
+    val navHostController = LocalNavigator.current
     val moduleConfigManager = remember(template.id, template.configuration) {
         ModuleConfigManager.of(ModuleConfig.fromJson(template.configuration))
     }
@@ -26,14 +26,14 @@ fun EditTemplateScreen(template: Template) {
         template = template,
         moduleConfig = moduleConfigManager.config,
         prepareConfigForSave = moduleConfigManager::updateConfigFromState,
-        onSaved = { navHostController.popBackStack() },
+        onSaved = { navHostController.pop() },
     )
 
     ConfigEditorView(moduleConfigManager.state) {
         GuiseTopBar(
             title = template.name,
             navigationIcon = {
-                TopBarButton(GuiseIcons.Back, onClick = { navHostController.popBackStack() })
+                TopBarButton(GuiseIcons.Back, onClick = { navHostController.pop() })
             },
             actions = {
                 TopBarButton(GuiseIcons.Delete, onClick = { moduleConfigManager.clear() })

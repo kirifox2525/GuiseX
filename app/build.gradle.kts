@@ -64,8 +64,8 @@ android {
 
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
     buildFeatures {
         compose = true
@@ -141,14 +141,14 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.foundation:foundation")
-    listOf("miuix-ui", "miuix-glass", "miuix-blur", "miuix-preference", "miuix-icons-symbol").forEach { artifact ->
+    listOf("miuix-ui", "miuix-glass", "miuix-blur", "miuix-preference", "miuix-icons-symbol", "miuix-nav").forEach { artifact ->
         implementation("top.yukonga.miuix.kmp:$artifact:0.9.5-rc06") {
             exclude(group = "org.jetbrains.compose.material3", module = "material3-window-size-class")
         }
     }
     implementation("org.commonmark:commonmark:0.26.0")
 
-    implementation("androidx.navigation:navigation-compose:2.10.0-alpha06")
+    implementation("androidx.navigationevent:navigationevent-compose:1.2.0")
 
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")

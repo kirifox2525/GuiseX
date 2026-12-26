@@ -1,7 +1,6 @@
 package com.houvven.guise.ui.routing.launcher
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -143,10 +142,8 @@ internal fun OpenSourceLicensesSheet(onDismiss: () -> Unit) {
             }
             items(openSourceProjects, key = { it.name }) { project ->
                 PreferenceRow(
-                    headlineContent = { Text(project.name) },
-                    supportingContent = {
-                        Text("${stringResource(project.role)} · ${project.license}")
-                    },
+                    title = project.name,
+                    summary = "${stringResource(project.role)} · ${project.license}",
                     leadingContent = { Icon(GuiseIcons.SourceCode, contentDescription = null) },
                     trailingContent = {
                         Icon(
@@ -154,7 +151,7 @@ internal fun OpenSourceLicensesSheet(onDismiss: () -> Unit) {
                             contentDescription = null,
                         )
                     },
-                    modifier = Modifier.clickable { selectedProject = project },
+                    onClick = { selectedProject = project },
                 )
             }
         }

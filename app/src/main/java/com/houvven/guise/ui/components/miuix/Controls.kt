@@ -165,22 +165,21 @@ internal fun CheckOption(
 
 @Composable
 internal fun PreferenceRow(
-    headlineContent: @Composable () -> Unit,
+    title: String,
     modifier: Modifier = Modifier,
-    supportingContent: (@Composable () -> Unit)? = null,
+    summary: String? = null,
     leadingContent: (@Composable () -> Unit)? = null,
     trailingContent: (@Composable () -> Unit)? = null,
+    onClick: (() -> Unit)? = null,
 ) {
     BasicComponent(
         modifier = modifier,
+        title = title,
+        summary = summary,
         startAction = leadingContent,
         endActions = trailingContent?.let { end -> { end() } },
-    ) {
-        headlineContent()
-        supportingContent?.let {
-            CompositionLocalProvider(LocalContentColor provides MiuixTheme.colorScheme.onSurfaceVariantSummary) { it() }
-        }
-    }
+        onClick = onClick,
+    )
 }
 
 @Composable

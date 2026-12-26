@@ -1,6 +1,5 @@
 package com.houvven.guise.ui.routing.template
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -32,6 +31,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.houvven.guise.ui.routing.EntryBackHandler
 import com.houvven.guise.R
 import com.houvven.guise.db.Template
 import com.houvven.guise.module.apps.AppInfo
@@ -48,7 +48,7 @@ import com.houvven.guise.ui.components.miuix.GuiseTopBar
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.routing.LauncherState
-import com.houvven.guise.ui.routing.LocalNavController
+import com.houvven.guise.ui.routing.LocalNavigator
 import com.houvven.guise.xposed.config.ModuleConfig
 import com.houvven.guise.xposed.config.ModuleConfigManager
 import java.text.Collator
@@ -56,6 +56,7 @@ import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.DropdownItem
@@ -72,6 +73,7 @@ private data class TemplateSelectionSnapshot(
 
 @Composable
 fun EnableTemplateScreen(template: Template) {
+    val navigator = LocalNavigator.current
 
     val templateConfig = remember(template.configuration) {
         ModuleConfig.fromJson(template.configuration)
@@ -239,7 +241,7 @@ fun EnableTemplateScreen(template: Template) {
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = appInfo.label,
-                        style = MiuixTheme.textStyles.body1,
+                        style = MiuixTheme.textStyles.itemTitle,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -250,7 +252,7 @@ fun EnableTemplateScreen(template: Template) {
                     }
                     Text(
                         text = details,
-                        style = MiuixTheme.textStyles.footnote2,
+                        style = MiuixTheme.textStyles.body2,
                         color = MiuixTheme.colorScheme.onSurfaceVariantSummary.copy(alpha = 0.62f),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -286,7 +288,7 @@ fun EnableTemplateScreen(template: Template) {
                     TopBarButton(GuiseIcons.Back, onClick = {
                         applySelectionChanges()
                         // 模拟系统返回键
-                        LocalNavController.current.popBackStack()
+                        navigator.pop()
                     })
                 },
                 actions = {
@@ -375,7 +377,7 @@ fun EnableTemplateScreen(template: Template) {
         }
     }
 
-    BackHandler(enabled = searching) {
+    EntryBackHandler(enabled = searching) {
         searching = false
         searchQuery = ""
     }

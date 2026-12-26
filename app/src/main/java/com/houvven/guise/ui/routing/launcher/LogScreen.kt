@@ -64,6 +64,7 @@ import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.LinearProgressIndicator
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.Surface
@@ -287,7 +288,7 @@ private fun DetailedLoggingControl(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.detailed_logging),
-                    style = MiuixTheme.textStyles.subtitle,
+                    style = MiuixTheme.textStyles.itemTitle,
                 )
                 Text(
                     text = stringResource(
@@ -297,7 +298,7 @@ private fun DetailedLoggingControl(
                             R.string.detailed_logging_unavailable
                         }
                     ),
-                    style = MiuixTheme.textStyles.footnote1,
+                    style = MiuixTheme.textStyles.body2,
                     color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
             }
@@ -376,14 +377,14 @@ private fun RuntimeLogCard(log: RuntimeLog, modifier: Modifier) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
                         text = log.packageName,
-                        style = MiuixTheme.textStyles.body1,
+                        style = MiuixTheme.textStyles.itemTitle,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
                     if (log.processName != log.packageName) {
                         Text(
                             text = log.processName,
-                            style = MiuixTheme.textStyles.footnote2,
+                            style = MiuixTheme.textStyles.body2,
                             color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
