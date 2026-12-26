@@ -110,7 +110,7 @@
     <string name="settings_predictive_back">予測型「戻る」</string>
     <string name="settings_predictive_back_summary">スワイプで戻るときに前の画面をプレビューします</string>
     <string name="settings_hide_launcher_icon">デスクトップアイコンを非表示</string>
-    <string name="settings_hide_launcher_icon_summary">ランチャーからGuiseを非表示にします (LSPosed からは引き続き起動可能です)。</string>
+    <string name="settings_hide_launcher_icon_summary">ランチャーから%1$sを非表示にします (LSPosed からは引き続き起動可能です)。</string>
     <string name="color_red">赤</string>
     <string name="color_green">緑</string>
     <string name="color_blue">青</string>

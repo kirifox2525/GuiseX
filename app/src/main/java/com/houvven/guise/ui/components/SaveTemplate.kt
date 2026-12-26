@@ -64,12 +64,7 @@ fun SaveTemplate(
 
     GuiseDialog(
         onDismissRequest = { dialogState.value = false },
-        title = {
-            Text(
-                text = stringResource(R.string.save_template),
-                style = MiuixTheme.textStyles.subtitle
-            )
-        },
+        title = stringResource(R.string.save_template),
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
                 TemplateTypeSelector(type = type, onTypeChanged = { type = it })
@@ -158,12 +153,7 @@ fun SaveEditTemplate(
 
     GuiseDialog(
         onDismissRequest = { dialogState.value = false },
-        title = {
-            Text(
-                text = stringResource(R.string.save_template),
-                style = MiuixTheme.textStyles.subtitle
-            )
-        },
+        title = stringResource(R.string.save_template),
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
                 TemplateTypeSelector(type = type, onTypeChanged = { type = it })

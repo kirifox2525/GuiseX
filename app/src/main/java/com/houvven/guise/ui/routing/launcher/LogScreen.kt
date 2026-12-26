@@ -243,26 +243,25 @@ internal fun LogScreen() {
         }
     }
 
-    if (confirmClear) {
-        GuiseDialog(
-            onDismissRequest = { confirmClear = false },
-            title = { Text(stringResource(R.string.clear_logs_title)) },
-            text = { Text(stringResource(R.string.clear_logs_message)) },
-            dismissButton = {
-                ActionButton(onClick = { confirmClear = false }) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            },
-            confirmButton = {
-                ActionButton(onClick = {
-                    confirmClear = false
-                    RuntimeLogStore.clear()
-                }) {
-                    Text(stringResource(R.string.clear))
-                }
-            },
-        )
-    }
+    GuiseDialog(
+        show = confirmClear,
+        onDismissRequest = { confirmClear = false },
+        title = stringResource(R.string.clear_logs_title),
+        text = { Text(stringResource(R.string.clear_logs_message)) },
+        dismissButton = {
+            ActionButton(onClick = { confirmClear = false }) {
+                Text(stringResource(android.R.string.cancel))
+            }
+        },
+        confirmButton = {
+            ActionButton(onClick = {
+                confirmClear = false
+                RuntimeLogStore.clear()
+            }) {
+                Text(stringResource(R.string.clear))
+            }
+        },
+    )
 }
 
 @Composable

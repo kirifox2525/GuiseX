@@ -2,8 +2,10 @@ package com.houvven.guise.ui.routing.editor
 
 import android.annotation.SuppressLint
 import android.widget.Toast
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
@@ -26,6 +28,7 @@ import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuiseTopBar
 import com.houvven.guise.ui.components.miuix.TopBarButton
+import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.routing.EntryBackHandler
 import com.houvven.guise.ui.utils.oneClickRandom
 import com.houvven.guise.xposed.config.ModuleConfig
@@ -158,53 +161,52 @@ fun DeployConfigEditScreen(
         }
     }
 
-    if (exitDialog == EditorExitDialog.SAVE_CHANGES) {
-        GuiseDialog(
-            onDismissRequest = { exitDialog = EditorExitDialog.NONE },
-            title = { Text(stringResource(R.string.unsaved_config_title)) },
-            text = { Text(stringResource(R.string.unsaved_config_message, name)) },
-            confirmButton = {
-                ActionButton(onClick = {
-                    saveChanges()
-                    requestApplyChoice()
-                }) {
-                    Text(stringResource(R.string.save_changes))
-                }
-            },
-            dismissButton = {
-                ActionButton(onClick = {
-                    if (savedChangesNeedApply) requestApplyChoice() else leaveEditor()
-                }) {
-                    Text(stringResource(R.string.discard_changes))
-                }
-            },
-        )
-    }
+    GuiseDialog(
+        show = exitDialog == EditorExitDialog.SAVE_CHANGES,
+        onDismissRequest = { exitDialog = EditorExitDialog.NONE },
+        title = stringResource(R.string.unsaved_config_title),
+        text = { Text(stringResource(R.string.unsaved_config_message, name)) },
+        confirmButton = {
+            ActionButton(onClick = {
+                saveChanges()
+                requestApplyChoice()
+            }) {
+                Text(stringResource(R.string.save_changes))
+            }
+        },
+        dismissButton = {
+            ActionButton(onClick = {
+                if (savedChangesNeedApply) requestApplyChoice() else leaveEditor()
+            }) {
+                Text(stringResource(R.string.discard_changes))
+            }
+        },
+    )
 
-    if (exitDialog == EditorExitDialog.APPLY_CHANGES) {
-        GuiseDialog(
-            onDismissRequest = {},
-            title = { Text(stringResource(R.string.apply_config_title)) },
-            text = { Text(stringResource(R.string.apply_config_message, name)) },
-            confirmButton = {
-                ActionButton(onClick = {
-                    runProcessAction { moduleConfigManager.restartApp() }
-                }) {
-                    Text(stringResource(R.string.restart_app))
-                }
-            },
-            dismissButton = {
-                Row {
-                    ActionButton(onClick = ::leaveEditor) {
-                        Text(stringResource(R.string.ignore))
-                    }
-                    ActionButton(onClick = {
-                        runProcessAction { moduleConfigManager.stopApp() }
-                    }) {
-                        Text(stringResource(R.string.stop_app))
-                    }
-                }
-            },
-        )
-    }
+    GuiseDialog(
+        show = exitDialog == EditorExitDialog.APPLY_CHANGES,
+        onDismissRequest = {},
+        title = stringResource(R.string.apply_config_title),
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
+                Text(stringResource(R.string.apply_config_message, name))
+                ActionButton(
+                    onClick = { runProcessAction { moduleConfigManager.stopApp() } },
+                    modifier = Modifier.fillMaxWidth(),
+                ) { Text(stringResource(R.string.stop_app)) }
+            }
+        },
+        confirmButton = {
+            ActionButton(onClick = {
+                runProcessAction { moduleConfigManager.restartApp() }
+            }) {
+                Text(stringResource(R.string.restart_app))
+            }
+        },
+        dismissButton = {
+            ActionButton(onClick = ::leaveEditor) {
+                Text(stringResource(R.string.ignore))
+            }
+        },
+    )
 }

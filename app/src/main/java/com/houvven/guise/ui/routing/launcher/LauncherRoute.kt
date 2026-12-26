@@ -1,13 +1,10 @@
 package com.houvven.guise.ui.routing.launcher
 
-import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -19,7 +16,6 @@ import com.houvven.guise.ui.components.miuix.LocalPageBackdrop
 import com.houvven.guise.ui.components.miuix.LocalPageScrolled
 import com.houvven.guise.ui.components.miuix.TopBarActions
 import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
-import com.houvven.guise.ui.routing.EntryBackHandler
 import com.houvven.guise.ui.routing.GuiseRoute
 import com.houvven.guise.ui.routing.LocalNavigator
 import com.houvven.guise.ui.routing.open
@@ -99,14 +95,10 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
     val rail = rememberGlassNavigationRailState()
     val backdrop = rememberSceneBackdrop()
     val items = pages.map { GlassNavigationItem(icon = it.selectedIcon, label = it.label()) }
-    var aboutOpen by rememberSaveable { mutableStateOf(false) }
-    val aboutScroll = rememberScrollState()
     val select: (Int) -> Unit = { index ->
-        aboutOpen = false
         scope.launch { pager.animateScrollToPage(index) }
     }
 
-    EntryBackHandler(enabled = aboutOpen) { aboutOpen = false }
     BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
         val wide = useWideNavigation(maxWidth, maxHeight)
         val start = if (wide) {
@@ -121,39 +113,17 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
                     .then(if (backdrop != null) Modifier.layerBackdrop(backdrop) else Modifier)
                     .background(MiuixTheme.colorScheme.surface),
             ) {
-                AnimatedContent(
-                    targetState = aboutOpen,
-                    label = "About pane",
-                ) { showAbout ->
-                    if (showAbout) {
-                        AboutScene(
-                            wide = wide,
-                            onBack = { aboutOpen = false },
-                            scroll = aboutScroll,
-                            contentModifier = Modifier.padding(start = start),
-                        )
-                    } else {
-                        HorizontalPager(
-                            state = pager,
-                            modifier = Modifier.fillMaxSize(),
-                        ) { index ->
-                            // Move the rail gutter with the page. The pager clips at the window
-                            // edge, so content can travel behind the stationary glass rail.
-                            Box(Modifier.fillMaxSize().padding(start = start)) {
-                                when (pages[index]) {
-                                    LauncherScreenType.DEPLOY -> DeployScreen { onOpen(it.label, it.packageName) }
-                                    LauncherScreenType.TEMPLATE -> TemplateScreen()
-                                    LauncherScreenType.LOG -> LogScreen()
-                                    LauncherScreenType.SETTINGS -> SettingScreen(onAbout = {
-                                        if (wide) {
-                                            aboutOpen = true
-                                            scope.launch { aboutScroll.scrollTo(0) }
-                                        } else {
-                                            navigator.open(GuiseRoute.About)
-                                        }
-                                    })
-                                }
-                            }
+                HorizontalPager(
+                    state = pager,
+                    modifier = Modifier.fillMaxSize(),
+                ) { index ->
+                    // Move the rail gutter with the page so it can travel behind the glass rail.
+                    Box(Modifier.fillMaxSize().padding(start = start)) {
+                        when (pages[index]) {
+                            LauncherScreenType.DEPLOY -> DeployScreen { onOpen(it.label, it.packageName) }
+                            LauncherScreenType.TEMPLATE -> TemplateScreen()
+                            LauncherScreenType.LOG -> LogScreen()
+                            LauncherScreenType.SETTINGS -> SettingScreen(onAbout = { navigator.open(GuiseRoute.About) })
                         }
                     }
                 }
@@ -162,12 +132,12 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
         if (wide) {
             GlassNavigationRail(
                 items = items,
-                selectedIndex = if (aboutOpen) -1 else pager.currentPage,
+                selectedIndex = pager.currentPage,
                 onSelect = select,
                 backdrop = backdrop,
                 state = rail,
             )
-        } else if (!aboutOpen) {
+        } else {
             GlassNavigationBar(
                 items = items,
                 selectedIndex = pager.currentPage,

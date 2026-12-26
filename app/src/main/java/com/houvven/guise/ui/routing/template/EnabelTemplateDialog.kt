@@ -14,9 +14,9 @@ import top.yukonga.miuix.kmp.basic.Text
 
 @Composable
 fun EnableTemplateDialog(state: MutableState<Boolean>, template: Template) {
-    if (!state.value) return
     GuiseDialog(
-        title = { Text(text = stringResource(R.string.notice)) },
+        show = state.value,
+        title = stringResource(R.string.notice),
         text = { Text(text = stringResource(R.string.enable_template_question)) },
         onDismissRequest = { state.value = false },
         confirmButton = {

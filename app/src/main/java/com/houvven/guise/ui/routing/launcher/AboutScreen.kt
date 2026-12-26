@@ -62,8 +62,9 @@ import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
 import com.houvven.guise.ui.components.simplify.SimplifyImage
 import com.houvven.guise.update.AppUpdateManager
 import com.houvven.guise.util.android.IntentUtils
-import top.yukonga.miuix.kmp.basic.Button
 import top.yukonga.miuix.kmp.basic.BasicComponent
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
@@ -77,19 +78,14 @@ import top.yukonga.miuix.kmp.window.WindowBottomSheet
 
 @Composable
 internal fun AboutScreen(onBack: () -> Unit) {
-    val scroll = rememberScrollState()
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        AboutScene(wide = useWideNavigation(maxWidth, maxHeight), onBack = onBack, scroll = scroll)
+        AboutScene(wide = useWideNavigation(maxWidth, maxHeight), onBack = onBack)
     }
 }
 
 @Composable
-internal fun AboutScene(
-    wide: Boolean,
-    onBack: () -> Unit,
-    scroll: ScrollState,
-    contentModifier: Modifier = Modifier,
-) {
+private fun AboutScene(wide: Boolean, onBack: () -> Unit) {
+    val scroll = rememberScrollState()
     val heroTravel = remember { mutableIntStateOf(0) }
     val progress = remember(scroll) {
         { (scroll.value.toFloat() / heroTravel.intValue.coerceAtLeast(1)).coerceIn(0f, 1f) }
@@ -101,7 +97,7 @@ internal fun AboutScene(
         bgModifier = if (background != null) Modifier.layerBackdrop(background) else Modifier,
         alpha = { 1f - progress() },
     ) {
-        AboutContent(onBack, scroll, contentModifier, background, heroTravel, progress)
+        AboutContent(onBack, scroll, background, heroTravel, progress)
     }
 }
 
@@ -109,7 +105,6 @@ internal fun AboutScene(
 private fun AboutContent(
     onBack: () -> Unit,
     scroll: ScrollState,
-    modifier: Modifier,
     background: Backdrop?,
     heroTravel: MutableIntState,
     progress: () -> Float,
@@ -118,11 +113,10 @@ private fun AboutContent(
     val showDonationDialog = remember { mutableStateOf(false) }
     val showOpenSourceLicenses = remember { mutableStateOf(false) }
 
-    val rail = LocalRail.current
     val showTitle by remember(progress) { derivedStateOf { progress() >= 0.45f } }
     val titleAlpha by animateFloatAsState(if (showTitle) 1f else 0f, tween(200))
     GuisePageScaffold(
-        modifier = modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize(),
         containerColor = Color.Transparent,
         topBar = {
             val content = LocalPageBackdrop.current
@@ -138,7 +132,7 @@ private fun AboutContent(
                 // The background is already fading while the cards travel through the hero.
                 // Reveal the blur band only as the first card gets close to the bar.
                 backgroundAlpha = { ((progress() - 0.8f) / 0.2f).coerceIn(0f, 1f) },
-                titleAlpha = { titleAlpha * (rail?.progress ?: 1f) },
+                titleAlpha = { titleAlpha },
                 navigationIcon = { TopBarButton(GuiseIcons.Back, onClick = onBack) },
             )
         },
@@ -198,53 +192,52 @@ private fun AboutContent(
             SimplifyImage(bitmap.asImageBitmap(), contentScale = ContentScale.Fit)
         }
     }
-    if (showDonationDialog.value) {
-        GuiseDialog(
-            onDismissRequest = { showDonationDialog.value = false },
-            icon = { Icon(GuiseIcons.Donation, contentDescription = null) },
-            title = { Text(stringResource(R.string.original_author_name)) },
-            text = {
-                Column(verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
-                    Text(stringResource(R.string.maintainer_donation_notice))
-                    Text(stringResource(R.string.original_author_donation_description))
-                    Text(
-                        text = stringResource(R.string.donation_minors_warning),
-                        style = MiuixTheme.textStyles.button,
-                        color = MiuixTheme.colorScheme.error,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    Text(
-                        text = stringResource(R.string.donation_nickname_note),
-                        style = MiuixTheme.textStyles.footnote1,
-                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
-                    )
-                    Button(
-                        onClick = {
-                            showDonationDialog.value = false
-                            receiptCode.value = DonatePays.ALIPAY.base64.toBitmap()
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(R.string.donate_alipay))
-                    }
-                    Button(
-                        onClick = {
-                            showDonationDialog.value = false
-                            receiptCode.value = DonatePays.WECHAT.base64.toBitmap()
-                        },
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(R.string.donate_wechat))
-                    }
+    GuiseDialog(
+        show = showDonationDialog.value,
+        onDismissRequest = { showDonationDialog.value = false },
+        icon = { Icon(GuiseIcons.Donation, contentDescription = null) },
+        title = stringResource(R.string.original_author_name),
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
+                Text(stringResource(R.string.maintainer_donation_notice))
+                Text(stringResource(R.string.original_author_donation_description))
+                Text(
+                    text = stringResource(R.string.donation_minors_warning),
+                    style = MiuixTheme.textStyles.button,
+                    color = MiuixTheme.colorScheme.error,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = stringResource(R.string.donation_nickname_note),
+                    style = MiuixTheme.textStyles.footnote1,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                )
+                Button(
+                    onClick = {
+                        showDonationDialog.value = false
+                        receiptCode.value = DonatePays.ALIPAY.base64.toBitmap()
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(R.string.donate_alipay))
                 }
-            },
-            confirmButton = {
-                ActionButton(onClick = { showDonationDialog.value = false }) {
-                    Text(stringResource(android.R.string.cancel))
+                Button(
+                    onClick = {
+                        showDonationDialog.value = false
+                        receiptCode.value = DonatePays.WECHAT.base64.toBitmap()
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Text(stringResource(R.string.donate_wechat))
                 }
-            },
-        )
-    }
+            }
+        },
+        confirmButton = {
+            ActionButton(onClick = { showDonationDialog.value = false }) {
+                Text(stringResource(android.R.string.cancel))
+            }
+        },
+    )
     if (showOpenSourceLicenses.value) {
         OpenSourceLicensesSheet {
             showOpenSourceLicenses.value = false
@@ -293,53 +286,62 @@ private fun AboutHero(modifier: Modifier, progress: () -> Float) {
 
 @Composable
 private fun AboutInfoCard(onDonate: () -> Unit, onLicenses: () -> Unit) {
-    GlassCard(Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
-        BasicComponent(
-            title = stringResource(R.string.update_notification_channel),
-            endActions = {
-                ActionButton(
-                    onClick = { AppUpdateManager.check(manual = true) },
-                    enabled = !AppUpdateManager.checking,
-                ) {
-                    if (AppUpdateManager.checking) {
-                        CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                        Spacer(Modifier.width(8.dp))
+    Column(verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
+        GlassCard(Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
+            BasicComponent(
+                title = stringResource(R.string.update_notification_channel),
+                endActions = {
+                    Button(
+                        onClick = { AppUpdateManager.check(manual = true) },
+                        enabled = !AppUpdateManager.checking,
+                        colors = ButtonDefaults.buttonColors(
+                            color = Color.Transparent,
+                            disabledColor = Color.Transparent,
+                            contentColor = MiuixTheme.colorScheme.primary,
+                        ),
+                    ) {
+                        if (AppUpdateManager.checking) {
+                            CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
+                            Spacer(Modifier.width(8.dp))
+                        }
+                        Text(
+                            text = stringResource(R.string.update_check_action),
+                            style = MiuixTheme.textStyles.button,
+                        )
+                        if (AppUpdateManager.detectedUpdate != null) {
+                            Spacer(Modifier.width(6.dp))
+                            Box(Modifier.size(7.dp).clip(CircleShape).background(MiuixTheme.colorScheme.error))
+                        }
                     }
+                },
+            )
+        }
+        GlassCard(Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
+            BasicComponent(
+                title = stringResource(R.string.maintainer_name),
+                summary = stringResource(R.string.maintainer_description),
+            )
+            ArrowPreference(
+                title = stringResource(R.string.original_author_name),
+                summary = stringResource(R.string.original_author_entry_description),
+                onClick = onDonate,
+            )
+            ArrowPreference(
+                title = stringResource(R.string.settings_view_source_code),
+                endActions = {
                     Text(
-                        text = stringResource(R.string.update_check_action),
-                        style = MiuixTheme.textStyles.button,
+                        text = "GitHub",
+                        style = MiuixTheme.textStyles.body2,
+                        color = MiuixTheme.colorScheme.onSurfaceVariantActions,
                     )
-                    if (AppUpdateManager.detectedUpdate != null) {
-                        Spacer(Modifier.width(6.dp))
-                        Box(Modifier.size(7.dp).clip(CircleShape).background(MiuixTheme.colorScheme.error))
-                    }
-                }
-            },
-        )
-        BasicComponent(
-            title = stringResource(R.string.maintainer_name),
-            summary = stringResource(R.string.maintainer_description),
-        )
-        ArrowPreference(
-            title = stringResource(R.string.original_author_name),
-            summary = stringResource(R.string.original_author_entry_description),
-            onClick = onDonate,
-        )
-        ArrowPreference(
-            title = stringResource(R.string.settings_view_source_code),
-            endActions = {
-                Text(
-                    text = "GitHub",
-                    style = MiuixTheme.textStyles.body2,
-                    color = MiuixTheme.colorScheme.onSurfaceVariantActions,
-                )
-            },
-            onClick = { IntentUtils.openBrowser("https://github.com/kirifox2525/GuiseX") },
-        )
-        ArrowPreference(
-            title = stringResource(R.string.settings_open_source_licenses),
-            onClick = onLicenses,
-        )
+                },
+                onClick = { IntentUtils.openBrowser("https://github.com/kirifox2525/GuiseX") },
+            )
+            ArrowPreference(
+                title = stringResource(R.string.settings_open_source_licenses),
+                onClick = onLicenses,
+            )
+        }
     }
 }
 

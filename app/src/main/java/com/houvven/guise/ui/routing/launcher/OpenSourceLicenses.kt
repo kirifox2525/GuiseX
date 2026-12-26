@@ -1,9 +1,9 @@
 package com.houvven.guise.ui.routing.launcher
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -23,11 +23,12 @@ import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.PreferenceRow
+import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.util.android.IntentUtils
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowBottomSheet
+import top.yukonga.miuix.kmp.overlay.OverlayBottomSheet
 
 private data class OpenSourceProject(
     val name: String,
@@ -114,7 +115,7 @@ private val openSourceProjects = listOf(
 internal fun OpenSourceLicensesSheet(onDismiss: () -> Unit) {
     var selectedProject by remember { mutableStateOf<OpenSourceProject?>(null) }
 
-    WindowBottomSheet(
+    OverlayBottomSheet(
         show = true,
         onDismissRequest = onDismiss,
     ) {
@@ -161,33 +162,30 @@ internal fun OpenSourceLicensesSheet(onDismiss: () -> Unit) {
         GuiseDialog(
             onDismissRequest = { selectedProject = null },
             icon = { Icon(GuiseIcons.Document, contentDescription = null) },
-            title = { Text(project.name) },
+            title = project.name,
             text = {
-                Column {
+                Column(verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
                     Text(stringResource(project.role))
                     Text(
                         text = stringResource(
                             R.string.open_source_license_label,
                             project.license,
                         ),
-                        modifier = Modifier.padding(top = 8.dp),
                         style = MiuixTheme.textStyles.body1,
                     )
+                    ActionButton(
+                        onClick = { IntentUtils.openBrowser(project.projectUrl) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text(stringResource(R.string.open_source_project_homepage)) }
+                    ActionButton(
+                        onClick = { IntentUtils.openBrowser(project.licenseUrl) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) { Text(stringResource(R.string.open_source_view_license)) }
                 }
             },
             confirmButton = {
                 ActionButton(onClick = { selectedProject = null }) {
                     Text(stringResource(R.string.close))
-                }
-            },
-            dismissButton = {
-                Row {
-                    ActionButton(onClick = { IntentUtils.openBrowser(project.projectUrl) }) {
-                        Text(stringResource(R.string.open_source_project_homepage))
-                    }
-                    ActionButton(onClick = { IntentUtils.openBrowser(project.licenseUrl) }) {
-                        Text(stringResource(R.string.open_source_view_license))
-                    }
                 }
             },
         )

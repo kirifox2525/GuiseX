@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -55,11 +54,6 @@ internal fun TemplateTransferDialog(
     var importUrl by remember { mutableStateOf("") }
     var qrPreview by remember { mutableStateOf<List<Bitmap>?>(null) }
     var qrPage by remember { mutableStateOf(0) }
-
-    DisposableEffect(qrPreview) {
-        val currentPreview = qrPreview
-        onDispose { currentPreview?.forEach(Bitmap::recycle) }
-    }
 
     suspend fun accept(result: Result<List<Template>>) {
         val imported = result.getOrNull()
@@ -115,7 +109,6 @@ internal fun TemplateTransferDialog(
                 encodeTemplateQrBitmaps(TemplateTransfer.encode(LauncherState.templates.value))
             }
         }.onSuccess { bitmaps ->
-            qrPreview?.forEach(Bitmap::recycle)
             qrPage = 0
             qrPreview = bitmaps
         }.onFailure {
@@ -127,7 +120,7 @@ internal fun TemplateTransferDialog(
 
     GuiseDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(if (mode == TemplateTransferMode.IMPORT) R.string.import_data else R.string.export_data)) },
+        title = stringResource(if (mode == TemplateTransferMode.IMPORT) R.string.import_data else R.string.export_data),
         text = {
             Column {
                 if (mode == TemplateTransferMode.IMPORT) {
@@ -156,53 +149,49 @@ internal fun TemplateTransferDialog(
         },
     )
 
-    if (showUrlDialog) {
-        GuiseDialog(
-            onDismissRequest = { showUrlDialog = false },
-            title = { Text(stringResource(R.string.import_from_url)) },
-            text = {
-                TextField(
-                    value = importUrl,
-                    onValueChange = { importUrl = it },
-                    label = stringResource(R.string.template_url),
-                    singleLine = true,
-                )
-            },
-            confirmButton = {
-                ActionButton(enabled = importUrl.isNotBlank(), onClick = {
-                    val source = importUrl.trim()
-                    showUrlDialog = false
-                    scope.launch {
-                        accept(withContext(Dispatchers.IO) {
-                            runCatching { TemplateTransfer.decode(fetchTemplateJson(source)) }
-                        })
-                        onDismiss()
-                    }
-                }) { Text(stringResource(R.string.import_data)) }
-            },
-            dismissButton = {
-                ActionButton(onClick = { showUrlDialog = false }) {
-                    Text(stringResource(R.string.cancel))
+    GuiseDialog(
+        show = showUrlDialog,
+        onDismissRequest = { showUrlDialog = false },
+        title = stringResource(R.string.import_from_url),
+        text = {
+            TextField(
+                value = importUrl,
+                onValueChange = { importUrl = it },
+                label = stringResource(R.string.template_url),
+                singleLine = true,
+            )
+        },
+        confirmButton = {
+            ActionButton(enabled = importUrl.isNotBlank(), onClick = {
+                val source = importUrl.trim()
+                showUrlDialog = false
+                scope.launch {
+                    accept(withContext(Dispatchers.IO) {
+                        runCatching { TemplateTransfer.decode(fetchTemplateJson(source)) }
+                    })
+                    onDismiss()
                 }
-            },
-        )
-    }
+            }) { Text(stringResource(R.string.import_data)) }
+        },
+        dismissButton = {
+            ActionButton(onClick = { showUrlDialog = false }) {
+                Text(stringResource(R.string.cancel))
+            }
+        },
+    )
 
     qrPreview?.let { bitmaps ->
         val bitmap = bitmaps[qrPage]
         fun closePreview() {
-            bitmaps.forEach(Bitmap::recycle)
+            // The overlay may still draw the preview while it exits. Let the bitmap
+            // be collected once the final rendered content releases it.
             qrPreview = null
             onDismiss()
         }
         GuiseDialog(
             onDismissRequest = ::closePreview,
-            title = {
-                Text(
-                    if (bitmaps.size == 1) stringResource(R.string.template_qr_code)
-                    else stringResource(R.string.template_qr_code_part, qrPage + 1, bitmaps.size)
-                )
-            },
+            title = if (bitmaps.size == 1) stringResource(R.string.template_qr_code)
+                else stringResource(R.string.template_qr_code_part, qrPage + 1, bitmaps.size),
             text = {
                 Column {
                     Image(

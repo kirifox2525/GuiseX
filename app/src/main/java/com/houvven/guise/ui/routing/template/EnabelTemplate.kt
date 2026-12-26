@@ -349,7 +349,7 @@ fun EnableTemplateScreen(template: Template) {
                 ?: stringResource(R.string.template_custom_configuration)
             GuiseDialog(
                 onDismissRequest = { pendingReplacement = null },
-                title = { Text(stringResource(R.string.template_replace_title)) },
+                title = stringResource(R.string.template_replace_title),
                 text = {
                     Text(
                         stringResource(

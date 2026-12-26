@@ -17,12 +17,14 @@ import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.Checkbox
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.ListPopupColumn
+import top.yukonga.miuix.kmp.glass.GlassDialog
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
+import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 import top.yukonga.miuix.kmp.glass.GlassIconButton
 import top.yukonga.miuix.kmp.glass.GlassTopAppBar
 import top.yukonga.miuix.kmp.glass.GlassTopAppBarDefaults
 import top.yukonga.miuix.kmp.theme.LocalContentColor
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowDialog
 import top.yukonga.miuix.kmp.window.WindowListPopup
 
 internal object UiSpacing {
@@ -85,29 +87,39 @@ internal fun TopBarButton(
     }
 }
 
-private val LocalConfirmAction = compositionLocalOf { false }
+private val LocalDialogAction = compositionLocalOf<GlassDialogButtonRole?> { null }
 
 @Composable
 internal fun GuiseDialog(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
-    title: (@Composable () -> Unit)? = null,
+    title: String? = null,
     icon: (@Composable () -> Unit)? = null,
     text: (@Composable () -> Unit)? = null,
     dismissButton: (@Composable () -> Unit)? = null,
     confirmButton: (@Composable () -> Unit)? = null,
+    show: Boolean = true,
 ) {
-    WindowDialog(show = true, modifier = modifier, onDismissRequest = onDismissRequest) {
-        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
-            icon?.let { Box(Modifier.align(Alignment.CenterHorizontally)) { it() } }
-            title?.let { Box(Modifier.align(Alignment.CenterHorizontally)) { it() } }
-            text?.let { Box(Modifier.weight(1f, fill = false)) { it() } }
-            if (dismissButton != null || confirmButton != null) {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    dismissButton?.let { Box(Modifier.weight(1f), propagateMinConstraints = true) { it() } }
-                    confirmButton?.let { confirm ->
-                        Box(Modifier.weight(1f), propagateMinConstraints = true) {
-                            CompositionLocalProvider(LocalConfirmAction provides true) { confirm() }
+    GlassDialog(
+        show = show,
+        backdrop = LocalSceneBackdrop.current,
+        modifier = modifier,
+        title = title,
+        onDismissRequest = onDismissRequest,
+    ) {
+        CompositionLocalProvider(LocalDialogAction provides GlassDialogButtonRole.Normal) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
+                icon?.let { Box(Modifier.align(Alignment.CenterHorizontally)) { it() } }
+                text?.let { Box(Modifier.weight(1f, fill = false)) { it() } }
+                if (dismissButton != null || confirmButton != null) {
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        dismissButton?.let { Box(Modifier.weight(1f), propagateMinConstraints = true) { it() } }
+                        confirmButton?.let { confirm ->
+                            Box(Modifier.weight(1f), propagateMinConstraints = true) {
+                                CompositionLocalProvider(LocalDialogAction provides GlassDialogButtonRole.Primary) {
+                                    confirm()
+                                }
+                            }
                         }
                     }
                 }
@@ -123,14 +135,12 @@ internal fun ActionButton(
     enabled: Boolean = true,
     content: @Composable RowScope.() -> Unit,
 ) {
-    Button(
-        onClick = onClick,
-        modifier = modifier,
-        enabled = enabled,
-        colors = if (LocalConfirmAction.current) ButtonDefaults.buttonColorsPrimary()
-                 else ButtonDefaults.buttonColors(),
-        content = content,
-    )
+    val role = LocalDialogAction.current
+    if (role != null) {
+        GlassDialogButton(onClick = onClick, modifier = modifier, enabled = enabled, role = role, content = content)
+    } else {
+        Button(onClick = onClick, modifier = modifier, enabled = enabled, content = content)
+    }
 }
 
 @Composable

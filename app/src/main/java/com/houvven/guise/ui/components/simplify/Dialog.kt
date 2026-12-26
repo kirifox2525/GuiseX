@@ -8,7 +8,7 @@ import com.houvven.guise.ui.components.miuix.GuiseDialog
 fun NoBtnAlertDialog(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
-    title: (@Composable () -> Unit)? = null,
+    title: String? = null,
     icon: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit = {}
 ) {

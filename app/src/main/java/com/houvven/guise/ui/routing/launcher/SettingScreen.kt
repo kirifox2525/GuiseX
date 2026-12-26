@@ -34,10 +34,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
 import com.houvven.guise.ui.LauncherIconController
-import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuisePageScaffold
 import com.houvven.guise.ui.components.miuix.LocalSceneBackdrop
-import com.houvven.guise.ui.components.miuix.PreferenceRow
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.theme.ThemeMode
 import com.houvven.guise.ui.theme.customThemeColor
@@ -52,7 +50,6 @@ import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.HsvHueSlider
 import top.yukonga.miuix.kmp.basic.HsvSaturationSlider
 import top.yukonga.miuix.kmp.basic.HsvValueSlider
-import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
@@ -60,21 +57,16 @@ import top.yukonga.miuix.kmp.glass.GlassDialog
 import top.yukonga.miuix.kmp.glass.GlassDialogButton
 import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 import top.yukonga.miuix.kmp.glass.GlassDropdownPreference
+import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.preference.SwitchPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
 private fun ThemeModeSetting() {
     val modes = listOf(ThemeMode.SYSTEM, ThemeMode.LIGHT, ThemeMode.DARK)
-    val icon = when (themeMode.value) {
-        ThemeMode.SYSTEM -> GuiseIcons.Settings
-        ThemeMode.LIGHT -> GuiseIcons.LightMode
-        ThemeMode.DARK -> GuiseIcons.DarkMode
-    }
     GlassDropdownPreference(
         title = stringResource(R.string.settings_app_style),
         summary = stringResource(R.string.settings_app_style_summary),
-        startAction = { Icon(icon, null) },
         items = listOf(
             stringResource(R.string.settings_theme_system),
             stringResource(R.string.settings_theme_light),
@@ -102,27 +94,20 @@ internal fun SettingScreen(onAbout: () -> Unit) {
             SwitchPreference(
                 title = stringResource(R.string.settings_dynamic_color),
                 summary = stringResource(R.string.settings_dynamic_color_summary),
-                startAction = { Icon(GuiseIcons.Palette, null) },
                 checked = dynamicColor.value,
                 onCheckedChange = ::setDynamicColor,
             )
             AnimatedVisibility(visible = dynamicColor.value) {
-                PreferenceRow(
+                ArrowPreference(
                     title = stringResource(R.string.settings_custom_theme_color),
                     summary = stringResource(R.string.settings_custom_theme_color_summary),
-                    leadingContent = {
+                    endActions = {
                         Box(
                             Modifier
-                                .size(32.dp)
+                                .size(24.dp)
                                 .clip(CircleShape)
                                 .background(Color(customThemeColor.intValue))
                                 .border(1.dp, MiuixTheme.colorScheme.outline, CircleShape)
-                        )
-                    },
-                    trailingContent = {
-                        Icon(
-                            GuiseIcons.Forward,
-                            contentDescription = null,
                         )
                     },
                     onClick = { showColorDialog.value = true },
@@ -132,14 +117,15 @@ internal fun SettingScreen(onAbout: () -> Unit) {
             SwitchPreference(
                 title = stringResource(R.string.settings_predictive_back),
                 summary = stringResource(R.string.settings_predictive_back_summary),
-                startAction = { Icon(GuiseIcons.Back, null) },
                 checked = predictiveBack.value,
                 onCheckedChange = ::setPredictiveBack,
             )
             SwitchPreference(
                 title = stringResource(R.string.settings_hide_launcher_icon),
-                summary = stringResource(R.string.settings_hide_launcher_icon_summary),
-                startAction = { Icon(GuiseIcons.Hide, null) },
+                summary = stringResource(
+                    R.string.settings_hide_launcher_icon_summary,
+                    stringResource(R.string.app_name),
+                ),
                 checked = launcherIconHidden,
                 onCheckedChange = { launcherIconHidden = LauncherIconController.setHidden(context, it) },
             )
@@ -147,10 +133,8 @@ internal fun SettingScreen(onAbout: () -> Unit) {
 
         Spacer(Modifier.height(UiSpacing.Gap))
         Card(Modifier.padding(horizontal = UiSpacing.Page).fillMaxWidth()) {
-            PreferenceRow(
+            ArrowPreference(
                 title = stringResource(R.string.settings_about),
-                leadingContent = { Icon(GuiseIcons.Info, null) },
-                trailingContent = { Icon(GuiseIcons.Forward, null) },
                 onClick = onAbout,
             )
         }
