@@ -134,22 +134,26 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
                     } else {
                         HorizontalPager(
                             state = pager,
-                            modifier = Modifier.fillMaxSize().padding(start = start),
+                            modifier = Modifier.fillMaxSize(),
                         ) { index ->
-                            when (pages[index]) {
-                                LauncherScreenType.DEPLOY -> DeployScreen { onOpen(it.label, it.packageName) }
-                                LauncherScreenType.TEMPLATE -> TemplateScreen()
-                                LauncherScreenType.LOG -> LogScreen()
-                                LauncherScreenType.SETTINGS -> SettingScreen(onAbout = {
-                                    if (wide) {
-                                        aboutOpen = true
-                                        scope.launch { aboutScroll.scrollTo(0) }
-                                    } else {
-                                        LocalNavController.current.navigate(NavRoutingTypes.ABOUT.name) {
-                                            launchSingleTop = true
+                            // Move the rail gutter with the page. The pager clips at the window
+                            // edge, so content can travel behind the stationary glass rail.
+                            Box(Modifier.fillMaxSize().padding(start = start)) {
+                                when (pages[index]) {
+                                    LauncherScreenType.DEPLOY -> DeployScreen { onOpen(it.label, it.packageName) }
+                                    LauncherScreenType.TEMPLATE -> TemplateScreen()
+                                    LauncherScreenType.LOG -> LogScreen()
+                                    LauncherScreenType.SETTINGS -> SettingScreen(onAbout = {
+                                        if (wide) {
+                                            aboutOpen = true
+                                            scope.launch { aboutScroll.scrollTo(0) }
+                                        } else {
+                                            LocalNavController.current.navigate(NavRoutingTypes.ABOUT.name) {
+                                                launchSingleTop = true
+                                            }
                                         }
-                                    }
-                                })
+                                    })
+                                }
                             }
                         }
                     }
