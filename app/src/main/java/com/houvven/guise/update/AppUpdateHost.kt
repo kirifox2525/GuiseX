@@ -29,6 +29,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.houvven.guise.ContextAmbient
 import com.houvven.guise.R
+import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.GlobalSnackbarHost
 import com.houvven.guise.ui.appVersionLabel
 import com.houvven.guise.ui.components.miuix.LocalSceneBackdrop
@@ -88,9 +89,8 @@ object AppUpdateManager {
                 }
             }.onFailure {
                 if (reportResult) {
-                    GlobalSnackbarHost.showOnErrorByDismissPrevious(
-                        ContextAmbient.current.getString(R.string.update_check_failed),
-                    )
+                    val context = ContextAmbient.current
+                    context.showToast(context.getString(R.string.update_check_failed))
                 }
             }
         }

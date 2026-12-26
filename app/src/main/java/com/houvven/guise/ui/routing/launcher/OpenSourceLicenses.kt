@@ -3,13 +3,12 @@ package com.houvven.guise.ui.routing.launcher
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -22,13 +21,15 @@ import com.houvven.guise.R
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.GuiseIcons
+import com.houvven.guise.ui.components.miuix.LocalSceneBackdrop
 import com.houvven.guise.ui.components.miuix.PreferenceRow
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.util.android.IntentUtils
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.glass.GlassBottomSheet
+import top.yukonga.miuix.kmp.glass.GlassCard
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.overlay.OverlayBottomSheet
 
 private data class OpenSourceProject(
     val name: String,
@@ -112,48 +113,41 @@ private val openSourceProjects = listOf(
 )
 
 @Composable
-internal fun OpenSourceLicensesSheet(onDismiss: () -> Unit) {
+internal fun OpenSourceLicensesSheet(show: Boolean, onDismiss: () -> Unit) {
     var selectedProject by remember { mutableStateOf<OpenSourceProject?>(null) }
 
-    OverlayBottomSheet(
-        show = true,
+    GlassBottomSheet(
+        show = show,
+        backdrop = LocalSceneBackdrop.current,
+        title = stringResource(R.string.settings_open_source_licenses),
         onDismissRequest = onDismiss,
-    ) {
-        LazyColumn(
+    ) { insets ->
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight(0.9f)
-                .navigationBarsPadding(),
-            contentPadding = PaddingValues(bottom = 24.dp),
+                .padding(insets)
+                .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = UiSpacing.Gap)
+                .padding(bottom = UiSpacing.Gap),
         ) {
-            item {
-                Text(
-                    text = stringResource(R.string.settings_open_source_licenses),
-                    modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
-                    style = MiuixTheme.textStyles.title3,
-                )
-            }
-            item {
-                Text(
-                    text = stringResource(R.string.settings_open_source_licenses_summary),
-                    modifier = Modifier.padding(start = 24.dp, end = 24.dp, bottom = 12.dp),
-                    style = MiuixTheme.textStyles.body2,
-                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
-                )
-            }
-            items(openSourceProjects, key = { it.name }) { project ->
-                PreferenceRow(
-                    title = project.name,
-                    summary = "${stringResource(project.role)} · ${project.license}",
-                    leadingContent = { Icon(GuiseIcons.SourceCode, contentDescription = null) },
-                    trailingContent = {
-                        Icon(
-                            GuiseIcons.Forward,
-                            contentDescription = null,
-                        )
-                    },
-                    onClick = { selectedProject = project },
-                )
+            Text(
+                text = stringResource(R.string.settings_open_source_licenses_summary),
+                modifier = Modifier.padding(horizontal = UiSpacing.Content, vertical = UiSpacing.Gap),
+                style = MiuixTheme.textStyles.body2,
+                color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+            )
+            GlassCard(modifier = Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
+                openSourceProjects.forEach { project ->
+                    PreferenceRow(
+                        title = project.name,
+                        summary = "${stringResource(project.role)} · ${project.license}",
+                        leadingContent = { Icon(GuiseIcons.SourceCode, contentDescription = null) },
+                        trailingContent = { Icon(GuiseIcons.Forward, contentDescription = null) },
+                        onClick = { selectedProject = project },
+                    )
+                }
             }
         }
     }

@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,7 +18,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
@@ -64,7 +64,6 @@ import com.houvven.guise.update.AppUpdateManager
 import com.houvven.guise.util.android.IntentUtils
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.Button
-import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
@@ -238,11 +237,10 @@ private fun AboutContent(
             }
         },
     )
-    if (showOpenSourceLicenses.value) {
-        OpenSourceLicensesSheet {
-            showOpenSourceLicenses.value = false
-        }
-    }
+    OpenSourceLicensesSheet(
+        show = showOpenSourceLicenses.value,
+        onDismiss = { showOpenSourceLicenses.value = false },
+    )
 }
 
 @Composable
@@ -288,32 +286,25 @@ private fun AboutHero(modifier: Modifier, progress: () -> Float) {
 private fun AboutInfoCard(onDonate: () -> Unit, onLicenses: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
         GlassCard(Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
-            BasicComponent(
+            val checking = AppUpdateManager.checking
+            ArrowPreference(
                 title = stringResource(R.string.update_notification_channel),
+                enabled = !checking,
                 endActions = {
-                    Button(
-                        onClick = { AppUpdateManager.check(manual = true) },
-                        enabled = !AppUpdateManager.checking,
-                        colors = ButtonDefaults.buttonColors(
-                            color = Color.Transparent,
-                            disabledColor = Color.Transparent,
-                            contentColor = MiuixTheme.colorScheme.primary,
-                        ),
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        if (AppUpdateManager.checking) {
+                        if (checking) {
                             CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
-                            Spacer(Modifier.width(8.dp))
                         }
-                        Text(
-                            text = stringResource(R.string.update_check_action),
-                            style = MiuixTheme.textStyles.button,
-                        )
+                        AboutEndLabel(stringResource(R.string.update_check_action))
                         if (AppUpdateManager.detectedUpdate != null) {
-                            Spacer(Modifier.width(6.dp))
                             Box(Modifier.size(7.dp).clip(CircleShape).background(MiuixTheme.colorScheme.error))
                         }
                     }
                 },
+                onClick = { AppUpdateManager.check(manual = true) },
             )
         }
         GlassCard(Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
@@ -328,13 +319,7 @@ private fun AboutInfoCard(onDonate: () -> Unit, onLicenses: () -> Unit) {
             )
             ArrowPreference(
                 title = stringResource(R.string.settings_view_source_code),
-                endActions = {
-                    Text(
-                        text = "GitHub",
-                        style = MiuixTheme.textStyles.body2,
-                        color = MiuixTheme.colorScheme.onSurfaceVariantActions,
-                    )
-                },
+                endActions = { AboutEndLabel("GitHub") },
                 onClick = { IntentUtils.openBrowser("https://github.com/kirifox2525/GuiseX") },
             )
             ArrowPreference(
@@ -343,6 +328,15 @@ private fun AboutInfoCard(onDonate: () -> Unit, onLicenses: () -> Unit) {
             )
         }
     }
+}
+
+@Composable
+private fun AboutEndLabel(text: String) {
+    Text(
+        text = text,
+        style = MiuixTheme.textStyles.body2,
+        color = MiuixTheme.colorScheme.onSurfaceVariantActions,
+    )
 }
 
 private fun Modifier.aboutHeroExit(progress: () -> Float, start: Float): Modifier = graphicsLayer {
