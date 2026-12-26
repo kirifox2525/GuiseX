@@ -2,21 +2,12 @@ package com.houvven.guise.ui.routing.editor
 
 import android.annotation.SuppressLint
 import android.widget.Toast
-import androidx.activity.BackEventCompat
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.PredictiveBackHandler
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearOutSlowInEasing
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -24,11 +15,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
 import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.GlobalSnackbarHost
@@ -39,17 +27,10 @@ import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuiseTopBar
 import com.houvven.guise.ui.components.miuix.TopBarButton
-import com.houvven.guise.ui.routing.PREDICTIVE_BACK_BACKGROUND_MIN_ALPHA
-import com.houvven.guise.ui.theme.predictiveBack
 import com.houvven.guise.ui.utils.oneClickRandom
 import com.houvven.guise.xposed.config.ModuleConfig
 import com.houvven.guise.xposed.config.ModuleConfigManager
-import kotlin.math.abs
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
@@ -67,7 +48,6 @@ fun DeployConfigEditScreen(
     name: String,
     packageName: String,
     onExit: () -> Unit,
-    onBackProgressChanged: (progress: Float, fromRight: Boolean) -> Unit,
 ) {
     val context = LocalContext.current
     val moduleConfigManager = remember(packageName) {
@@ -79,9 +59,6 @@ fun DeployConfigEditScreen(
     var exitDialog by rememberSaveable { mutableStateOf(EditorExitDialog.NONE) }
     var savedChangesNeedApply by rememberSaveable { mutableStateOf(false) }
     var savedSnapshotGeneration by remember { mutableIntStateOf(0) }
-    val backOffsetX = remember { Animatable(0f) }
-    var pageWidthPx by remember { mutableFloatStateOf(0f) }
-    var backFromRight by remember { mutableStateOf(false) }
     val hasUnsavedChanges by remember(moduleConfigManager, savedSnapshotGeneration) {
         derivedStateOf(moduleConfigManager::hasUnsavedChanges)
     }
@@ -137,124 +114,47 @@ fun DeployConfigEditScreen(
         }
     }
 
-    BackHandler(enabled = !predictiveBack.value) { requestExit() }
-    PredictiveBackHandler(enabled = predictiveBack.value) { backEvents ->
-        try {
-            backEvents.collect { event ->
-                backFromRight = event.swipeEdge == BackEventCompat.EDGE_RIGHT
-                val width = pageWidthPx
-                if (width > 0f) {
-                    val physicalDistance = if (backFromRight) {
-                        width - event.touchX
-                    } else {
-                        event.touchX
-                    }.coerceIn(0f, width)
-                    backOffsetX.snapTo(
-                        if (backFromRight) physicalDistance else -physicalDistance
-                    )
-                }
-            }
-            if (requiresExitDecision) {
-                backOffsetX.animateTo(
-                    targetValue = 0f,
-                    animationSpec = tween(durationMillis = 100),
-                )
-                requestExit()
-            } else {
-                backOffsetX.animateTo(
-                    targetValue = if (backFromRight) pageWidthPx else -pageWidthPx,
-                    animationSpec = tween(
-                        durationMillis = 140,
-                        easing = LinearOutSlowInEasing,
-                    ),
-                )
-                leaveEditor()
-            }
-        } catch (cancelled: CancellationException) {
-            // The gesture Flow is cancelled when the user abandons predictive back.
-            // Reset in a non-cancellable context; otherwise animateTo is cancelled
-            // immediately as well and the page can remain at its partial offset.
-            withContext(NonCancellable) {
-                backOffsetX.animateTo(
-                    targetValue = 0f,
-                    animationSpec = tween(durationMillis = 120),
-                )
-            }
-            throw cancelled
-        }
-    }
+    // Let NavHost animate ordinary Back; intercept only if a decision is required.
+    BackHandler(enabled = requiresExitDecision) { requestExit() }
 
     SaveTemplate(isSaveRequest, moduleConfigManager.config)
 
-    val backProgress = if (pageWidthPx > 0f) {
-        (abs(backOffsetX.value) / pageWidthPx).coerceIn(0f, 1f)
-    } else {
-        0f
-    }
-    SideEffect {
-        onBackProgressChanged(backProgress, backFromRight)
-    }
-    val scrimColor = MiuixTheme.colorScheme.windowDimming
-    Box(
-        Modifier
-            .fillMaxSize()
-            .onSizeChanged { pageWidthPx = it.width.toFloat() },
-    ) {
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(
-                    scrimColor.copy(
-                        alpha = (1f - PREDICTIVE_BACK_BACKGROUND_MIN_ALPHA) *
-                            (1f - backProgress),
-                    ),
-                ),
-        )
-        Surface(
-            modifier = Modifier
-                .fillMaxSize()
-                .graphicsLayer {
-                    translationX = backOffsetX.value
-                    shadowElevation = 12.dp.toPx() * backProgress
+    Surface(modifier = Modifier.fillMaxSize(), color = MiuixTheme.colorScheme.surface) {
+        ConfigEditorView(moduleConfigManager.state) {
+            GuiseTopBar(
+                title = name,
+                navigationIcon = {
+                    TopBarButton(GuiseIcons.Back, onClick = ::requestExit)
                 },
-            color = MiuixTheme.colorScheme.surface,
-        ) {
-            ConfigEditorView(moduleConfigManager.state) {
-                GuiseTopBar(
-                    title = name,
-                    navigationIcon = {
-                        TopBarButton(GuiseIcons.Back, onClick = ::requestExit)
-                    },
-                    actions = {
-                        TopBarButton(GuiseIcons.Delete, onClick = {
-                            moduleConfigManager.clear()
-                            GlobalSnackbarHost.showByDismissPrevious(resetPendingMessage)
-                        })
+                actions = {
+                    TopBarButton(GuiseIcons.Delete, onClick = {
+                        moduleConfigManager.clear()
+                        GlobalSnackbarHost.showByDismissPrevious(resetPendingMessage)
+                    })
 
-                        TopBarButton(
-                            icon = GuiseIcons.Save,
-                            onClick = {
-                                saveChanges()
-                                GlobalSnackbarHost.showSuccess()
-                            },
-                            enabled = hasUnsavedChanges,
-                        )
+                    TopBarButton(
+                        icon = GuiseIcons.Save,
+                        onClick = {
+                            saveChanges()
+                            GlobalSnackbarHost.showSuccess()
+                        },
+                        enabled = hasUnsavedChanges,
+                    )
 
-                        GlassActionMenu(
-                            icon = GuiseIcons.More,
-                            description = stringResource(R.string.action_deploy),
-                            items = listOf(
-                                DropdownItem(text = stringResource(R.string.one_click_random), onClick = {
-                                    coroutineScope.launch { oneClickRandom(moduleConfigManager.state, context) }
-                                }),
-                                DropdownItem(text = stringResource(R.string.save_as_template), onClick = {
-                                    isSaveRequest.value = true
-                                }),
-                            ),
-                        )
-                    }
-                )
-            }
+                    GlassActionMenu(
+                        icon = GuiseIcons.More,
+                        description = stringResource(R.string.action_deploy),
+                        items = listOf(
+                            DropdownItem(text = stringResource(R.string.one_click_random), onClick = {
+                                coroutineScope.launch { oneClickRandom(moduleConfigManager.state, context) }
+                            }),
+                            DropdownItem(text = stringResource(R.string.save_as_template), onClick = {
+                                isSaveRequest.value = true
+                            }),
+                        ),
+                    )
+                }
+            )
         }
     }
 

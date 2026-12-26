@@ -7,11 +7,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
@@ -26,7 +23,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -43,16 +39,17 @@ import com.houvven.guise.module.preset.TimeZonePresetRepository
 import com.houvven.guise.ui.components.SearchBox
 import com.houvven.guise.ui.components.miuix.FilterOption
 import com.houvven.guise.ui.components.miuix.GuiseIcons
+import com.houvven.guise.ui.components.miuix.GuisePageScaffold
+import com.houvven.guise.ui.components.miuix.LocalSceneBackdrop
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.util.android.Randoms
 import com.houvven.guise.xposed.config.ModuleConfig
 import com.houvven.guise.xposed.config.ModuleConfigState
 import kotlin.math.roundToInt
-import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.glass.GlassBottomSheet
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowBottomSheet
 
 private val localSetValue = mutableStateOf({ _: String -> })
 private val localPreset = mutableStateOf(emptyList<PresetAdapter>())
@@ -338,58 +335,17 @@ internal fun ConfigEditorView(
     var showPresets by remember { mutableStateOf(false) }
     var key by remember { mutableStateOf("") }
 
-    if (!showPresets) {
-        key = ""
-    }
-
-    val content = @Composable {
-        Surface(color = MiuixTheme.colorScheme.surface) {
-            Column(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                val presets =
-                    if (key.isBlank()) localPreset.value
-                    else localPreset.value.filter {
-                        it.label.contains(key, ignoreCase = true) ||
-                            it.value.contains(key, ignoreCase = true)
-                    }
-
-                SearchBox(value = key, onValueChange = { key = it })
-                LazyVerticalStaggeredGrid(
-                    columns = StaggeredGridCells.Fixed(2),
-                    contentPadding = PaddingValues(
-                        start = UiSpacing.Page,
-                        end = UiSpacing.Page,
-                        top = UiSpacing.Gap,
-                        bottom = UiSpacing.Gap + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
-                    ),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalItemSpacing = 8.dp,
-                ) {
-                    items(presets) {
-                        FilterOption(
-                            onClick = { localSetValue.value(it.value); showPresets = false },
-                            label = { Row(Modifier.padding(vertical = UiSpacing.Gap)) { Text(it.label) } },
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
-                }
-            }
-        }
-    }
-
-    Scaffold(topBar = topBar) {
+    val editorScroll = rememberScrollState()
+    GuisePageScaffold(topBar = topBar, isContentScrolled = { editorScroll.canScrollBackward }) { padding ->
         Surface(
-            modifier = Modifier
-                .padding(top = it.calculateTopPadding(), bottom = it.calculateBottomPadding())
-                .fillMaxSize(),
+            modifier = Modifier.fillMaxSize(),
             color = MiuixTheme.colorScheme.surface
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
+                    .verticalScroll(editorScroll)
+                    .padding(padding)
                     .clipScrollableContainer(Orientation.Vertical)
             ) {
                 ConfigEditorItems(moduleConfigState) { showPresets = true }
@@ -397,12 +353,46 @@ internal fun ConfigEditorView(
         }
     }
 
-    if (showPresets) {
-        WindowBottomSheet(
-            show = true,
-            onDismissRequest = { showPresets = false },
-            insideMargin = DpSize(0.dp, 0.dp),
-        ) { content() }
+    GlassBottomSheet(
+        show = showPresets,
+        onDismissRequest = { showPresets = false },
+        onDismissFinished = { key = "" },
+        backdrop = LocalSceneBackdrop.current,
+        insideMargin = DpSize(0.dp, 0.dp),
+        headerBottomContent = {
+            SearchBox(value = key, onValueChange = { key = it }, modifier = Modifier.padding(vertical = 6.dp))
+        },
+    ) { padding ->
+        val allPresets = localPreset.value
+        val presets = remember(allPresets, key) {
+            if (key.isBlank()) allPresets
+            else allPresets.filter {
+                it.label.contains(key, ignoreCase = true) ||
+                    it.value.contains(key, ignoreCase = true)
+            }
+        }
+        LazyVerticalStaggeredGrid(
+            modifier = Modifier.fillMaxWidth().padding(padding),
+            columns = StaggeredGridCells.Fixed(2),
+            contentPadding = PaddingValues(
+                start = UiSpacing.Page,
+                end = UiSpacing.Page,
+                top = 6.dp,
+                bottom = UiSpacing.Gap,
+            ),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalItemSpacing = 8.dp,
+        ) {
+            items(presets) { preset ->
+                FilterOption(
+                    onClick = {
+                        localSetValue.value(preset.value)
+                        showPresets = false
+                    },
+                    label = { Row(Modifier.padding(vertical = UiSpacing.Gap)) { Text(preset.label) } },
+                    modifier = Modifier.fillMaxWidth(),
+                )
+            }
+        }
     }
-
 }

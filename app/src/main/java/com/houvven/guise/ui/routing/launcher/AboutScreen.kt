@@ -29,6 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -39,6 +40,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.houvven.guise.R
@@ -48,6 +50,8 @@ import com.houvven.guise.ui.appVersionLabel
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.GuiseIcons
+import com.houvven.guise.ui.components.miuix.GuisePageScaffold
+import com.houvven.guise.ui.components.miuix.LocalPageBackdrop
 import com.houvven.guise.ui.components.miuix.PreferenceRow
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
@@ -60,7 +64,6 @@ import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
 import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.glass.GlassTopAppBar
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -95,27 +98,32 @@ internal fun AboutContent(onBack: () -> Unit, scroll: ScrollState, modifier: Mod
     )
     val rail = LocalRail.current
     val titleDistance = with(LocalDensity.current) { 64.dp.toPx() }
-    Scaffold(
+    GuisePageScaffold(
         modifier = modifier.fillMaxSize(),
         containerColor = Color.Transparent,
         topBar = {
+            val contentBackdrop = LocalPageBackdrop.current
             GlassTopAppBar(
                 title = stringResource(R.string.settings_about),
                 isContentScrolled = scroll.canScrollBackward,
                 expandable = false,
+                backdrop = contentBackdrop,
+                progressiveBlur = contentBackdrop != null,
                 titleAlpha = { (scroll.value / titleDistance).coerceAtMost(1f) * (rail?.progress ?: 1f) },
                 backgroundAlpha = { (scroll.value / titleDistance).coerceAtMost(1f) },
                 navigationIcon = { TopBarButton(GuiseIcons.Back, onClick = onBack) },
             )
         },
     ) { padding ->
-        BoxWithConstraints(Modifier.fillMaxSize().padding(padding)) {
-            val heroHeight = (maxHeight * 0.46f).coerceIn(212.dp, 360.dp)
+        BoxWithConstraints(Modifier.fillMaxSize()) {
+            val viewportHeight = maxHeight - padding.calculateTopPadding() - padding.calculateBottomPadding()
+            val heroHeight = (viewportHeight * 0.46f).coerceIn(212.dp, 360.dp)
             Column(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
                     .fillMaxWidth()
                     .verticalScroll(scroll)
+                    .padding(padding)
                     .padding(horizontal = UiSpacing.Page)
                     .padding(bottom = UiSpacing.Content),
                 verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
@@ -130,18 +138,22 @@ internal fun AboutContent(onBack: () -> Unit, scroll: ScrollState, modifier: Mod
                         contentDescription = null,
                         modifier = Modifier
                             .size(88.dp)
+                            .aboutHeroExit(scroll, start = 96.dp, distance = 72.dp)
                             .clip(RoundedCornerShape(24.dp))
                             .background(colorResource(R.color.ic_launcher_background)),
                     )
                     Text(
                         text = stringResource(R.string.app_name),
-                        modifier = Modifier.padding(top = 12.dp, bottom = 4.dp),
+                        modifier = Modifier
+                            .padding(top = 12.dp, bottom = 4.dp)
+                            .aboutHeroExit(scroll, start = 48.dp, distance = 60.dp),
                         fontSize = 35.sp,
                         fontWeight = FontWeight.Bold,
                         color = lerp(colors.onSurface, if (dark) Color(0xFF9273E4) else colors.primary, 0.72f),
                     )
                     Text(
                         text = appVersionLabel,
+                        modifier = Modifier.aboutHeroExit(scroll, start = 16.dp, distance = 56.dp),
                         style = MiuixTheme.textStyles.body2,
                         color = colors.onSurfaceVariantSummary,
                     )
@@ -290,4 +302,18 @@ private fun LinkSettingItem(icon: ImageVector, title: String, summary: String, u
         },
         modifier = Modifier.clickable { IntentUtils.openBrowser(url) },
     )
+}
+
+@Composable
+private fun Modifier.aboutHeroExit(scroll: ScrollState, start: Dp, distance: Dp): Modifier {
+    val density = LocalDensity.current
+    val startPx = with(density) { start.toPx() }
+    val distancePx = with(density) { distance.toPx() }
+    return graphicsLayer {
+        val progress = ((scroll.value - startPx) / distancePx).coerceIn(0f, 1f)
+        alpha = 1f - progress
+        val scale = 1f - 0.035f * progress
+        scaleX = scale
+        scaleY = scale
+    }
 }

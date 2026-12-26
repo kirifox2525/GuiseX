@@ -1,8 +1,8 @@
 package com.houvven.guise.ui.routing.launcher
 
+import android.net.Uri
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.*
-import androidx.compose.animation.core.*
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
@@ -12,21 +12,18 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
+import com.houvven.guise.ui.components.miuix.LocalPageBackdrop
 import com.houvven.guise.ui.components.miuix.TopBarActions
-import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
 import com.houvven.guise.ui.components.miuix.effect.Os3Background
+import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
 import com.houvven.guise.ui.routing.LocalNavController
 import com.houvven.guise.ui.routing.NavRoutingTypes
-import com.houvven.guise.ui.routing.PREDICTIVE_BACK_BACKGROUND_MIN_SCALE
-import com.houvven.guise.ui.routing.PREDICTIVE_BACK_BACKGROUND_OFFSET_DIVISOR
-import com.houvven.guise.ui.routing.editor.DeployConfigEditScreen
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.*
 import top.yukonga.miuix.kmp.blur.layerBackdrop
@@ -73,9 +70,12 @@ internal fun LauncherTopBar(
     bottomContent: @Composable () -> Unit = {},
 ) {
     val rail = LocalRail.current
+    val backdrop = LocalPageBackdrop.current
     GlassTopAppBar(
         title = title,
         scrollBehavior = scrollBehavior,
+        backdrop = backdrop,
+        progressiveBlur = backdrop != null,
         expandable = rail == null && expandable,
         titleAlpha = { rail?.progress ?: 1f },
         centerObstructionStart = if (rail != null && !rail.expanded && rail.collapsedWidth > 0.dp) {
@@ -122,7 +122,6 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
             ) {
                 AnimatedContent(
                     targetState = aboutOpen,
-                    transitionSpec = { fadeIn(tween(220)) togetherWith fadeOut(tween(160)) },
                     label = "About pane",
                 ) { showAbout ->
                     if (showAbout) {
@@ -184,72 +183,11 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
 
 @Composable
 fun LauncherRoute() {
-    var editorName by rememberSaveable { mutableStateOf<String?>(null) }
-    var editorPackageName by rememberSaveable { mutableStateOf<String?>(null) }
-    var editorBackProgress by remember { mutableFloatStateOf(0f) }
-    var editorBackFromRight by remember { mutableStateOf(false) }
-
-    val editorOpen = editorName != null && editorPackageName != null
-    Box(
-        Modifier
-            .fillMaxSize()
-            .background(MiuixTheme.colorScheme.surface),
-    ) {
-        val scope = rememberCoroutineScope()
-        val entry = remember(editorOpen) { Animatable(if (editorOpen) 0f else 1f) }
-        LaunchedEffect(editorOpen) {
-            if (editorOpen) {
-                entry.animateTo(1f, tween(310, easing = LinearOutSlowInEasing))
-            }
-        }
-        Box(
-            Modifier.graphicsLayer {
-                if (editorOpen) {
-                    val progress = 1f - entry.value * (1f - editorBackProgress.coerceIn(0f, 1f))
-                    val backgroundScale = PREDICTIVE_BACK_BACKGROUND_MIN_SCALE +
-                        ((1f - PREDICTIVE_BACK_BACKGROUND_MIN_SCALE) * progress)
-                    scaleX = backgroundScale
-                    scaleY = backgroundScale
-                    translationX = size.width *
-                        (1f - progress) /
-                        PREDICTIVE_BACK_BACKGROUND_OFFSET_DIVISOR *
-                        if (editorBackFromRight) -1f else 1f
-                }
-            },
+    LauncherContent { name, packageName ->
+        LocalNavController.current.navigate(
+            "${NavRoutingTypes.DEPLOY_CONFIG.name}/${Uri.encode(packageName)}?appName=${Uri.encode(name)}",
         ) {
-            LauncherContent { name, packageName ->
-                editorBackProgress = 0f
-                editorBackFromRight = false
-                editorName = name
-                editorPackageName = packageName
-            }
-        }
-
-        val openEditorName = editorName
-        val openEditorPackageName = editorPackageName
-        if (openEditorName != null && openEditorPackageName != null) {
-            Box(Modifier.graphicsLayer {
-                translationX = size.width * 0.22f * (1f - entry.value)
-                alpha = entry.value
-            }) {
-                DeployConfigEditScreen(
-                    name = openEditorName,
-                    packageName = openEditorPackageName,
-                    onExit = {
-                        scope.launch {
-                            // Predictive back has already moved the editor off screen.
-                            if (editorBackProgress < 0.95f) entry.animateTo(0f, tween(220))
-                            editorName = null
-                            editorPackageName = null
-                            editorBackProgress = 0f
-                        }
-                    },
-                    onBackProgressChanged = { progress, fromRight ->
-                        editorBackProgress = progress
-                        editorBackFromRight = fromRight
-                    },
-                )
-            }
+            launchSingleTop = true
         }
     }
 }

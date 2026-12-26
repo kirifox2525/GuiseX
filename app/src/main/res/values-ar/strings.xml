@@ -133,6 +133,7 @@
     <string name="update_already_latest">لديك أحدث إصدار (%1$s)</string>
     <string name="update_check_failed">تعذر التحقق من التحديثات. حاول مرة أخرى لاحقًا.</string>
     <string name="update_available_title">إصدار جديد %1$s</string>
+    <string name="update_preview_only">معاينة تحديث المصدر الأصلي · التنزيل معطل</string>
     <string name="update_notes">ما الجديد</string>
     <string name="update_action">تحديث</string>
     <string name="update_install">تثبيت</string>

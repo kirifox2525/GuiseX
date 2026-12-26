@@ -3,14 +3,19 @@ package com.houvven.guise.update
 import android.app.Activity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -22,13 +27,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import com.houvven.guise.ui.appVersionLabel
 import com.houvven.guise.ContextAmbient
 import com.houvven.guise.R
 import com.houvven.guise.ui.GlobalSnackbarHost
-import com.houvven.guise.ui.components.miuix.ActionButton
-import com.houvven.guise.ui.components.miuix.GuiseDialog
-import com.houvven.guise.ui.components.miuix.GuiseIcons
+import com.houvven.guise.ui.appVersionLabel
+import com.houvven.guise.ui.components.miuix.LocalSceneBackdrop
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -36,8 +39,11 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
-import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.glass.GlassBottomSheet
+import top.yukonga.miuix.kmp.glass.GlassCard
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
+import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 object AppUpdateManager {
@@ -112,11 +118,15 @@ object AppUpdateManager {
 @Composable
 fun AppUpdateHost() {
     LaunchedEffect(Unit) { AppUpdateManager.startStartupCheck() }
-    val info = AppUpdateManager.availableUpdate ?: return
+    val available = AppUpdateManager.availableUpdate
+    var lastUpdate by remember { mutableStateOf<UpdateInfo?>(null) }
+    SideEffect { if (available != null) lastUpdate = available }
+    val info = available ?: lastUpdate ?: return
     val context = LocalContext.current
     val configuration = LocalConfiguration.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val downloadFailedMessage = stringResource(R.string.update_download_failed)
+    val previewMessage = stringResource(R.string.update_preview_only)
     val updater = remember { AppUpdater() }
     var downloadId by remember(info.versionCode) { mutableStateOf<Long?>(null) }
     var readyDownloadId by remember(info.versionCode) { mutableStateOf<Long?>(null) }
@@ -124,6 +134,7 @@ fun AppUpdateHost() {
     var error by remember(info.versionCode) { mutableStateOf<String?>(null) }
 
     LaunchedEffect(info.versionCode) {
+        if (upstreamUpdatePreviewEnabled) return@LaunchedEffect
         UpdateInstaller.pending(context, info.versionCode, info.apkSha256)
             .takeIf {
                 it >= 0L &&
@@ -197,33 +208,62 @@ fun AppUpdateHost() {
             }
         }
     }
-    GuiseDialog(
+    GlassBottomSheet(
+        show = available != null,
+        backdrop = LocalSceneBackdrop.current,
         onDismissRequest = AppUpdateManager::dismiss,
-        icon = { Icon(GuiseIcons.Update, contentDescription = null) },
-        title = { Text(stringResource(R.string.update_available_title, info.versionName)) },
-        text = {
+        onDismissFinished = { if (AppUpdateManager.availableUpdate == null) lastUpdate = null },
+        title = stringResource(R.string.update_available_title, info.versionName),
+    ) { insets ->
+        Column(
+            modifier = Modifier
+                .padding(insets)
+                .navigationBarsPadding()
+                .padding(bottom = 16.dp)
+                .heightIn(max = (configuration.screenHeightDp * 0.5f - 60f).coerceAtLeast(180f).dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
             Column(
                 modifier = Modifier
-                    .heightIn(max = (configuration.screenHeightDp * 0.5f).dp)
+                    .weight(1f, fill = false)
                     .verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                if (upstreamUpdatePreviewEnabled) {
+                    Text(previewMessage, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
+                }
                 if (info.notes.isNotBlank()) {
-                    Text(
-                        stringResource(R.string.update_notes),
-                        style = MiuixTheme.textStyles.body1,
-                    )
-                    UpdateNotesText(info.notes)
+                    GlassCard(
+                        modifier = Modifier.fillMaxWidth(),
+                        insideMargin = PaddingValues(16.dp),
+                    ) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                stringResource(R.string.update_notes),
+                                style = MiuixTheme.textStyles.subtitle,
+                            )
+                            UpdateNotesText(info.notes)
+                        }
+                    }
                 }
                 error?.let {
                     Text(it, color = MiuixTheme.colorScheme.error)
                 }
             }
-        },
-        confirmButton = {
-            ActionButton(
-                enabled = downloadId == null,
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                GlassDialogButton(onClick = { AppUpdateManager.ignore(info) }, modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.update_ignore_version))
+                }
+                GlassDialogButton(onClick = AppUpdateManager::dismiss, modifier = Modifier.weight(1f)) {
+                    Text(stringResource(R.string.update_later))
+                }
+            }
+            GlassDialogButton(
+                modifier = Modifier.fillMaxWidth(),
+                role = GlassDialogButtonRole.Primary,
+                enabled = downloadId == null && !upstreamUpdatePreviewEnabled,
                 onClick = {
+                    if (upstreamUpdatePreviewEnabled) return@GlassDialogButton
                     error = null
                     val readyId = readyDownloadId
                     if (readyId != null) {
@@ -265,16 +305,6 @@ fun AppUpdateHost() {
                     )
                 }
             }
-        },
-        dismissButton = {
-            Row {
-                ActionButton(onClick = { AppUpdateManager.ignore(info) }) {
-                    Text(stringResource(R.string.update_ignore_version))
-                }
-                ActionButton(onClick = AppUpdateManager::dismiss) {
-                    Text(stringResource(R.string.update_later))
-                }
-            }
-        },
-    )
+        }
+    }
 }

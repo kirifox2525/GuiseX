@@ -125,6 +125,7 @@
     <string name="update_already_latest">最新バージョンです (%1$s)</string>
     <string name="update_check_failed">更新を確認できません。後でもう一度お試しください。</string>
     <string name="update_available_title">新しいバージョン %1$s</string>
+    <string name="update_preview_only">アップデート通知のプレビュー · ダウンロード無効</string>
     <string name="update_notes">更新内容</string>
     <string name="update_action">更新</string>
     <string name="update_install">インストール</string>

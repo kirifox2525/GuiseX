@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.remember
@@ -33,9 +32,8 @@ import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextField
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
-private val FieldActionButtonSize = 32.dp
-private val FieldActionIconSize = 22.dp
-private val FieldActionsWidth = FieldActionButtonSize * 3
+private val FieldActionButtonSize = 44.dp
+private val FieldActionIconSize = 20.dp
 
 @Composable
 internal fun Title(
@@ -132,9 +130,9 @@ private fun FieldIconButton(
 @Composable
 private fun FieldActions(content: @Composable () -> Unit) {
     Row(
-        modifier = Modifier.width(FieldActionsWidth),
+        modifier = Modifier.padding(start = 4.dp, end = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.End,
+        horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         content()
     }
@@ -146,7 +144,7 @@ private fun BasicInputBox(
     label: String,
     supportingText: String? = null,
     validate: (String) -> Boolean = { true },
-    trailingIcon: @Composable () -> Unit = {},
+    trailingIcon: (@Composable () -> Unit)? = null,
 ) {
     val modifier = Modifier
         .padding(horizontal = UiSpacing.Page)
@@ -175,17 +173,16 @@ internal fun InputBox(
         label = label,
         supportingText = supportingText,
         validate = validate,
-    ) {
-        FieldActions {
-            if (state.value.isNotBlank()) FieldIconButton(
-                GuiseIcons.Delete,
-                stringResource(R.string.delete),
-                tint = MiuixTheme.colorScheme.primary,
-            ) {
-                state.value = ""
+        trailingIcon = if (state.value.isNotBlank()) {
+            {
+                FieldActions {
+                    FieldIconButton(GuiseIcons.Close, stringResource(R.string.clear)) {
+                        state.value = ""
+                    }
+                }
             }
-        }
-    }
+        } else null,
+    )
 }
 
 @OptIn(ExperimentalComposeUiApi::class)
@@ -217,7 +214,8 @@ internal fun OperateInputBox(
         action()
     }
 
-    BasicInputBox(state, label, supportingText, validate) {
+    val hasActions = showOperateIcon || secondaryAction != null || state.value.isNotBlank()
+    val actions: (@Composable () -> Unit)? = if (hasActions) { {
         FieldActions {
             if (showOperateIcon) {
                 FieldIconButton(
@@ -237,15 +235,16 @@ internal fun OperateInputBox(
             }
             if (state.value.isNotBlank()) {
                 FieldIconButton(
-                    GuiseIcons.Delete,
-                    stringResource(R.string.delete),
+                    GuiseIcons.Close,
+                    stringResource(R.string.clear),
                     tint = MiuixTheme.colorScheme.primary,
                 ) {
                     state.value = ""
                 }
             }
         }
-    }
+    } } else null
+    BasicInputBox(state, label, supportingText, validate, trailingIcon = actions)
 }
 
 @Composable

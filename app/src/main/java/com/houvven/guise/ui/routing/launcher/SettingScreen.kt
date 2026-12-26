@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
 import com.houvven.guise.ui.LauncherIconController
 import com.houvven.guise.ui.components.miuix.GuiseIcons
+import com.houvven.guise.ui.components.miuix.GuisePageScaffold
 import com.houvven.guise.ui.components.miuix.LocalSceneBackdrop
 import com.houvven.guise.ui.components.miuix.PreferenceRow
 import com.houvven.guise.ui.components.miuix.UiSpacing
@@ -53,7 +54,6 @@ import top.yukonga.miuix.kmp.basic.HsvSaturationSlider
 import top.yukonga.miuix.kmp.basic.HsvValueSlider
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
-import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.glass.GlassDialog
@@ -159,7 +159,7 @@ internal fun SettingScreen(onAbout: () -> Unit) {
     }
 
     val scrollBehavior = MiuixScrollBehavior()
-    Scaffold(
+    GuisePageScaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             LauncherTopBar(title = stringResource(R.string.action_setting), scrollBehavior = scrollBehavior)
@@ -167,8 +167,8 @@ internal fun SettingScreen(onAbout: () -> Unit) {
     ) { padding ->
         Column(
             modifier = Modifier
-                .padding(top = padding.calculateTopPadding())
                 .verticalScroll(rememberScrollState())
+                .padding(top = padding.calculateTopPadding())
                 .clipScrollableContainer(Orientation.Vertical),
         ) {
             content()

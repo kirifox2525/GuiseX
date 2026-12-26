@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -27,8 +28,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -38,15 +37,16 @@ import com.houvven.guise.db.Template
 import com.houvven.guise.module.apps.AppInfo
 import com.houvven.guise.module.apps.AppInfoProvider
 import com.houvven.guise.ui.components.AppIcon
+import com.houvven.guise.ui.components.SearchBox
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.CheckOption
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.GuiseIcons
+import com.houvven.guise.ui.components.miuix.GuisePageScaffold
 import com.houvven.guise.ui.components.miuix.GuiseTopBar
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
-import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.ui.routing.LocalNavController
 import com.houvven.guise.xposed.config.ModuleConfig
@@ -60,9 +60,7 @@ import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.PullToRefresh
-import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextField
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private data class TemplateSelectionSnapshot(
@@ -267,27 +265,21 @@ fun EnableTemplateScreen(template: Template) {
         }
     }
 
-    Scaffold(
+    val gridState = rememberLazyGridState()
+    GuisePageScaffold(
+        isContentScrolled = { gridState.canScrollBackward },
         topBar = {
             GuiseTopBar(
                 title = if (searching) "" else template.name,
                 bottomContent = {
                     if (searching) {
-                        val focusRequester = remember { FocusRequester() }
-                        TextField(
+                        SearchBox(
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
-                            label = stringResource(R.string.search_placeholder),
-                            useLabelAsPlaceholder = true,
-                            leadingIcon = { SimplifyIcon(GuiseIcons.Search) },
-                            singleLine = true,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = UiSpacing.Page)
-                                .focusRequester(focusRequester),
-                            textStyle = MiuixTheme.textStyles.body1,
+                            modifier = Modifier.padding(bottom = 6.dp),
+                            autoFocus = true,
+                            onDismiss = { searching = false; searchQuery = "" },
                         )
-                        LaunchedEffect(searching) { focusRequester.requestFocus() }
                     }
                 },
                 navigationIcon = {
@@ -298,14 +290,9 @@ fun EnableTemplateScreen(template: Template) {
                     })
                 },
                 actions = {
-                    TopBarButton(if (searching) GuiseIcons.Close else GuiseIcons.Search, onClick = {
-                        if (searching) {
-                            searching = false
-                            searchQuery = ""
-                        } else {
-                            searching = true
-                        }
-                    })
+                    if (!searching) {
+                        TopBarButton(icon = GuiseIcons.Search, onClick = { searching = true })
+                    }
                     GlassActionMenu(
                         icon = GuiseIcons.Options,
                         description = stringResource(R.string.action_template),
@@ -330,14 +317,19 @@ fun EnableTemplateScreen(template: Template) {
         PullToRefresh(
             isRefreshing = refreshing,
             onRefresh = ::refreshInstalledApps,
-            modifier = Modifier
-                .padding(top = it.calculateTopPadding(), bottom = it.calculateBottomPadding())
-                .fillMaxSize(),
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = it,
         ) {
             LazyVerticalGrid(
                 columns = GridCells.Adaptive(minSize = 160.dp),
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(UiSpacing.Page),
+                state = gridState,
+                contentPadding = PaddingValues(
+                    start = UiSpacing.Page,
+                    end = UiSpacing.Page,
+                    top = it.calculateTopPadding() + UiSpacing.Page,
+                    bottom = it.calculateBottomPadding() + UiSpacing.Page,
+                ),
                 horizontalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
                 verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
             ) {

@@ -46,9 +46,10 @@ import com.houvven.guise.ui.GlobalSnackbarHost
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuiseMenu
+import com.houvven.guise.ui.components.miuix.GuisePageScaffold
+import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.simplify.SimplifyDropdownMenuItem
-import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.components.simplify.SimplifyImage
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.ui.routing.LocalNavController
@@ -64,9 +65,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.DropdownItem
-import top.yukonga.miuix.kmp.basic.FloatingActionButton
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
-import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.glass.GlassTabRow
@@ -315,6 +314,13 @@ internal fun TemplateScreen() {
             scrollBehavior = scrollBehavior,
             title = stringResource(R.string.action_template),
             actions = {
+                TopBarButton(
+                    icon = GuiseIcons.Add,
+                    description = stringResource(R.string.add_template),
+                    onClick = {
+                        navController.navigate(NavRoutingTypes.ADD_TEMPLATE.name) { launchSingleTop = true }
+                    },
+                )
                 GlassActionMenu(
                     icon = GuiseIcons.More,
                     description = stringResource(R.string.action_template),
@@ -340,16 +346,6 @@ internal fun TemplateScreen() {
         )
     }
 
-    val floatingButton = @Composable {
-        FloatingActionButton(
-            modifier = Modifier.padding(bottom = LocalDockPadding.current),
-            onClick = { navController.navigate(NavRoutingTypes.ADD_TEMPLATE.name) },
-            containerColor = MiuixTheme.colorScheme.primary,
-        ) {
-            SimplifyIcon(GuiseIcons.Add)
-        }
-    }
-
     @Composable
     fun TypeFilter() {
         val commonCount = templates.count { it.type == Template.Type.COMMON }
@@ -366,48 +362,40 @@ internal fun TemplateScreen() {
             selectedIndex = filters.indexOf(typeFilter.intValue).coerceAtLeast(0),
             onSelect = { typeFilter.intValue = filters[it] },
             modifier = Modifier.fillMaxWidth()
-                .padding(horizontal = UiSpacing.Page)
-                .padding(top = 6.dp, bottom = UiSpacing.Gap),
+                .padding(top = 6.dp),
         )
     }
 
-    Scaffold(
+    GuisePageScaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = topBar,
-        floatingActionButton = floatingButton,
     ) { paddingValues ->
-        Column(
-            modifier = Modifier.padding(
+        LazyColumn(
+            contentPadding = PaddingValues(
+                start = UiSpacing.Page,
+                end = UiSpacing.Page,
                 top = paddingValues.calculateTopPadding(),
-                bottom = paddingValues.calculateBottomPadding(),
-            )
+                bottom = paddingValues.calculateBottomPadding() + UiSpacing.Gap + LocalDockPadding.current,
+            ),
+            verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
         ) {
-            TypeFilter()
-            LazyColumn(
-                contentPadding = PaddingValues(
-                    start = UiSpacing.Page,
-                    end = UiSpacing.Page,
-                    bottom = 80.dp + LocalDockPadding.current,
-                ),
-                verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
-            ) {
-                val visibleTemplates = if (typeFilter.intValue == TemplateTypeFilter.ALL) {
-                    templates
-                } else {
-                    templates.filter { it.type == typeFilter.intValue }
-                }
-                items(visibleTemplates, key = { it.id }) { template ->
-                    TemplateCard(
-                        modifier = Modifier.animateItem(),
-                        template = template,
-                        appliedAppCount = appliedCounts[template.id] ?: 0,
-                    )
-                }
+            item(key = "filters") { TypeFilter() }
+            val visibleTemplates = if (typeFilter.intValue == TemplateTypeFilter.ALL) {
+                templates
+            } else {
+                templates.filter { it.type == typeFilter.intValue }
             }
+            items(visibleTemplates, key = { it.id }) { template ->
+                TemplateCard(
+                    modifier = Modifier.animateItem(),
+                    template = template,
+                    appliedAppCount = appliedCounts[template.id] ?: 0,
+                )
+            }
+        }
 
-            requestEnableTemplate.value?.let {
-                EnableTemplateDialog(state = requestEnable, template = it)
-            }
+        requestEnableTemplate.value?.let {
+            EnableTemplateDialog(state = requestEnable, template = it)
         }
     }
 }

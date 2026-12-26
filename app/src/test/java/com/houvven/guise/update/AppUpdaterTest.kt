@@ -8,6 +8,25 @@ import org.junit.Test
 
 class AppUpdaterTest {
     @Test
+    fun inheritedUpstreamManifestIsRejected() {
+        validateUpdateReleaseUrl("https://github.com/kirifox2525/GuiseX/releases")
+        validateUpdateReleaseUrl("https://github.com/kirifox2525/GuiseX/releases/tag/v1.0.1")
+        assertThrows(IllegalStateException::class.java) {
+            validateUpdateReleaseUrl("https://github.com/daxiaamu/Guise_Reborn/releases/tag/v2.1.4")
+        }
+    }
+
+    @Test
+    fun onlyOfficialGuiseXReleaseAssetsAreUsed() {
+        val official = "https://github.com/kirifox2525/GuiseX/releases/download/v1.0.1/Guise-1.0.1.apk"
+        val upstream = "https://github.com/daxiaamu/Guise_Reborn/releases/download/v2.1.4/Guise-2.1.4.apk"
+        assertEquals(listOf(official), guiseXReleaseAssets(listOf(upstream, official, official)))
+        assertThrows(IllegalStateException::class.java) {
+            guiseXReleaseAssets(listOf(upstream, "https://github.com.example.com/kirifox2525/GuiseX/releases/download/v1.0.1/app.apk"))
+        }
+    }
+
+    @Test
     fun explicitPrereleaseChannelWorksWithoutVersionSuffix() {
         assertEquals(
             listOf("latest-prerelease.json", "latest-release.json"),

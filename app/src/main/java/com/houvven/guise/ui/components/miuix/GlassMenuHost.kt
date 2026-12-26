@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.basic.DropdownEntry
@@ -23,12 +24,14 @@ private val LocalMenus = staticCompositionLocalOf<MutableList<MenuLayer>> { erro
 internal val LocalSceneBackdrop = staticCompositionLocalOf<Backdrop?> { null }
 
 @Composable
-internal fun rememberSceneBackdrop() = if (isRuntimeShaderSupported()) {
-    rememberLayerBackdrop(backgroundColor = MiuixTheme.colorScheme.surface)
-} else null
+internal fun rememberSceneBackdrop(backgroundColor: Color = MiuixTheme.colorScheme.surface) =
+    if (isRuntimeShaderSupported()) rememberLayerBackdrop(backgroundColor = backgroundColor) else null
 
 @Composable
-internal fun GlassMenuHost(content: @Composable () -> Unit) {
+internal fun GlassMenuHost(
+    overlay: @Composable () -> Unit = {},
+    content: @Composable () -> Unit,
+) {
     val scene = rememberSceneBackdrop()
     val menus = remember { mutableStateListOf<MenuLayer>() }
     CompositionLocalProvider(LocalMenus provides menus, LocalSceneBackdrop provides scene) {
@@ -36,6 +39,7 @@ internal fun GlassMenuHost(content: @Composable () -> Unit) {
             // Record only the page. Sampling a layer containing its own popup causes feedback.
             Box(Modifier.fillMaxSize().then(if (scene != null) Modifier.layerBackdrop(scene) else Modifier)) { content() }
             menus.forEach { layer -> key(layer) { layer() } }
+            overlay()
         }
     }
 }

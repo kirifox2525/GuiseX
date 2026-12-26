@@ -50,10 +50,13 @@ internal fun GuiseTopBar(
     actions: @Composable RowScope.() -> Unit = {},
     bottomContent: @Composable () -> Unit = {},
 ) {
+    val backdrop = LocalPageBackdrop.current
     GlassTopAppBar(
         title = title,
         expandable = false,
-        isContentScrolled = false,
+        isContentScrolled = LocalPageScrolled.current(),
+        backdrop = backdrop,
+        progressiveBlur = backdrop != null,
         navigationIcon = navigationIcon,
         actions = { TopBarActions(actions) },
         bottomContent = bottomContent,

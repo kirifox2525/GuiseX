@@ -5,6 +5,9 @@ import android.content.Context
 import android.net.Uri
 import android.util.Base64
 import com.houvven.guise.BuildConfig
+import java.net.HttpURLConnection
+import java.net.URI
+import java.net.URL
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -12,8 +15,6 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
-import java.net.HttpURLConnection
-import java.net.URL
 
 data class UpdateInfo(
     val versionCode: Int,
@@ -31,6 +32,14 @@ data class UpdateDownloadProgress(
     val successful: Boolean,
 )
 
+private const val UPDATE_REPOSITORY = "kirifox2525/GuiseX"
+private const val UPSTREAM_UPDATE_REPOSITORY = "daxiaamu/Guise_Reborn"
+// Temporary upstream feed for exercising the update prompt. Never used by release builds.
+private const val PREVIEW_UPSTREAM_UPDATE_DIALOG = true
+internal val upstreamUpdatePreviewEnabled = BuildConfig.DEBUG && PREVIEW_UPSTREAM_UPDATE_DIALOG
+private val activeUpdateRepository =
+    if (upstreamUpdatePreviewEnabled) UPSTREAM_UPDATE_REPOSITORY else UPDATE_REPOSITORY
+private val activeReleasesUrl = "https://github.com/$activeUpdateRepository/releases"
 private const val RELEASE_MANIFEST = "latest-release.json"
 private const val PRERELEASE_MANIFEST = "latest-prerelease.json"
 
@@ -40,6 +49,36 @@ internal fun updateManifestNames(versionName: String, prerelease: Boolean = '-' 
     } else {
         listOf(RELEASE_MANIFEST)
     }
+
+internal fun validateUpdateReleaseUrl(value: String, repository: String = UPDATE_REPOSITORY) {
+    check(isRepositoryReleaseUrl(value, repository, asset = false)) { "Update is not a GuiseX release" }
+}
+
+internal fun guiseXReleaseAssets(urls: List<String>): List<String> = officialReleaseAssets(urls, UPDATE_REPOSITORY)
+
+private fun officialReleaseAssets(urls: List<String>, repository: String): List<String> {
+    val official = urls.filter { isRepositoryReleaseUrl(it, repository, asset = true) }.distinct()
+    check(urls.isEmpty() || official.isNotEmpty()) { "No GuiseX release APK" }
+    return official
+}
+
+private fun isRepositoryReleaseUrl(value: String, repository: String, asset: Boolean): Boolean {
+    val uri = runCatching { URI(value) }.getOrNull() ?: return false
+    if (uri.scheme != "https" || !uri.host.equals("github.com", ignoreCase = true) ||
+        uri.port != -1 || uri.userInfo != null
+    ) return false
+
+    val path = uri.path ?: return false
+    val root = "/$repository/releases"
+    if (!asset && path.equals(root, ignoreCase = true)) return true
+
+    val prefix = root + if (asset) "/download/" else "/tag/"
+    if (!path.startsWith(prefix, ignoreCase = true)) return false
+    val parts = path.substring(prefix.length).split('/')
+    return parts.size == (if (asset) 2 else 1) &&
+        parts.all { it.isNotBlank() && it != "." && it != ".." } &&
+        (!asset || parts.last().endsWith(".apk", ignoreCase = true))
+}
 
 private class UpdateChannelException(message: String) : IllegalStateException(message)
 
@@ -248,7 +287,7 @@ class AppUpdater {
         check(versionName.isNotBlank()) { "Missing versionName" }
         val releaseUrl = json.optString("releaseUrl")
             .ifBlank { RELEASES_URL }
-        check(releaseUrl.startsWith("https://")) { "Invalid releaseUrl" }
+        validateUpdateReleaseUrl(releaseUrl, activeUpdateRepository)
         val apkUrls = buildList {
             json.optJSONArray("apkUrls")?.let { urls ->
                 repeat(urls.length()) { index ->
@@ -257,7 +296,6 @@ class AppUpdater {
             }
             json.optString("apkUrl").takeIf(String::isNotBlank)?.let(::add)
         }.distinct()
-        check(apkUrls.all { it.startsWith("https://") }) { "Invalid APK URL" }
         val apkSha256 = json.optString("apkSha256").lowercase()
         check(apkSha256.isBlank() || SHA256_PATTERN.matches(apkSha256)) {
             "Invalid APK SHA-256"
@@ -270,7 +308,7 @@ class AppUpdater {
             },
             notes = json.optString("notes").trim(),
             releaseUrl = releaseUrl,
-            apkUrls = apkUrls,
+            apkUrls = officialReleaseAssets(apkUrls, activeUpdateRepository),
             apkSha256 = apkSha256,
         )
     }
@@ -288,8 +326,8 @@ class AppUpdater {
     }.getOrDefault(emptyList())
 
     companion object {
-        const val RELEASES_URL = "https://github.com/daxiaamu/Guise_Reborn/releases"
-        private const val MANIFEST_REPOSITORY_PATH = "daxiaamu/Guise_Reborn@main"
+        val RELEASES_URL = activeReleasesUrl
+        private val MANIFEST_REPOSITORY_PATH = "$activeUpdateRepository@main"
         private const val CONNECT_TIMEOUT_MS = 6_000
         private const val READ_TIMEOUT_MS = 8_000
         const val UPDATE_PREFERENCES = "app_update"
@@ -305,25 +343,27 @@ class AppUpdater {
         private val DOWNLOAD_PLAN_LOCK = Any()
         private val SHA256_PATTERN = Regex("[0-9a-f]{64}")
         private fun updateSources(manifestName: String) = listOf(
-            "https://api.github.com/repos/daxiaamu/Guise_Reborn/contents/$manifestName?ref=main",
+            "https://api.github.com/repos/$activeUpdateRepository/contents/$manifestName?ref=main",
             "https://cdn.jsdelivr.net/gh/$MANIFEST_REPOSITORY_PATH/$manifestName",
             "https://fastly.jsdelivr.net/gh/$MANIFEST_REPOSITORY_PATH/$manifestName",
             "https://gcore.jsdelivr.net/gh/$MANIFEST_REPOSITORY_PATH/$manifestName",
-            "https://raw.githubusercontent.com/daxiaamu/Guise_Reborn/main/$manifestName",
+            "https://raw.githubusercontent.com/$activeUpdateRepository/main/$manifestName",
         )
     }
 }
 
 object UpdatePromptPreferences {
     private const val PREFERENCES = "app_update"
-    private const val KEY_IGNORED_VERSION = "ignored_version_code"
+    // The upstream project used its own versionCode sequence.
+    private val ignoredVersionKey =
+        if (upstreamUpdatePreviewEnabled) "ignored_preview_upstream_version_code" else "ignored_guisex_version_code"
 
     fun ignore(context: Context, versionCode: Int) {
-        preferences(context).edit().putInt(KEY_IGNORED_VERSION, versionCode).apply()
+        preferences(context).edit().putInt(ignoredVersionKey, versionCode).apply()
     }
 
     fun isIgnored(context: Context, versionCode: Int): Boolean =
-        preferences(context).getInt(KEY_IGNORED_VERSION, 0) >= versionCode
+        preferences(context).getInt(ignoredVersionKey, 0) >= versionCode
 
     private fun preferences(context: Context) =
         context.applicationContext.getSharedPreferences(PREFERENCES, Context.MODE_PRIVATE)

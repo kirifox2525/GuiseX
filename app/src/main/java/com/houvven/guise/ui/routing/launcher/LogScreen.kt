@@ -40,16 +40,18 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.houvven.guise.ui.appVersionLabel
 import com.houvven.guise.ContextAmbient
 import com.houvven.guise.R
 import com.houvven.guise.log.RuntimeLog
 import com.houvven.guise.log.RuntimeLogStore
 import com.houvven.guise.ui.GlobalSnackbarHost
+import com.houvven.guise.ui.appVersionLabel
+import com.houvven.guise.ui.components.SearchBox
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.FilterOption
 import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.GuiseIcons
+import com.houvven.guise.ui.components.miuix.GuisePageScaffold
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
@@ -63,11 +65,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.LinearProgressIndicator
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
-import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Switch
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.basic.TextField
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private enum class LogFilter {
@@ -114,7 +114,7 @@ internal fun LogScreen() {
     }
 
     val scrollBehavior = MiuixScrollBehavior()
-    Scaffold(
+    GuisePageScaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             LauncherTopBar(
@@ -158,87 +158,81 @@ internal fun LogScreen() {
             )
         },
     ) { paddingValues ->
-        Column(
-            modifier = Modifier
-                .padding(top = paddingValues.calculateTopPadding())
-                .fillMaxSize(),
+        LazyColumn(
+            modifier = Modifier.fillMaxSize(),
+            contentPadding = PaddingValues(
+                top = paddingValues.calculateTopPadding(),
+                bottom = paddingValues.calculateBottomPadding() + UiSpacing.Gap + LocalDockPadding.current,
+            ),
+            verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
         ) {
-            if (syncState.syncing) {
-                LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
-            }
+            item(key = "controls") {
+                Column {
+                    if (syncState.syncing) {
+                        LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                    }
 
-            DetailedLoggingControl(
-                enabled = detailedLogging,
-                connected = syncState.connected,
-                onEnabledChange = { enabled ->
-                    detailedLogging = enabled
-                    RuntimeLogStore.setDetailedLogging(enabled)
-                },
-            )
+                    DetailedLoggingControl(
+                        enabled = detailedLogging,
+                        connected = syncState.connected,
+                        onEnabledChange = { enabled ->
+                            detailedLogging = enabled
+                            RuntimeLogStore.setDetailedLogging(enabled)
+                        },
+                    )
 
-            if (logs.isNotEmpty()) {
-                TextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = UiSpacing.Page),
-                    leadingIcon = { SimplifyIcon(GuiseIcons.Search) },
-                    label = stringResource(R.string.log_search_hint),
-                    useLabelAsPlaceholder = true,
-                    singleLine = true,
-                )
-                LazyRow(
-                    contentPadding = PaddingValues(horizontal = UiSpacing.Page, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    item {
-                        LogFilterChip(
-                            selected = filter == LogFilter.ALL,
-                            text = stringResource(R.string.log_filter_all),
-                            onClick = { filter = LogFilter.ALL },
+                    if (logs.isNotEmpty()) {
+                        SearchBox(
+                            value = query,
+                            onValueChange = { query = it },
+                            label = stringResource(R.string.log_search_hint),
                         )
-                    }
-                    item {
-                        LogFilterChip(
-                            selected = filter == LogFilter.ERROR,
-                            text = stringResource(R.string.log_filter_error),
-                            onClick = { filter = LogFilter.ERROR },
-                        )
-                    }
-                    item {
-                        LogFilterChip(
-                            selected = filter == LogFilter.INFO,
-                            text = stringResource(R.string.log_filter_info),
-                            onClick = { filter = LogFilter.INFO },
-                        )
-                    }
-                    item {
-                        LogFilterChip(
-                            selected = filter == LogFilter.DEBUG,
-                            text = stringResource(R.string.log_filter_debug),
-                            onClick = { filter = LogFilter.DEBUG },
-                        )
+                        LazyRow(
+                            contentPadding = PaddingValues(horizontal = UiSpacing.Page, vertical = 8.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            item {
+                                LogFilterChip(
+                                    selected = filter == LogFilter.ALL,
+                                    text = stringResource(R.string.log_filter_all),
+                                    onClick = { filter = LogFilter.ALL },
+                                )
+                            }
+                            item {
+                                LogFilterChip(
+                                    selected = filter == LogFilter.ERROR,
+                                    text = stringResource(R.string.log_filter_error),
+                                    onClick = { filter = LogFilter.ERROR },
+                                )
+                            }
+                            item {
+                                LogFilterChip(
+                                    selected = filter == LogFilter.INFO,
+                                    text = stringResource(R.string.log_filter_info),
+                                    onClick = { filter = LogFilter.INFO },
+                                )
+                            }
+                            item {
+                                LogFilterChip(
+                                    selected = filter == LogFilter.DEBUG,
+                                    text = stringResource(R.string.log_filter_debug),
+                                    onClick = { filter = LogFilter.DEBUG },
+                                )
+                            }
+                        }
                     }
                 }
             }
-
             if (visibleLogs.isEmpty()) {
-                LogEmptyState(hasLogs = logs.isNotEmpty(), modifier = Modifier.weight(1f))
+                item(key = "empty") {
+                    LogEmptyState(hasLogs = logs.isNotEmpty(), modifier = Modifier.fillParentMaxHeight(0.65f))
+                }
             } else {
-                LazyColumn(
-                    modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(
-                        start = UiSpacing.Page,
-                        top = 4.dp,
-                        end = UiSpacing.Page,
-                        bottom = paddingValues.calculateBottomPadding() + 12.dp + LocalDockPadding.current,
-                    ),
-                    verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
-                ) {
-                    items(visibleLogs, key = RuntimeLog::id) { log ->
-                        RuntimeLogCard(log, Modifier.animateItem())
-                    }
+                items(visibleLogs, key = RuntimeLog::id) { log ->
+                    RuntimeLogCard(
+                        log,
+                        Modifier.padding(horizontal = UiSpacing.Page).animateItem(),
+                    )
                 }
             }
         }
