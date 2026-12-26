@@ -2,17 +2,20 @@ package com.houvven.guise.update
 
 import android.app.Activity
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -23,6 +26,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -33,6 +37,7 @@ import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.GlobalSnackbarHost
 import com.houvven.guise.ui.appVersionLabel
 import com.houvven.guise.ui.components.miuix.LocalSceneBackdrop
+import com.houvven.guise.ui.components.miuix.glassSheetScroll
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -206,43 +211,55 @@ fun AppUpdateHost() {
             }
         }
     }
+    val backdrop = LocalSceneBackdrop.current
+    val useProgressiveBlur = backdrop != null
+    val notesScroll = rememberScrollState()
+    val layoutDirection = LocalLayoutDirection.current
     GlassBottomSheet(
         show = available != null,
-        backdrop = LocalSceneBackdrop.current,
+        backdrop = backdrop,
+        progressiveBlur = useProgressiveBlur,
+        scrollOffset = { notesScroll.value.toFloat() },
         onDismissRequest = AppUpdateManager::dismiss,
         onDismissFinished = { if (AppUpdateManager.availableUpdate == null) lastUpdate = null },
         title = stringResource(R.string.update_available_title, info.versionName),
     ) { insets ->
+        val headerInset = insets.calculateTopPadding()
+        val scrollableHeaderInset = if (useProgressiveBlur) headerInset else 0.dp
+        val maxBodyHeight = (configuration.screenHeightDp * 0.5f - 60f).coerceAtLeast(180f).dp
         Column(
             modifier = Modifier
-                .padding(insets)
+                .padding(
+                    start = insets.calculateStartPadding(layoutDirection),
+                    top = headerInset - scrollableHeaderInset,
+                    end = insets.calculateEndPadding(layoutDirection),
+                    bottom = insets.calculateBottomPadding(),
+                )
                 .navigationBarsPadding()
                 .padding(bottom = 16.dp)
-                .heightIn(max = (configuration.screenHeightDp * 0.5f - 60f).coerceAtLeast(180f).dp),
+                .heightIn(max = maxBodyHeight + scrollableHeaderInset),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Column(
-                modifier = Modifier
-                    .weight(1f, fill = false)
-                    .verticalScroll(rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                if (info.notes.isNotBlank()) {
-                    GlassCard(
-                        modifier = Modifier.fillMaxWidth(),
-                        insideMargin = PaddingValues(16.dp),
-                    ) {
-                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text(
-                                stringResource(R.string.update_notes),
-                                style = MiuixTheme.textStyles.subtitle,
-                            )
-                            UpdateNotesText(info.notes)
-                        }
+            Box(Modifier.fillMaxWidth().weight(1f)) {
+                // The frame stays below the title while its text can scroll under the glass header.
+                GlassCard(Modifier.matchParentSize().padding(top = scrollableHeaderInset)) {}
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .glassSheetScroll(notesScroll, PaddingValues(top = scrollableHeaderInset), useProgressiveBlur)
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        stringResource(R.string.update_notes),
+                        style = MiuixTheme.textStyles.subtitle,
+                    )
+                    if (info.notes.isNotBlank()) {
+                        UpdateNotesText(info.notes)
                     }
-                }
-                error?.let {
-                    Text(it, color = MiuixTheme.colorScheme.error)
+                    error?.let {
+                        Text(it, color = MiuixTheme.colorScheme.error)
+                    }
                 }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {

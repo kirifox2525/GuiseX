@@ -309,6 +309,10 @@ private fun AboutInfoCard(onDonate: () -> Unit, onLicenses: () -> Unit) {
         }
         GlassCard(Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
             BasicComponent(
+                title = stringResource(R.string.guisex_maintainer_name),
+                summary = stringResource(R.string.guisex_maintainer_description, stringResource(R.string.app_name)),
+            )
+            BasicComponent(
                 title = stringResource(R.string.maintainer_name),
                 summary = stringResource(R.string.maintainer_description),
             )
@@ -317,6 +321,8 @@ private fun AboutInfoCard(onDonate: () -> Unit, onLicenses: () -> Unit) {
                 summary = stringResource(R.string.original_author_entry_description),
                 onClick = onDonate,
             )
+        }
+        GlassCard(Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
             ArrowPreference(
                 title = stringResource(R.string.settings_view_source_code),
                 endActions = { AboutEndLabel("GitHub") },

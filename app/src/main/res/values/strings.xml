@@ -135,7 +135,9 @@
     <string name="settings_version">Version:</string>
     <string name="settings_maintainer">Maintainer:</string>
     <string name="maintainer_name" translatable="false">大侠阿木</string>
-    <string name="maintainer_description">Project maintenance and development</string>
+    <string name="guisex_maintainer_name" translatable="false">Kirifox</string>
+    <string name="guisex_maintainer_description">%1$s project maintainer</string>
+    <string name="maintainer_description">Maintainer of the upstream Guise Reborn project</string>
     <string name="settings_original_author">Original author:</string>
     <string name="original_author_name" translatable="false">Houvven</string>
     <string name="original_author_entry_description">Original author of Guise · Tap to donate</string>
@@ -215,6 +217,7 @@
     <string name="settings_open_source_licenses">Open-source licenses</string>
     <string name="settings_open_source_licenses_summary">Projects, data sources, and licenses used by this app</string>
     <string name="open_source_role_app">This application</string>
+    <string name="open_source_role_upstream">Upstream project</string>
     <string name="open_source_role_dependency">Software dependency</string>
     <string name="open_source_role_data">Data source</string>
     <string name="open_source_license_label">License: %1$s</string>

@@ -8,15 +8,14 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.GuiseDialog
@@ -24,7 +23,9 @@ import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.LocalSceneBackdrop
 import com.houvven.guise.ui.components.miuix.PreferenceRow
 import com.houvven.guise.ui.components.miuix.UiSpacing
+import com.houvven.guise.ui.components.miuix.glassSheetScroll
 import com.houvven.guise.util.android.IntentUtils
+import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.glass.GlassBottomSheet
@@ -39,11 +40,20 @@ private data class OpenSourceProject(
     val licenseUrl: String,
 )
 
+private const val PROJECT_GPL = "GNU GPL v3.0 or later"
+
 private val openSourceProjects = listOf(
     OpenSourceProject(
-        name = "Guise Reborn",
+        name = "GuiseX",
         role = R.string.open_source_role_app,
-        license = "GNU GPL v3.0 or later",
+        license = PROJECT_GPL,
+        projectUrl = "https://github.com/kirifox2525/GuiseX",
+        licenseUrl = "https://github.com/kirifox2525/GuiseX/blob/main/LICENSE",
+    ),
+    OpenSourceProject(
+        name = "Guise Reborn",
+        role = R.string.open_source_role_upstream,
+        license = PROJECT_GPL,
         projectUrl = "https://github.com/daxiaamu/Guise_Reborn",
         licenseUrl = "https://github.com/daxiaamu/Guise_Reborn/blob/main/LICENSE",
     ),
@@ -110,35 +120,40 @@ private val openSourceProjects = listOf(
         projectUrl = "https://github.com/pbakondy/mcc-mnc-list",
         licenseUrl = "https://github.com/pbakondy/mcc-mnc-list/blob/master/LICENSE",
     ),
-)
+).sortedBy { it.name.lowercase() }
 
 @Composable
 internal fun OpenSourceLicensesSheet(show: Boolean, onDismiss: () -> Unit) {
     var selectedProject by remember { mutableStateOf<OpenSourceProject?>(null) }
+    val scroll = rememberScrollState()
+    val scope = rememberCoroutineScope()
+    val backdrop = LocalSceneBackdrop.current
+    val useProgressiveBlur = backdrop != null
 
     GlassBottomSheet(
         show = show,
-        backdrop = LocalSceneBackdrop.current,
+        backdrop = backdrop,
+        progressiveBlur = useProgressiveBlur,
+        scrollOffset = { scroll.value.toFloat() },
         title = stringResource(R.string.settings_open_source_licenses),
         onDismissRequest = onDismiss,
+        onDismissFinished = { scope.launch { scroll.scrollTo(0) } },
     ) { insets ->
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .fillMaxHeight(0.9f)
-                .padding(insets)
                 .navigationBarsPadding()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = UiSpacing.Gap)
-                .padding(bottom = UiSpacing.Gap),
+                .glassSheetScroll(scroll, insets, useProgressiveBlur)
+                .padding(bottom = UiSpacing.Content),
+            verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
         ) {
             Text(
                 text = stringResource(R.string.settings_open_source_licenses_summary),
-                modifier = Modifier.padding(horizontal = UiSpacing.Content, vertical = UiSpacing.Gap),
                 style = MiuixTheme.textStyles.body2,
                 color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
-            GlassCard(modifier = Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
+            GlassCard(modifier = Modifier.fillMaxWidth()) {
                 openSourceProjects.forEach { project ->
                     PreferenceRow(
                         title = project.name,

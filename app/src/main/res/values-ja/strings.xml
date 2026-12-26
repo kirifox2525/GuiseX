@@ -117,7 +117,8 @@
     <string name="settings_about">このアプリについて</string>
     <string name="settings_version">バージョン:</string>
     <string name="settings_maintainer">メンテナー:</string>
-    <string name="maintainer_description">プロジェクトの保守・開発を担当</string>
+    <string name="guisex_maintainer_description">%1$s プロジェクトのメンテナー</string>
+    <string name="maintainer_description">上流の Guise Reborn プロジェクトのメンテナー</string>
     <string name="settings_original_author">オリジナルの作者:</string>
     <string name="original_author_entry_description">Guise のオリジナル作者・タップして寄付</string>
     <string name="update_checking">アップデートを確認しています…</string>
@@ -195,6 +196,7 @@
     <string name="settings_open_source_licenses">オープンソース ライセンス</string>
     <string name="settings_open_source_licenses_summary">このアプリが利用するプロジェクト、データソース、ライセンスを表示します</string>
     <string name="open_source_role_app">このアプリ</string>
+    <string name="open_source_role_upstream">上流プロジェクト</string>
     <string name="open_source_role_dependency">ソフトウェア依存関係</string>
     <string name="open_source_role_data">データソース</string>
     <string name="open_source_license_label">ライセンス：%1$s</string>

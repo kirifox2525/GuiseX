@@ -1,11 +1,20 @@
 package com.houvven.guise.ui.components.miuix
 
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
@@ -35,6 +44,38 @@ internal object UiSpacing {
     val ActionGap = 8.dp
     val ActionIcon = 28.dp
 }
+
+internal fun Modifier.glassSheetScroll(
+    scroll: ScrollState,
+    insets: PaddingValues,
+    progressiveBlur: Boolean,
+): Modifier = if (progressiveBlur) {
+    // Scroll the header inset with the content so the glass can sample it.
+    verticalScroll(scroll).padding(insets)
+} else {
+    padding(insets).fadeUnderSheetHeader(scroll).verticalScroll(scroll)
+}
+
+// Keep a soft edge as a fallback on devices without the glass shader.
+private fun Modifier.fadeUnderSheetHeader(scroll: ScrollState): Modifier =
+    graphicsLayer {
+        compositingStrategy = if (scroll.canScrollBackward) {
+            CompositingStrategy.Offscreen
+        } else {
+            CompositingStrategy.Auto
+        }
+    }.drawWithCache {
+        val height = minOf(scroll.value.toFloat(), 24.dp.toPx(), size.height)
+        val fade = if (height > 0f) {
+            Brush.verticalGradient(listOf(Color.Transparent, Color.Black), endY = height)
+        } else null
+        onDrawWithContent {
+            drawContent()
+            if (fade != null) {
+                drawRect(fade, size = Size(size.width, height), blendMode = BlendMode.DstIn)
+            }
+        }
+    }
 
 @Composable
 internal fun TopBarActions(content: @Composable RowScope.() -> Unit) {
