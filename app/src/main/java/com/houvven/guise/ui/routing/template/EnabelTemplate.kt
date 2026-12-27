@@ -1,16 +1,19 @@
 package com.houvven.guise.ui.routing.template
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -28,16 +31,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.houvven.guise.ui.routing.EntryBackHandler
 import com.houvven.guise.R
 import com.houvven.guise.db.Template
 import com.houvven.guise.module.apps.AppInfo
 import com.houvven.guise.module.apps.AppInfoProvider
 import com.houvven.guise.ui.components.AppIcon
-import com.houvven.guise.ui.components.SearchBox
+import com.houvven.guise.ui.components.AppListSearchOverlay
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.CheckOption
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
@@ -62,6 +67,8 @@ import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.PullToRefresh
 import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.glass.glassSearchBarTransition
+import top.yukonga.miuix.kmp.glass.rememberGlassSearchBarAlpha
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private data class TemplateSelectionSnapshot(
@@ -84,7 +91,6 @@ fun EnableTemplateScreen(template: Template) {
     var refreshing by remember { mutableStateOf(true) }
     var selectionLoaded by remember { mutableStateOf(false) }
     var searching by rememberSaveable { mutableStateOf(false) }
-    var searchQuery by rememberSaveable { mutableStateOf("") }
     var displaySystemApps by rememberSaveable { mutableStateOf(false) }
     var searchByPackageName by rememberSaveable { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
@@ -175,23 +181,16 @@ fun EnableTemplateScreen(template: Template) {
         )
     }
 
-    val filteredApps by remember {
-        derivedStateOf {
-            var result = if (displaySystemApps) apps else apps.filterNot(AppInfo::isSystemApp)
-            if (searchQuery.isNotBlank()) {
-                result = result.filter { appInfo ->
-                    appInfo.label.contains(searchQuery, ignoreCase = true) ||
-                        searchByPackageName && appInfo.packageName.contains(
-                            searchQuery,
-                            ignoreCase = true,
-                        )
-                }
+    fun matchingApps(query: String): List<AppInfo> {
+        var result = if (displaySystemApps) apps else apps.filterNot(AppInfo::isSystemApp)
+        if (query.isNotBlank()) {
+            result = result.filter { appInfo ->
+                appInfo.label.contains(query, ignoreCase = true) ||
+                    searchByPackageName && appInfo.packageName.contains(query, ignoreCase = true)
             }
-            val (prioritized, remaining) = result.partition {
-                it.packageName in prioritizedPackages
-            }
-            prioritized + remaining
         }
+        val (prioritized, remaining) = result.partition { it.packageName in prioritizedPackages }
+        return prioritized + remaining
     }
 
     fun toggleSelection(appInfo: AppInfo) {
@@ -267,119 +266,147 @@ fun EnableTemplateScreen(template: Template) {
         }
     }
 
-    val gridState = rememberLazyGridState()
-    GuisePageScaffold(
-        isContentScrolled = { gridState.canScrollBackward },
-        topBar = {
-            GuiseTopBar(
-                title = if (searching) "" else template.name,
-                bottomContent = {
-                    if (searching) {
-                        SearchBox(
-                            value = searchQuery,
-                            onValueChange = { searchQuery = it },
-                            modifier = Modifier.padding(bottom = 6.dp),
-                            autoFocus = true,
-                            onDismiss = { searching = false; searchQuery = "" },
-                        )
-                    }
-                },
-                navigationIcon = {
-                    TopBarButton(GuiseIcons.Back, onClick = {
-                        applySelectionChanges()
-                        // 模拟系统返回键
-                        navigator.pop()
-                    })
-                },
-                actions = {
-                    if (!searching) {
-                        TopBarButton(icon = GuiseIcons.Search, onClick = { searching = true })
-                    }
-                    GlassActionMenu(
-                        icon = GuiseIcons.Options,
-                        description = stringResource(R.string.action_template),
-                        collapseOnSelection = false,
-                        items = listOf(
-                            DropdownItem(
-                                text = stringResource(R.string.display_system_apps),
-                                selected = displaySystemApps,
-                                onClick = { displaySystemApps = !displaySystemApps },
-                            ),
-                            DropdownItem(
-                                text = stringResource(R.string.also_search_for_package),
-                                selected = searchByPackageName,
-                                onClick = { searchByPackageName = !searchByPackageName },
-                            ),
-                        ),
-                    )
-                },
-            )
-        }
+    @Composable
+    fun AppGrid(
+        query: String,
+        state: LazyGridState,
+        topPadding: Dp,
+        bottomPadding: Dp,
+        modifier: Modifier = Modifier,
     ) {
-        PullToRefresh(
-            isRefreshing = refreshing,
-            onRefresh = ::refreshInstalledApps,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = it,
+        val filteredApps by remember(query) { derivedStateOf { matchingApps(query) } }
+        LazyVerticalGrid(
+            columns = GridCells.Adaptive(minSize = 160.dp),
+            modifier = modifier.fillMaxSize(),
+            state = state,
+            contentPadding = PaddingValues(
+                start = UiSpacing.Page,
+                end = UiSpacing.Page,
+                top = topPadding,
+                bottom = bottomPadding,
+            ),
+            horizontalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
+            verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
         ) {
-            LazyVerticalGrid(
-                columns = GridCells.Adaptive(minSize = 160.dp),
-                modifier = Modifier.fillMaxSize(),
-                state = gridState,
-                contentPadding = PaddingValues(
-                    start = UiSpacing.Page,
-                    end = UiSpacing.Page,
-                    top = it.calculateTopPadding() + UiSpacing.Page,
-                    bottom = it.calculateBottomPadding() + UiSpacing.Page,
-                ),
-                horizontalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
-                verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
+            items(filteredApps, key = AppInfo::packageName) { appInfo ->
+                AppCard(appInfo)
+            }
+        }
+    }
+
+    val gridState = rememberLazyGridState()
+    val resultsState = rememberLazyGridState()
+    val searchAlpha = rememberGlassSearchBarAlpha(searching)
+    Box(Modifier.fillMaxSize()) {
+        GuisePageScaffold(
+            modifier = if (searching) Modifier.clearAndSetSemantics {} else Modifier,
+            isContentScrolled = { gridState.canScrollBackward },
+            topBar = {
+                GuiseTopBar(
+                    title = template.name,
+                    contentModifier = Modifier.glassSearchBarTransition(searching) { searchAlpha.value },
+                    navigationIcon = {
+                        TopBarButton(GuiseIcons.Back, onClick = {
+                            applySelectionChanges()
+                            navigator.pop()
+                        })
+                    },
+                    actions = {
+                        TopBarButton(
+                            icon = GuiseIcons.Search,
+                            onClick = { searching = true },
+                            description = stringResource(android.R.string.search_go),
+                        )
+                        GlassActionMenu(
+                            icon = GuiseIcons.Options,
+                            description = stringResource(R.string.action_template),
+                            collapseOnSelection = false,
+                            items = listOf(
+                                DropdownItem(
+                                    text = stringResource(R.string.display_system_apps),
+                                    selected = displaySystemApps,
+                                    onClick = { displaySystemApps = !displaySystemApps },
+                                ),
+                                DropdownItem(
+                                    text = stringResource(R.string.also_search_for_package),
+                                    selected = searchByPackageName,
+                                    onClick = { searchByPackageName = !searchByPackageName },
+                                ),
+                            ),
+                        )
+                    },
+                )
+            },
+        ) { padding ->
+            PullToRefresh(
+                isRefreshing = refreshing,
+                onRefresh = ::refreshInstalledApps,
+                modifier = Modifier.fillMaxSize().graphicsLayer { alpha = searchAlpha.value },
+                contentPadding = padding,
             ) {
-                items(filteredApps, key = AppInfo::packageName) { appInfo ->
-                    AppCard(appInfo)
-                }
+                AppGrid(
+                    query = "",
+                    state = gridState,
+                    topPadding = padding.calculateTopPadding() + UiSpacing.Page,
+                    bottomPadding = padding.calculateBottomPadding() + UiSpacing.Page,
+                )
             }
         }
 
-        pendingReplacement?.let { appInfo ->
-            val currentConfiguration = configsByPackage[appInfo.packageName]
-            val currentSource = currentConfiguration
-                ?.parameterSignature()
-                ?.let(templateNamesBySignature::get)
-                ?: stringResource(R.string.template_custom_configuration)
-            GuiseDialog(
-                onDismissRequest = { pendingReplacement = null },
-                title = stringResource(R.string.template_replace_title),
-                text = {
-                    Text(
-                        stringResource(
-                            R.string.template_replace_message,
-                            appInfo.label,
-                            currentSource,
-                        )
-                    )
-                },
-                confirmButton = {
-                    ActionButton(onClick = {
-                        approvedReplacements[appInfo.packageName] = Unit
-                        selects[appInfo.packageName] = Unit
-                        pendingReplacement = null
-                    }) {
-                        Text(stringResource(R.string.confirm))
-                    }
-                },
-                dismissButton = {
-                    ActionButton(onClick = { pendingReplacement = null }) {
-                        Text(stringResource(R.string.cancel))
-                    }
-                },
+        AppListSearchOverlay(
+            expanded = searching,
+            onDismiss = { searching = false },
+            scrollOffset = {
+                when {
+                    resultsState.layoutInfo.totalItemsCount == 0 -> 0f
+                    resultsState.firstVisibleItemIndex > 0 -> Float.MAX_VALUE
+                    else -> resultsState.firstVisibleItemScrollOffset.toFloat()
+                }
+            },
+        ) { query, padding ->
+            LaunchedEffect(query) { if (searching) resultsState.scrollToItem(0) }
+            AppGrid(
+                query = query,
+                state = resultsState,
+                topPadding = padding.calculateTopPadding(),
+                bottomPadding = padding.calculateBottomPadding(),
+                modifier = Modifier.navigationBarsPadding(),
             )
         }
     }
 
-    EntryBackHandler(enabled = searching) {
-        searching = false
-        searchQuery = ""
+    pendingReplacement?.let { appInfo ->
+        val currentSource = configsByPackage[appInfo.packageName]
+            ?.parameterSignature()
+            ?.let(templateNamesBySignature::get)
+            ?: stringResource(R.string.template_custom_configuration)
+        GuiseDialog(
+            onDismissRequest = { pendingReplacement = null },
+            title = stringResource(R.string.template_replace_title),
+            text = {
+                Text(
+                    stringResource(
+                        R.string.template_replace_message,
+                        appInfo.label,
+                        currentSource,
+                    )
+                )
+            },
+            confirmButton = {
+                ActionButton(onClick = {
+                    approvedReplacements[appInfo.packageName] = Unit
+                    selects[appInfo.packageName] = Unit
+                    pendingReplacement = null
+                }) {
+                    Text(stringResource(R.string.confirm))
+                }
+            },
+            dismissButton = {
+                ActionButton(onClick = { pendingReplacement = null }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            },
+        )
     }
 
     DisposableEffect(template.configuration) {

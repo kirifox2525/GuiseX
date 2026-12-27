@@ -1,10 +1,14 @@
 package com.houvven.guise.ui.routing.launcher
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -63,11 +67,13 @@ internal fun LauncherTopBar(
     actions: @Composable RowScope.() -> Unit = {},
     expandable: Boolean = true,
     bottomContent: @Composable () -> Unit = {},
+    contentModifier: Modifier = Modifier,
 ) {
     val rail = LocalRail.current
     val backdrop = LocalPageBackdrop.current
     GlassTopAppBar(
         title = title,
+        contentModifier = contentModifier,
         scrollBehavior = scrollBehavior,
         // Nested-scroll offsets can reset independently of the items, especially on wide screens.
         isContentScrolled = LocalPageScrolled.current(),
@@ -94,8 +100,10 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
     val scope = rememberCoroutineScope()
     val rail = rememberGlassNavigationRailState()
     val backdrop = rememberSceneBackdrop()
+    var deploySearchExpanded by rememberSaveable { mutableStateOf(false) }
     val items = pages.map { GlassNavigationItem(icon = it.selectedIcon, label = it.label()) }
     val select: (Int) -> Unit = { index ->
+        if (pages[index] != LauncherScreenType.DEPLOY) deploySearchExpanded = false
         scope.launch { pager.animateScrollToPage(index) }
     }
 
@@ -116,11 +124,16 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
                 HorizontalPager(
                     state = pager,
                     modifier = Modifier.fillMaxSize(),
+                    userScrollEnabled = !deploySearchExpanded,
                 ) { index ->
                     // Move the rail gutter with the page so it can travel behind the glass rail.
                     Box(Modifier.fillMaxSize().padding(start = start)) {
                         when (pages[index]) {
-                            LauncherScreenType.DEPLOY -> DeployScreen { onOpen(it.label, it.packageName) }
+                            LauncherScreenType.DEPLOY -> DeployScreen(
+                                searching = deploySearchExpanded,
+                                onSearchingChange = { deploySearchExpanded = it },
+                                onOpenConfig = { onOpen(it.label, it.packageName) },
+                            )
                             LauncherScreenType.TEMPLATE -> TemplateScreen()
                             LauncherScreenType.LOG -> LogScreen()
                             LauncherScreenType.SETTINGS -> SettingScreen(onAbout = { navigator.open(GuiseRoute.About) })
@@ -138,13 +151,20 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
                 state = rail,
             )
         } else {
-            GlassNavigationBar(
-                items = items,
-                selectedIndex = pager.currentPage,
-                onSelect = select,
-                backdrop = backdrop,
-                modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = 24.dp),
-            )
+            AnimatedVisibility(
+                visible = !deploySearchExpanded,
+                enter = fadeIn(),
+                exit = fadeOut(),
+                modifier = Modifier.align(Alignment.BottomCenter),
+            ) {
+                GlassNavigationBar(
+                    items = items,
+                    selectedIndex = pager.currentPage,
+                    onSelect = select,
+                    backdrop = backdrop,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
+                )
+            }
         }
     }
 }

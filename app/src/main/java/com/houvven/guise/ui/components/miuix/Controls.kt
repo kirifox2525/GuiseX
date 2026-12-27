@@ -92,6 +92,7 @@ internal fun GuiseTopBar(
     navigationIcon: @Composable () -> Unit,
     actions: @Composable RowScope.() -> Unit = {},
     bottomContent: @Composable () -> Unit = {},
+    contentModifier: Modifier = Modifier,
 ) {
     val backdrop = LocalPageBackdrop.current
     GlassTopAppBar(
@@ -103,6 +104,7 @@ internal fun GuiseTopBar(
         navigationIcon = navigationIcon,
         actions = { TopBarActions(actions) },
         bottomContent = bottomContent,
+        contentModifier = contentModifier,
     )
 }
 

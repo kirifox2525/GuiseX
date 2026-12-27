@@ -2,15 +2,18 @@ package com.houvven.guise.ui.routing.launcher
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
@@ -19,25 +22,27 @@ import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.houvven.guise.ui.routing.EntryBackHandler
 import com.houvven.guise.R
 import com.houvven.guise.constant.AppConfigKey
 import com.houvven.guise.module.apps.AppInfo
 import com.houvven.guise.module.apps.AppSortTypes
 import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.components.AppIcon
-import com.houvven.guise.ui.components.SearchBox
+import com.houvven.guise.ui.components.AppListSearchOverlay
 import com.houvven.guise.ui.components.miuix.CheckOption
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseIcons
@@ -59,6 +64,9 @@ import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.PullToRefresh
 import top.yukonga.miuix.kmp.basic.Text
+import top.yukonga.miuix.kmp.glass.GlassNavigationRailDefaults
+import top.yukonga.miuix.kmp.glass.glassSearchBarTransition
+import top.yukonga.miuix.kmp.glass.rememberGlassSearchBarAlpha
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private val appSortType by derivedStateOf {
@@ -171,11 +179,13 @@ private fun AppCard(
 }
 
 @Composable
-fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
+fun DeployScreen(
+    searching: Boolean,
+    onSearchingChange: (Boolean) -> Unit,
+    onOpenConfig: (AppInfo) -> Unit,
+) {
 
     val context = LocalContext.current
-    var query by rememberSaveable { mutableStateOf("") }
-    var searching by rememberSaveable { mutableStateOf(false) }
     var refreshing by rememberSaveable { mutableStateOf(false) }
     var prioritizedPackages by rememberSaveable {
         mutableStateOf(
@@ -183,7 +193,14 @@ fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
         )
     }
     val listState = rememberLazyListState()
+    val resultsState = rememberLazyListState()
     val coroutineScope = rememberCoroutineScope()
+    val searchAlpha = rememberGlassSearchBarAlpha(searching)
+    val cancelSearch = { onSearchingChange(false) }
+    val rail = LocalRail.current
+    val railInset = if (rail != null && !rail.expanded) {
+        GlassNavigationRailDefaults.CollapsedTop + GlassNavigationRailDefaults.CollapsedHeight
+    } else 0.dp
 
     val onRefresh: () -> Unit = {
         coroutineScope.launch {
@@ -197,26 +214,15 @@ fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
         }
     }
 
-    val cancelSearch = { searching = false; query = "" }
-
     val scrollBehavior = MiuixScrollBehavior()
     @Composable
     fun Bar() {
-        val searchField = @Composable {
-            androidx.compose.animation.AnimatedVisibility(visible = searching) {
-                SearchBox(
-                    value = query,
-                    onValueChange = { query = it },
-                    modifier = Modifier.padding(bottom = 6.dp),
-                    autoFocus = true,
-                    onDismiss = cancelSearch,
-                )
-            }
-        }
         val actions = @Composable {
-            if (!searching) {
-                TopBarButton(icon = GuiseIcons.Search, onClick = { searching = true })
-            }
+            TopBarButton(
+                icon = GuiseIcons.Search,
+                description = stringResource(android.R.string.search_go),
+                onClick = { onSearchingChange(true) },
+            )
             fun toggle(label: String, key: String, state: MutableState<Boolean>) =
                 DropdownItem(text = label, selected = state.value, onClick = {
                     state.value = !state.value
@@ -243,88 +249,127 @@ fun DeployScreen(onOpenConfig: (AppInfo) -> Unit) {
 
         LauncherTopBar(
             scrollBehavior = scrollBehavior,
-            title = if (searching) "" else stringResource(R.string.app_name),
+            title = stringResource(R.string.app_name),
             actions = { actions() },
-            expandable = !searching,
-            bottomContent = searchField,
+            contentModifier = Modifier.glassSearchBarTransition(searching) { searchAlpha.value },
         )
     }
 
-    GuisePageScaffold(
-        isContentScrolled = { listState.canScrollBackward },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        contentWindowInsets = WindowInsets(0),
-        topBar = { Bar() }
-    ) { pd ->
-        PullToRefresh(
-            topAppBarScrollBehavior = scrollBehavior,
-            isRefreshing = refreshing,
-            onRefresh = onRefresh,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = pd,
-        ) {
-            LazyColumn(
-                contentPadding = PaddingValues(
-                    top = pd.calculateTopPadding() + 6.dp,
-                    bottom = pd.calculateBottomPadding() + UiSpacing.Gap + LocalDockPadding.current,
-                ),
-                state = listState,
-                verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
-            ) {
-                items(
-                    items = generateApps(prioritizedPackages, query),
-                    key = { appInfo -> appInfo.packageName },
-                ) { appInfo ->
-                    val restartToApplyMessage = stringResource(
-                        R.string.restart_app_to_apply_configuration,
-                        appInfo.label,
-                    )
-                    AppCard(
-                        modifier = Modifier.animateItem(),
-                        appInfo = appInfo,
-                        onOpenConfig = onOpenConfig,
-                        onEnabledChange = { enabled ->
-                            val manager = ModuleConfigManager.of(
-                                ModuleConfig.get(appInfo.packageName)
-                            )
-                            if (enabled) {
-                                manager.setEnabled(true)
-                                context.showToast(restartToApplyMessage, Toast.LENGTH_LONG)
-                            } else {
-                                coroutineScope.launch {
-                                    val stopResult = manager.stopIfHooked()
-                                    manager.setEnabled(false)
-                                    stopResult.fold(
-                                        onSuccess = {
-                                            context.showToast(
-                                                restartToApplyMessage,
-                                                Toast.LENGTH_LONG,
-                                            )
-                                        },
-                                        onFailure = {
-                                            context.showToast(
-                                                "$restartToApplyMessage\n${it.message ?: it}",
-                                                Toast.LENGTH_LONG,
-                                            )
-                                        },
-                                    )
-                                }
-                            }
-                        },
-                    )
-                }
-            }
+    @Composable
+    fun AppsList(
+        query: String,
+        state: LazyListState,
+        padding: PaddingValues,
+        modifier: Modifier = Modifier,
+        open: (AppInfo) -> Unit = onOpenConfig,
+    ) {
+        val apps by remember(query, prioritizedPackages) {
+            derivedStateOf { generateApps(prioritizedPackages, query) }
         }
-        LaunchedEffect(Unit) {
-            // Let Compose present the first frame before package-manager Binder calls,
-            // label decoding and icon rasterization begin.
-            withFrameNanos { }
-            if (LauncherState.apps.value.isEmpty()) onRefresh()
+        LazyColumn(
+            modifier = modifier.fillMaxSize(),
+            contentPadding = padding,
+            state = state,
+            verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
+        ) {
+            items(
+                items = apps,
+                key = { appInfo -> appInfo.packageName },
+            ) { appInfo ->
+                val restartToApplyMessage = stringResource(
+                    R.string.restart_app_to_apply_configuration,
+                    appInfo.label,
+                )
+                AppCard(
+                    modifier = Modifier.animateItem(),
+                    appInfo = appInfo,
+                    onOpenConfig = open,
+                    onEnabledChange = { enabled ->
+                        val manager = ModuleConfigManager.of(
+                            ModuleConfig.get(appInfo.packageName)
+                        )
+                        if (enabled) {
+                            manager.setEnabled(true)
+                            context.showToast(restartToApplyMessage, Toast.LENGTH_LONG)
+                        } else {
+                            coroutineScope.launch {
+                                val stopResult = manager.stopIfHooked()
+                                manager.setEnabled(false)
+                                stopResult.fold(
+                                    onSuccess = {
+                                        context.showToast(
+                                            restartToApplyMessage,
+                                            Toast.LENGTH_LONG,
+                                        )
+                                    },
+                                    onFailure = {
+                                        context.showToast(
+                                            "$restartToApplyMessage\n${it.message ?: it}",
+                                            Toast.LENGTH_LONG,
+                                        )
+                                    },
+                                )
+                            }
+                        }
+                    },
+                )
+            }
         }
     }
 
-    EntryBackHandler(
-        enabled = searching,
-        onBack = cancelSearch
-    )
+    Box(Modifier.fillMaxSize()) {
+        GuisePageScaffold(
+            isContentScrolled = { listState.canScrollBackward },
+            modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
+                .then(if (searching) Modifier.clearAndSetSemantics {} else Modifier),
+            contentWindowInsets = WindowInsets(0),
+            topBar = { Bar() },
+        ) { pd ->
+            PullToRefresh(
+                topAppBarScrollBehavior = scrollBehavior,
+                isRefreshing = refreshing,
+                onRefresh = onRefresh,
+                modifier = Modifier.fillMaxSize().graphicsLayer { alpha = searchAlpha.value },
+                contentPadding = pd,
+            ) {
+                AppsList(
+                    query = "",
+                    state = listState,
+                    padding = PaddingValues(
+                        top = pd.calculateTopPadding() + 6.dp,
+                        bottom = pd.calculateBottomPadding() + UiSpacing.Gap + LocalDockPadding.current,
+                    ),
+                )
+            }
+            LaunchedEffect(Unit) {
+                // Present the first frame before package-manager calls and icon rasterization.
+                withFrameNanos { }
+                if (LauncherState.apps.value.isEmpty()) onRefresh()
+            }
+        }
+        AppListSearchOverlay(
+            expanded = searching,
+            onDismiss = cancelSearch,
+            searchTopPadding = railInset,
+            scrollOffset = {
+                when {
+                    resultsState.layoutInfo.totalItemsCount == 0 -> 0f
+                    resultsState.firstVisibleItemIndex > 0 -> Float.MAX_VALUE
+                    else -> resultsState.firstVisibleItemScrollOffset.toFloat()
+                }
+            },
+        ) { query, padding ->
+            LaunchedEffect(query) { if (searching) resultsState.scrollToItem(0) }
+            AppsList(
+                query = query,
+                state = resultsState,
+                padding = padding,
+                modifier = Modifier.navigationBarsPadding(),
+                open = {
+                    cancelSearch()
+                    onOpenConfig(it)
+                },
+            )
+        }
+    }
 }
