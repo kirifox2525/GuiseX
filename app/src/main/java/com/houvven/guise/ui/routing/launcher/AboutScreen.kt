@@ -77,9 +77,7 @@ import top.yukonga.miuix.kmp.window.WindowBottomSheet
 
 @Composable
 internal fun AboutScreen(onBack: () -> Unit) {
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        AboutScene(wide = useWideNavigation(maxWidth, maxHeight), onBack = onBack)
-    }
+    AboutScene(wide = LocalWideNavigation.current, onBack = onBack)
 }
 
 @Composable

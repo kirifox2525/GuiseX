@@ -6,11 +6,13 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -57,7 +59,13 @@ private enum class LauncherScreenType(
     )
 }
 
-internal val LocalRail = compositionLocalOf<GlassNavigationRailState?> { null }
+internal val LocalWideNavigation = compositionLocalOf { false }
+
+internal class LauncherTabExit {
+    var requestExit: ((afterExit: () -> Unit) -> Unit)? = null
+}
+
+internal val LocalLauncherTabExit = staticCompositionLocalOf<LauncherTabExit?> { null }
 internal val LocalDockPadding = compositionLocalOf { 0.dp }
 
 @Composable
@@ -69,7 +77,6 @@ internal fun LauncherTopBar(
     bottomContent: @Composable () -> Unit = {},
     contentModifier: Modifier = Modifier,
 ) {
-    val rail = LocalRail.current
     val backdrop = LocalPageBackdrop.current
     GlassTopAppBar(
         title = title,
@@ -79,11 +86,7 @@ internal fun LauncherTopBar(
         isContentScrolled = LocalPageScrolled.current(),
         backdrop = backdrop,
         progressiveBlur = backdrop != null,
-        expandable = rail == null && expandable,
-        titleAlpha = { rail?.progress ?: 1f },
-        centerObstructionStart = if (rail != null && !rail.expanded && rail.collapsedWidth > 0.dp) {
-            rail.collapsedStart
-        } else Dp.Unspecified,
+        expandable = !LocalWideNavigation.current && expandable,
         actions = { TopBarActions(actions) },
         bottomContent = bottomContent,
     )
@@ -93,53 +96,60 @@ internal fun useWideNavigation(width: Dp, height: Dp): Boolean =
     width >= 840.dp || (width >= 600.dp && height < width * 1.2f)
 
 @Composable
-private fun LauncherContent(onOpen: (String, String) -> Unit) {
+internal fun LauncherShell(
+    content: @Composable (PagerState, MutableState<Boolean>) -> Unit,
+) {
     val navigator = LocalNavigator.current
     val pages = LauncherScreenType.entries
     val pager = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
     val rail = rememberGlassNavigationRailState()
     val backdrop = rememberSceneBackdrop()
-    var deploySearchExpanded by rememberSaveable { mutableStateOf(false) }
+    val editorExit = remember { LauncherTabExit() }
+    val deploySearchExpanded = rememberSaveable { mutableStateOf(false) }
     val items = pages.map { GlassNavigationItem(icon = it.selectedIcon, label = it.label()) }
-    val select: (Int) -> Unit = { index ->
-        if (pages[index] != LauncherScreenType.DEPLOY) deploySearchExpanded = false
+
+    fun showTab(index: Int) {
+        deploySearchExpanded.value = false
+        navigator.popUntil { it == GuiseRoute.Launcher }
         scope.launch { pager.animateScrollToPage(index) }
     }
 
-    BoxWithConstraints(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal))) {
+    val select: (Int) -> Unit = { index ->
+        if (navigator.backStack.lastOrNull() is GuiseRoute.AppDetails) {
+            editorExit.requestExit?.invoke { showTab(index) }
+        } else {
+            showTab(index)
+        }
+    }
+
+    BoxWithConstraints(
+        Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
+    ) {
         val wide = useWideNavigation(maxWidth, maxHeight)
-        val start = if (wide) {
-            (GlassNavigationRailDefaults.Margin + GlassNavigationRailDefaults.ExpandedWidth) * rail.progress
+        val progress = if (wide) rail.progress else 0f
+        val start = (GlassNavigationRailDefaults.Margin + GlassNavigationRailDefaults.ExpandedWidth) * progress
+        val safeTop = WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding()
+        val minTopInset = GlassNavigationRailDefaults.Margin - GlassNavigationRailDefaults.CollapsedTop
+        val capsuleTopInset = (minTopInset - safeTop).coerceAtLeast(0.dp)
+        val top = if (wide) {
+            (capsuleTopInset + GlassNavigationRailDefaults.CollapsedTop +
+                GlassNavigationRailDefaults.CollapsedHeight + 4.dp) * (1f - progress)
         } else 0.dp
         CompositionLocalProvider(
-            LocalRail provides if (wide) rail else null,
+            LocalWideNavigation provides wide,
             LocalDockPadding provides if (wide) 0.dp else 80.dp,
+            LocalLauncherTabExit provides editorExit,
         ) {
+            // Capture the pane under the glass, but keep the navigation itself outside NavDisplay.
             Box(
                 Modifier.fillMaxSize()
                     .then(if (backdrop != null) Modifier.layerBackdrop(backdrop) else Modifier)
-                    .background(MiuixTheme.colorScheme.surface),
+                    .background(MiuixTheme.colorScheme.surface)
+                    .padding(start = start, top = top)
+                    .then(if (wide) Modifier.clipToBounds() else Modifier),
             ) {
-                HorizontalPager(
-                    state = pager,
-                    modifier = Modifier.fillMaxSize(),
-                    userScrollEnabled = !deploySearchExpanded,
-                ) { index ->
-                    // Move the rail gutter with the page so it can travel behind the glass rail.
-                    Box(Modifier.fillMaxSize().padding(start = start)) {
-                        when (pages[index]) {
-                            LauncherScreenType.DEPLOY -> DeployScreen(
-                                searching = deploySearchExpanded,
-                                onSearchingChange = { deploySearchExpanded = it },
-                                onOpenConfig = { onOpen(it.label, it.packageName) },
-                            )
-                            LauncherScreenType.TEMPLATE -> TemplateScreen()
-                            LauncherScreenType.LOG -> LogScreen()
-                            LauncherScreenType.SETTINGS -> SettingScreen(onAbout = { navigator.open(GuiseRoute.About) })
-                        }
-                    }
-                }
+                content(pager, deploySearchExpanded)
             }
         }
         if (wide) {
@@ -152,7 +162,7 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
             )
         } else {
             AnimatedVisibility(
-                visible = !deploySearchExpanded,
+                visible = navigator.backStack.lastOrNull() == GuiseRoute.Launcher && !deploySearchExpanded.value,
                 enter = fadeIn(),
                 exit = fadeOut(),
                 modifier = Modifier.align(Alignment.BottomCenter),
@@ -170,9 +180,22 @@ private fun LauncherContent(onOpen: (String, String) -> Unit) {
 }
 
 @Composable
-fun LauncherRoute() {
+internal fun LauncherRoute(pager: PagerState, deploySearchExpanded: MutableState<Boolean>) {
     val navigator = LocalNavigator.current
-    LauncherContent { name, packageName ->
-        navigator.open(GuiseRoute.AppDetails(packageName, name))
+    HorizontalPager(
+        state = pager,
+        modifier = Modifier.fillMaxSize(),
+        userScrollEnabled = !deploySearchExpanded.value,
+    ) { index ->
+        when (LauncherScreenType.entries[index]) {
+            LauncherScreenType.DEPLOY -> DeployScreen(
+                searching = deploySearchExpanded.value,
+                onSearchingChange = { deploySearchExpanded.value = it },
+                onOpenConfig = { navigator.open(GuiseRoute.AppDetails(it.packageName, it.label)) },
+            )
+            LauncherScreenType.TEMPLATE -> TemplateScreen()
+            LauncherScreenType.LOG -> LogScreen()
+            LauncherScreenType.SETTINGS -> SettingScreen(onAbout = { navigator.open(GuiseRoute.About) })
+        }
     }
 }

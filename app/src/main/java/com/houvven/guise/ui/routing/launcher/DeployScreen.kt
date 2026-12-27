@@ -1,20 +1,12 @@
 package com.houvven.guise.ui.routing.launcher
 
 import android.widget.Toast
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -27,23 +19,21 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
 import com.houvven.guise.constant.AppConfigKey
 import com.houvven.guise.module.apps.AppInfo
 import com.houvven.guise.module.apps.AppSortTypes
 import com.houvven.guise.module.ktx.showToast
-import com.houvven.guise.ui.components.AppIcon
 import com.houvven.guise.ui.components.AppListSearchOverlay
-import com.houvven.guise.ui.components.miuix.CheckOption
+import com.houvven.guise.ui.components.InstalledAppCard
+import com.houvven.guise.ui.components.InstalledAppList
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuisePageScaffold
@@ -57,17 +47,11 @@ import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.houvven.guise.ui.theme.itemTitle
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.PullToRefresh
-import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.glass.GlassNavigationRailDefaults
 import top.yukonga.miuix.kmp.glass.glassSearchBarTransition
 import top.yukonga.miuix.kmp.glass.rememberGlassSearchBarAlpha
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private val appSortType by derivedStateOf {
     mutableStateOf(
@@ -119,66 +103,6 @@ private fun generateApps(prioritizedPackages: Collection<String>, query: String)
 }
 
 @Composable
-private fun AppCard(
-    modifier: Modifier,
-    appInfo: AppInfo,
-    onOpenConfig: (AppInfo) -> Unit,
-    onEnabledChange: (Boolean) -> Unit,
-) {
-    Card(
-        modifier = modifier.padding(horizontal = UiSpacing.Page).fillMaxWidth(),
-        onClick = { onOpenConfig(appInfo) },
-        colors = CardDefaults.defaultColors(
-            color = if (appInfo.isEnable) MiuixTheme.colorScheme.primaryContainer
-                    else MiuixTheme.colorScheme.surfaceContainer,
-        ),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(horizontal = UiSpacing.Content, vertical = UiSpacing.Gap),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            val iconModifier = Modifier
-                .padding(end = UiSpacing.Gap)
-                .size(36.dp)
-            AppIcon(appInfo.packageName, iconModifier)
-            val typography = MiuixTheme.textStyles
-            Column(Modifier.weight(1f)) {
-                val appType = stringResource(
-                    if (appInfo.isSystemApp) R.string.app_type_system else R.string.app_type_user
-                )
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = appInfo.label,
-                        modifier = Modifier.weight(1f),
-                        style = typography.itemTitle,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = appType,
-                        modifier = Modifier.padding(start = 6.dp, end = 4.dp),
-                        style = typography.footnote2,
-                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary.copy(alpha = 0.45f),
-                        maxLines = 1,
-                    )
-                }
-                Text(
-                    text = appInfo.packageName,
-                    style = typography.body2,
-                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary.copy(alpha = 0.68f),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-            CheckOption(
-                checked = appInfo.isEnable,
-                onCheckedChange = onEnabledChange,
-            )
-        }
-    }
-}
-
-@Composable
 fun DeployScreen(
     searching: Boolean,
     onSearchingChange: (Boolean) -> Unit,
@@ -197,11 +121,6 @@ fun DeployScreen(
     val coroutineScope = rememberCoroutineScope()
     val searchAlpha = rememberGlassSearchBarAlpha(searching)
     val cancelSearch = { onSearchingChange(false) }
-    val rail = LocalRail.current
-    val railInset = if (rail != null && !rail.expanded) {
-        GlassNavigationRailDefaults.CollapsedTop + GlassNavigationRailDefaults.CollapsedHeight
-    } else 0.dp
-
     val onRefresh: () -> Unit = {
         coroutineScope.launch {
             refreshing = true
@@ -266,54 +185,51 @@ fun DeployScreen(
         val apps by remember(query, prioritizedPackages) {
             derivedStateOf { generateApps(prioritizedPackages, query) }
         }
-        LazyColumn(
-            modifier = modifier.fillMaxSize(),
+        InstalledAppList(
+            apps = apps,
+            modifier = modifier,
             contentPadding = padding,
             state = state,
-            verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
-        ) {
-            items(
-                items = apps,
-                key = { appInfo -> appInfo.packageName },
-            ) { appInfo ->
-                val restartToApplyMessage = stringResource(
-                    R.string.restart_app_to_apply_configuration,
-                    appInfo.label,
-                )
-                AppCard(
-                    modifier = Modifier.animateItem(),
-                    appInfo = appInfo,
-                    onOpenConfig = open,
-                    onEnabledChange = { enabled ->
-                        val manager = ModuleConfigManager.of(
-                            ModuleConfig.get(appInfo.packageName)
-                        )
-                        if (enabled) {
-                            manager.setEnabled(true)
-                            context.showToast(restartToApplyMessage, Toast.LENGTH_LONG)
-                        } else {
-                            coroutineScope.launch {
-                                val stopResult = manager.stopIfHooked()
-                                manager.setEnabled(false)
-                                stopResult.fold(
-                                    onSuccess = {
-                                        context.showToast(
-                                            restartToApplyMessage,
-                                            Toast.LENGTH_LONG,
-                                        )
-                                    },
-                                    onFailure = {
-                                        context.showToast(
-                                            "$restartToApplyMessage\n${it.message ?: it}",
-                                            Toast.LENGTH_LONG,
-                                        )
-                                    },
-                                )
-                            }
+        ) { appInfo ->
+            val restartToApplyMessage = stringResource(
+                R.string.restart_app_to_apply_configuration,
+                appInfo.label,
+            )
+            InstalledAppCard(
+                modifier = Modifier.animateItem(),
+                appInfo = appInfo,
+                checked = appInfo.isEnable,
+                highlightChecked = true,
+                onClick = { open(appInfo) },
+                onCheckedChange = { enabled ->
+                    val manager = ModuleConfigManager.of(
+                        ModuleConfig.get(appInfo.packageName)
+                    )
+                    if (enabled) {
+                        manager.setEnabled(true)
+                        context.showToast(restartToApplyMessage, Toast.LENGTH_LONG)
+                    } else {
+                        coroutineScope.launch {
+                            val stopResult = manager.stopIfHooked()
+                            manager.setEnabled(false)
+                            stopResult.fold(
+                                onSuccess = {
+                                    context.showToast(
+                                        restartToApplyMessage,
+                                        Toast.LENGTH_LONG,
+                                    )
+                                },
+                                onFailure = {
+                                    context.showToast(
+                                        "$restartToApplyMessage\n${it.message ?: it}",
+                                        Toast.LENGTH_LONG,
+                                    )
+                                },
+                            )
                         }
-                    },
-                )
-            }
+                    }
+                },
+            )
         }
     }
 
@@ -350,7 +266,6 @@ fun DeployScreen(
         AppListSearchOverlay(
             expanded = searching,
             onDismiss = cancelSearch,
-            searchTopPadding = railInset,
             scrollOffset = {
                 when {
                     resultsState.layoutInfo.totalItemsCount == 0 -> 0f

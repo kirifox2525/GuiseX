@@ -13,6 +13,7 @@ import com.houvven.guise.ui.routing.editor.DeployConfigEditScreen
 import com.houvven.guise.ui.routing.editor.EditTemplateScreen
 import com.houvven.guise.ui.routing.launcher.AboutScreen
 import com.houvven.guise.ui.routing.launcher.LauncherRoute
+import com.houvven.guise.ui.routing.launcher.LauncherShell
 import com.houvven.guise.ui.routing.launcher.TemplateQrScannerScreen
 import com.houvven.guise.ui.routing.template.EnableTemplateScreen
 import com.houvven.guise.ui.theme.predictiveBack
@@ -54,32 +55,34 @@ fun NavigationRoute() {
     val pop: () -> Unit = { navigator.pop() }
 
     CompositionLocalProvider(LocalNavigator provides navigator) {
-        // Don't override the transition: the display owns push, pop, and predictive back.
-        NavDisplay(
-            navController = navigator,
-            modifier = Modifier.fillMaxSize(),
-            effects = NavDisplayEffects(cornerClipRadius = rememberNavSystemCornerRadius()),
-        ) {
-            entry<GuiseRoute.Launcher> { LauncherRoute() }
-            entry<GuiseRoute.About> {
-                DetailEntry(pop) { AboutScreen(onBack = pop) }
-            }
-            entry<GuiseRoute.AppDetails> { route ->
-                DetailEntry(pop) {
-                    DeployConfigEditScreen(
-                        name = route.appName.ifBlank { route.packageName },
-                        packageName = route.packageName,
-                        onExit = pop,
-                    )
+        LauncherShell { pager, deploySearchExpanded ->
+            // Don't override the transition: the display owns push, pop, and predictive back.
+            NavDisplay(
+                navController = navigator,
+                modifier = Modifier.fillMaxSize(),
+                effects = NavDisplayEffects(cornerClipRadius = rememberNavSystemCornerRadius()),
+            ) {
+                entry<GuiseRoute.Launcher> { LauncherRoute(pager, deploySearchExpanded) }
+                entry<GuiseRoute.About> {
+                    DetailEntry(pop) { AboutScreen(onBack = pop) }
                 }
-            }
-            entry<GuiseRoute.AddTemplate> { DetailEntry(pop) { AddTemplateScreen() } }
-            entry<GuiseRoute.ScanTemplateQr> { DetailEntry(pop) { TemplateQrScannerScreen() } }
-            entry<GuiseRoute.EditTemplate> { route ->
-                DetailEntry(pop) { EditTemplateScreen(route.template) }
-            }
-            entry<GuiseRoute.EnableTemplate> { route ->
-                DetailEntry(pop) { EnableTemplateScreen(route.template) }
+                entry<GuiseRoute.AppDetails> { route ->
+                    DetailEntry(pop) {
+                        DeployConfigEditScreen(
+                            name = route.appName.ifBlank { route.packageName },
+                            packageName = route.packageName,
+                            onExit = pop,
+                        )
+                    }
+                }
+                entry<GuiseRoute.AddTemplate> { DetailEntry(pop) { AddTemplateScreen() } }
+                entry<GuiseRoute.ScanTemplateQr> { DetailEntry(pop) { TemplateQrScannerScreen() } }
+                entry<GuiseRoute.EditTemplate> { route ->
+                    DetailEntry(pop) { EditTemplateScreen(route.template) }
+                }
+                entry<GuiseRoute.EnableTemplate> { route ->
+                    DetailEntry(pop) { EnableTemplateScreen(route.template) }
+                }
             }
         }
     }

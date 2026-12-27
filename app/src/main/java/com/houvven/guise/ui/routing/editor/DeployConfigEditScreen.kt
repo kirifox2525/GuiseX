@@ -7,12 +7,14 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -30,6 +32,7 @@ import com.houvven.guise.ui.components.miuix.GuiseTopBar
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.routing.EntryBackHandler
+import com.houvven.guise.ui.routing.launcher.LocalLauncherTabExit
 import com.houvven.guise.ui.utils.oneClickRandom
 import com.houvven.guise.xposed.config.ModuleConfig
 import com.houvven.guise.xposed.config.ModuleConfigManager
@@ -66,10 +69,14 @@ fun DeployConfigEditScreen(
         derivedStateOf(moduleConfigManager::hasUnsavedChanges)
     }
     val requiresExitDecision = hasUnsavedChanges || savedChangesNeedApply
+    var afterExit by remember { mutableStateOf<(() -> Unit)?>(null) }
 
     fun leaveEditor() {
         exitDialog = EditorExitDialog.NONE
+        val onExited = afterExit
+        afterExit = null
         onExit()
+        onExited?.invoke()
     }
 
     fun requestApplyChoice() {
@@ -96,6 +103,20 @@ fun DeployConfigEditScreen(
         }
     }
 
+    // Tablet tab selection follows the same save/discard path as the editor's Back button.
+    val tabExit = LocalLauncherTabExit.current
+    val exitToTab by rememberUpdatedState<(afterExit: () -> Unit) -> Unit> { selectTab ->
+        afterExit = selectTab
+        requestExit()
+    }
+    DisposableEffect(tabExit) {
+        val exit: ((() -> Unit) -> Unit) = { exitToTab(it) }
+        tabExit?.requestExit = exit
+        onDispose {
+            if (tabExit?.requestExit === exit) tabExit.requestExit = null
+        }
+    }
+
     fun saveChanges() {
         val changed = moduleConfigManager.hasUnsavedChanges()
         moduleConfigManager.save()
@@ -113,7 +134,7 @@ fun DeployConfigEditScreen(
                     Toast.LENGTH_LONG,
                 )
             }
-            onExit()
+            leaveEditor()
         }
     }
 
@@ -163,7 +184,10 @@ fun DeployConfigEditScreen(
 
     GuiseDialog(
         show = exitDialog == EditorExitDialog.SAVE_CHANGES,
-        onDismissRequest = { exitDialog = EditorExitDialog.NONE },
+        onDismissRequest = {
+            exitDialog = EditorExitDialog.NONE
+            afterExit = null
+        },
         title = stringResource(R.string.unsaved_config_title),
         text = { Text(stringResource(R.string.unsaved_config_message, name)) },
         confirmButton = {

@@ -2,7 +2,6 @@ package com.houvven.guise.ui.routing.launcher
 
 import android.graphics.Bitmap
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -72,6 +71,7 @@ import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.glass.GlassTabRow
 import top.yukonga.miuix.kmp.theme.MiuixTheme
+import top.yukonga.miuix.kmp.utils.PressFeedbackType
 
 private object TemplateTypeFilter {
     const val ALL = -1
@@ -83,7 +83,6 @@ private val typeFilter = mutableIntStateOf(TemplateTypeFilter.ALL)
 private val requestEnable = mutableStateOf(false)
 private val requestEnableTemplate = mutableStateOf<Template?>(null)
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Modifier) {
     val navigator = LocalNavigator.current
@@ -199,23 +198,21 @@ private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Mod
     }
 
     Card(
-        modifier = modifier
-            .fillMaxWidth()
-            .combinedClickable(
-                onClick = {
-                    if (isExclusive && !installed) {
-                        GlobalSnackbarHost.showOnErrorByDismissPrevious(
-                            resources.getString(R.string.exclusive_template_app_not_installed)
-                        )
-                    } else if (isExclusive) {
-                        requestEnable.value = true
-                        requestEnableTemplate.value = template
-                    } else {
-                        navigator.open(GuiseRoute.EnableTemplate(template.copy()))
-                    }
-                },
-                onLongClick = { expanded = true },
-            ),
+        modifier = modifier.fillMaxWidth(),
+        pressFeedbackType = PressFeedbackType.Sink,
+        onClick = {
+            if (isExclusive && !installed) {
+                GlobalSnackbarHost.showOnErrorByDismissPrevious(
+                    resources.getString(R.string.exclusive_template_app_not_installed)
+                )
+            } else if (isExclusive) {
+                requestEnable.value = true
+                requestEnableTemplate.value = template
+            } else {
+                navigator.open(GuiseRoute.EnableTemplate(template.copy()))
+            }
+        },
+        onLongPress = { expanded = true },
     ) {
         content()
         GuiseMenu(

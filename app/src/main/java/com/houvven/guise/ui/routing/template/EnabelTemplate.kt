@@ -1,22 +1,11 @@
 package com.houvven.guise.ui.routing.template
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyGridState
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -28,23 +17,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
 import com.houvven.guise.db.Template
 import com.houvven.guise.module.apps.AppInfo
 import com.houvven.guise.module.apps.AppInfoProvider
-import com.houvven.guise.ui.components.AppIcon
 import com.houvven.guise.ui.components.AppListSearchOverlay
+import com.houvven.guise.ui.components.InstalledAppCard
+import com.houvven.guise.ui.components.InstalledAppList
 import com.houvven.guise.ui.components.miuix.ActionButton
-import com.houvven.guise.ui.components.miuix.CheckOption
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.GuiseIcons
@@ -61,15 +46,11 @@ import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import com.houvven.guise.ui.theme.itemTitle
-import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.PullToRefresh
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.glass.glassSearchBarTransition
 import top.yukonga.miuix.kmp.glass.rememberGlassSearchBarAlpha
-import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private data class TemplateSelectionSnapshot(
     val apps: List<AppInfo>,
@@ -213,94 +194,36 @@ fun EnableTemplateScreen(template: Template) {
     }
 
     @Composable
-    fun AppCard(appInfo: AppInfo) {
-        val selected = selects.containsKey(appInfo.packageName)
-        val containerColor = if (selected) {
-            MiuixTheme.colorScheme.surfaceVariant
-        } else {
-            Color.Transparent
-        }
-
-        Card(
-            modifier = Modifier.fillMaxWidth(),
-            onClick = { toggleSelection(appInfo) },
-            colors = CardDefaults.defaultColors(color = containerColor),
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                AppIcon(
-                    packageName = appInfo.packageName,
-                    modifier = Modifier.size(32.dp),
-                )
-                Spacer(Modifier.width(8.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = appInfo.label,
-                        style = MiuixTheme.textStyles.itemTitle,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    val details = if (appInfo.isSystemApp) {
-                        "${appInfo.packageName} · ${stringResource(R.string.app_type_system)}"
-                    } else {
-                        appInfo.packageName
-                    }
-                    Text(
-                        text = details,
-                        style = MiuixTheme.textStyles.body2,
-                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary.copy(alpha = 0.62f),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                CheckOption(
-                    checked = selected,
-                    onCheckedChange = { toggleSelection(appInfo) },
-                    modifier = Modifier.size(36.dp),
-                )
-            }
-        }
-    }
-
-    @Composable
-    fun AppGrid(
+    fun AppRows(
         query: String,
-        state: LazyGridState,
-        topPadding: Dp,
-        bottomPadding: Dp,
+        state: LazyListState,
+        contentPadding: PaddingValues,
         modifier: Modifier = Modifier,
     ) {
         val filteredApps by remember(query) { derivedStateOf { matchingApps(query) } }
-        LazyVerticalGrid(
-            columns = GridCells.Adaptive(minSize = 160.dp),
-            modifier = modifier.fillMaxSize(),
+        InstalledAppList(
+            apps = filteredApps,
             state = state,
-            contentPadding = PaddingValues(
-                start = UiSpacing.Page,
-                end = UiSpacing.Page,
-                top = topPadding,
-                bottom = bottomPadding,
-            ),
-            horizontalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
-            verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
-        ) {
-            items(filteredApps, key = AppInfo::packageName) { appInfo ->
-                AppCard(appInfo)
-            }
+            contentPadding = contentPadding,
+            modifier = modifier,
+        ) { appInfo ->
+            InstalledAppCard(
+                appInfo = appInfo,
+                checked = selects.containsKey(appInfo.packageName),
+                onClick = { toggleSelection(appInfo) },
+                onCheckedChange = { toggleSelection(appInfo) },
+                modifier = Modifier.animateItem(),
+            )
         }
     }
 
-    val gridState = rememberLazyGridState()
-    val resultsState = rememberLazyGridState()
+    val listState = rememberLazyListState()
+    val resultsState = rememberLazyListState()
     val searchAlpha = rememberGlassSearchBarAlpha(searching)
     Box(Modifier.fillMaxSize()) {
         GuisePageScaffold(
             modifier = if (searching) Modifier.clearAndSetSemantics {} else Modifier,
-            isContentScrolled = { gridState.canScrollBackward },
+            isContentScrolled = { listState.canScrollBackward },
             topBar = {
                 GuiseTopBar(
                     title = template.name,
@@ -344,11 +267,13 @@ fun EnableTemplateScreen(template: Template) {
                 modifier = Modifier.fillMaxSize().graphicsLayer { alpha = searchAlpha.value },
                 contentPadding = padding,
             ) {
-                AppGrid(
+                AppRows(
                     query = "",
-                    state = gridState,
-                    topPadding = padding.calculateTopPadding() + UiSpacing.Page,
-                    bottomPadding = padding.calculateBottomPadding() + UiSpacing.Page,
+                    state = listState,
+                    contentPadding = PaddingValues(
+                        top = padding.calculateTopPadding() + 6.dp,
+                        bottom = padding.calculateBottomPadding() + UiSpacing.Gap,
+                    ),
                 )
             }
         }
@@ -365,11 +290,10 @@ fun EnableTemplateScreen(template: Template) {
             },
         ) { query, padding ->
             LaunchedEffect(query) { if (searching) resultsState.scrollToItem(0) }
-            AppGrid(
+            AppRows(
                 query = query,
                 state = resultsState,
-                topPadding = padding.calculateTopPadding(),
-                bottomPadding = padding.calculateBottomPadding(),
+                contentPadding = padding,
                 modifier = Modifier.navigationBarsPadding(),
             )
         }
