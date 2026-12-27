@@ -24,7 +24,6 @@ import com.houvven.guise.ui.components.miuix.CheckOption
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.Card
-import top.yukonga.miuix.kmp.basic.CardDefaults
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
@@ -53,16 +52,12 @@ internal fun InstalledAppCard(
     onClick: () -> Unit,
     onCheckedChange: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
-    highlightChecked: Boolean = false,
 ) {
     val colors = MiuixTheme.colorScheme
     val typography = MiuixTheme.textStyles
     Card(
         modifier = modifier.padding(horizontal = UiSpacing.Page).fillMaxWidth(),
         onClick = onClick,
-        colors = CardDefaults.defaultColors(
-            color = if (checked && highlightChecked) colors.primaryContainer else colors.surfaceContainer,
-        ),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(horizontal = UiSpacing.Content, vertical = UiSpacing.Gap),

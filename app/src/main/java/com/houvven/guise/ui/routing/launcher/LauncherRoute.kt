@@ -18,9 +18,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
-import com.houvven.guise.ui.components.miuix.LocalPageBackdrop
-import com.houvven.guise.ui.components.miuix.LocalPageScrolled
-import com.houvven.guise.ui.components.miuix.TopBarActions
+import com.houvven.guise.ui.components.LocalSearchTopPadding
+import com.houvven.guise.ui.components.miuix.GuiseTopBar
+import com.houvven.guise.ui.components.miuix.LocalTopBarRail
 import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
 import com.houvven.guise.ui.routing.GuiseRoute
 import com.houvven.guise.ui.routing.LocalNavigator
@@ -77,17 +77,15 @@ internal fun LauncherTopBar(
     bottomContent: @Composable () -> Unit = {},
     contentModifier: Modifier = Modifier,
 ) {
-    val backdrop = LocalPageBackdrop.current
-    GlassTopAppBar(
+    val rail = LocalTopBarRail.current
+    GuiseTopBar(
         title = title,
         contentModifier = contentModifier,
         scrollBehavior = scrollBehavior,
-        // Nested-scroll offsets can reset independently of the items, especially on wide screens.
-        isContentScrolled = LocalPageScrolled.current(),
-        backdrop = backdrop,
-        progressiveBlur = backdrop != null,
-        expandable = !LocalWideNavigation.current && expandable,
-        actions = { TopBarActions(actions) },
+        expandable = rail == null && expandable,
+        // The selected capsule tab already names the root page when the rail is collapsed.
+        titleAlpha = { rail?.progress ?: 1f },
+        actions = actions,
         bottomContent = bottomContent,
     )
 }
@@ -127,17 +125,26 @@ internal fun LauncherShell(
         Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
     ) {
         val wide = useWideNavigation(maxWidth, maxHeight)
-        val progress = if (wide) rail.progress else 0f
+        val route = navigator.backStack.lastOrNull()
+        // About keeps its own full-window OS3 scene, without the persistent tablet chrome.
+        val showTabletRail = wide && route != GuiseRoute.About
+        val progress = if (showTabletRail) rail.progress else 0f
         val start = (GlassNavigationRailDefaults.Margin + GlassNavigationRailDefaults.ExpandedWidth) * progress
-        val safeTop = WindowInsets.safeDrawing.asPaddingValues().calculateTopPadding()
+        val searchInset = WindowInsets.statusBars.union(WindowInsets.displayCutout)
+            .asPaddingValues().calculateTopPadding()
+        val navigationInset = WindowInsets.systemBars.union(WindowInsets.displayCutout)
+            .asPaddingValues().calculateTopPadding()
         val minTopInset = GlassNavigationRailDefaults.Margin - GlassNavigationRailDefaults.CollapsedTop
-        val capsuleTopInset = (minTopInset - safeTop).coerceAtLeast(0.dp)
-        val top = if (wide) {
+        val capsuleTopInset = (maxOf(minTopInset, navigationInset) - searchInset).coerceAtLeast(0.dp)
+        // Only the wide search field goes below the capsule. Page actions share its row.
+        val searchTopPadding = if (showTabletRail) {
             (capsuleTopInset + GlassNavigationRailDefaults.CollapsedTop +
                 GlassNavigationRailDefaults.CollapsedHeight + 4.dp) * (1f - progress)
         } else 0.dp
         CompositionLocalProvider(
             LocalWideNavigation provides wide,
+            LocalTopBarRail provides if (showTabletRail) rail else null,
+            LocalSearchTopPadding provides searchTopPadding,
             LocalDockPadding provides if (wide) 0.dp else 80.dp,
             LocalLauncherTabExit provides editorExit,
         ) {
@@ -146,13 +153,13 @@ internal fun LauncherShell(
                 Modifier.fillMaxSize()
                     .then(if (backdrop != null) Modifier.layerBackdrop(backdrop) else Modifier)
                     .background(MiuixTheme.colorScheme.surface)
-                    .padding(start = start, top = top)
+                    .padding(start = start)
                     .then(if (wide) Modifier.clipToBounds() else Modifier),
             ) {
                 content(pager, deploySearchExpanded)
             }
         }
-        if (wide) {
+        if (showTabletRail) {
             GlassNavigationRail(
                 items = items,
                 selectedIndex = pager.currentPage,
@@ -160,9 +167,9 @@ internal fun LauncherShell(
                 backdrop = backdrop,
                 state = rail,
             )
-        } else {
+        } else if (!wide) {
             AnimatedVisibility(
-                visible = navigator.backStack.lastOrNull() == GuiseRoute.Launcher && !deploySearchExpanded.value,
+                visible = route == GuiseRoute.Launcher && !deploySearchExpanded.value,
                 enter = fadeIn(),
                 exit = fadeOut(),
                 modifier = Modifier.align(Alignment.BottomCenter),

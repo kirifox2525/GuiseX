@@ -19,6 +19,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.state.ToggleableState
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.Button
@@ -26,15 +27,20 @@ import top.yukonga.miuix.kmp.basic.ButtonDefaults
 import top.yukonga.miuix.kmp.basic.Checkbox
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.ListPopupColumn
+import top.yukonga.miuix.kmp.basic.ScrollBehavior
+import top.yukonga.miuix.kmp.blur.Backdrop
 import top.yukonga.miuix.kmp.glass.GlassDialog
 import top.yukonga.miuix.kmp.glass.GlassDialogButton
 import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 import top.yukonga.miuix.kmp.glass.GlassIconButton
+import top.yukonga.miuix.kmp.glass.GlassNavigationRailState
 import top.yukonga.miuix.kmp.glass.GlassTopAppBar
 import top.yukonga.miuix.kmp.glass.GlassTopAppBarDefaults
 import top.yukonga.miuix.kmp.theme.LocalContentColor
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.window.WindowListPopup
+
+internal val LocalTopBarRail = compositionLocalOf<GlassNavigationRailState?> { null }
 
 internal object UiSpacing {
     val Page = GlassTopAppBarDefaults.HorizontalPadding
@@ -89,18 +95,30 @@ internal fun TopBarActions(content: @Composable RowScope.() -> Unit) {
 @Composable
 internal fun GuiseTopBar(
     title: String,
-    navigationIcon: @Composable () -> Unit,
+    navigationIcon: @Composable () -> Unit = {},
     actions: @Composable RowScope.() -> Unit = {},
     bottomContent: @Composable () -> Unit = {},
     contentModifier: Modifier = Modifier,
+    expandable: Boolean = false,
+    scrollBehavior: ScrollBehavior? = null,
+    isContentScrolled: Boolean = LocalPageScrolled.current(),
+    backdrop: Backdrop? = LocalPageBackdrop.current,
+    titleAlpha: () -> Float = { 1f },
+    backgroundAlpha: () -> Float = { 1f },
 ) {
-    val backdrop = LocalPageBackdrop.current
+    val rail = LocalTopBarRail.current
     GlassTopAppBar(
         title = title,
-        expandable = false,
-        isContentScrolled = LocalPageScrolled.current(),
+        expandable = expandable,
+        scrollBehavior = scrollBehavior,
+        isContentScrolled = isContentScrolled,
         backdrop = backdrop,
         progressiveBlur = backdrop != null,
+        titleAlpha = titleAlpha,
+        backgroundAlpha = backgroundAlpha,
+        centerObstructionStart = if (rail != null && !rail.expanded && rail.collapsedWidth > 0.dp) {
+            rail.collapsedStart
+        } else Dp.Unspecified,
         navigationIcon = navigationIcon,
         actions = { TopBarActions(actions) },
         bottomContent = bottomContent,

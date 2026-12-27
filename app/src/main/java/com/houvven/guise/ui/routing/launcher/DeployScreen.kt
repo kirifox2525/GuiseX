@@ -168,7 +168,7 @@ fun DeployScreen(
 
         LauncherTopBar(
             scrollBehavior = scrollBehavior,
-            title = stringResource(R.string.app_name),
+            title = stringResource(R.string.action_deploy),
             actions = { actions() },
             contentModifier = Modifier.glassSearchBarTransition(searching) { searchAlpha.value },
         )
@@ -199,7 +199,6 @@ fun DeployScreen(
                 modifier = Modifier.animateItem(),
                 appInfo = appInfo,
                 checked = appInfo.isEnable,
-                highlightChecked = true,
                 onClick = { open(appInfo) },
                 onCheckedChange = { enabled ->
                     val manager = ModuleConfigManager.of(

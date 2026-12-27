@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,12 +32,14 @@ import top.yukonga.miuix.kmp.glass.GlassSearchOverlay
 import top.yukonga.miuix.kmp.glass.GlassSearchOverlayDefaults
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
+internal val LocalSearchTopPadding = compositionLocalOf { 0.dp }
+
 @Composable
 internal fun AppListSearchOverlay(
     expanded: Boolean,
     onDismiss: () -> Unit,
     scrollOffset: () -> Float,
-    searchTopPadding: Dp = 0.dp,
+    searchTopPadding: Dp = LocalSearchTopPadding.current,
     results: @Composable (query: String, padding: PaddingValues) -> Unit,
 ) {
     val topInsets = WindowInsets.statusBars.union(WindowInsets.displayCutout)
