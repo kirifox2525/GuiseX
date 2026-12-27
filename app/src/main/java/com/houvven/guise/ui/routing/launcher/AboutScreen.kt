@@ -32,8 +32,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
@@ -252,19 +252,11 @@ private fun AboutHero(modifier: Modifier, progress: () -> Float) {
         modifier = modifier.then(if (fullyCollapsed) Modifier.clearAndSetSemantics {} else Modifier),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        // The launcher foreground has adaptive-icon safe-zone padding. Zoom in on the
-        // GuiseX emblem and tint it for the theme, without the launcher tile.
         Image(
-            painter = painterResource(R.drawable.ic_launcher_foreground),
+            painter = painterResource(R.drawable.guise_mark),
             contentDescription = null,
             colorFilter = ColorFilter.tint(colors.onBackground),
-            modifier = Modifier
-                .size(100.dp)
-                .aboutHeroExit(progress, start = 0.35f)
-                .graphicsLayer {
-                    scaleX = 2.15f
-                    scaleY = 2.15f
-                },
+            modifier = Modifier.size(100.dp).aboutHeroExit(progress, start = 0.35f),
         )
         Text(
             text = stringResource(R.string.app_name),
