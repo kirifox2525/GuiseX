@@ -31,7 +31,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
@@ -68,7 +71,11 @@ import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.blur.Backdrop
+import top.yukonga.miuix.kmp.blur.BlendColorEntry
+import top.yukonga.miuix.kmp.blur.BlurBlendMode
+import top.yukonga.miuix.kmp.blur.BlurDefaults
 import top.yukonga.miuix.kmp.blur.layerBackdrop
+import top.yukonga.miuix.kmp.blur.textureBlur
 import top.yukonga.miuix.kmp.glass.GlassCard
 import top.yukonga.miuix.kmp.glass.GlassTopAppBar
 import top.yukonga.miuix.kmp.preference.ArrowPreference
@@ -146,6 +153,7 @@ private fun AboutContent(
                 modifier = Modifier.fillMaxSize(),
                 content = {
                     AboutHero(
+                        background = background,
                         modifier = Modifier.fillMaxWidth()
                             .padding(padding)
                             .padding(top = if (shortViewport) 56.dp else 92.dp,
@@ -245,7 +253,38 @@ private fun AboutContent(
 }
 
 @Composable
-private fun AboutHero(modifier: Modifier, progress: () -> Float) {
+private fun heroInk(background: Backdrop?): Modifier {
+    if (background == null) return Modifier
+    val dark = MiuixTheme.colorScheme.surface.luminance() < 0.5f
+    // Miuix Demo's logo blend: sample only the OS3 layer, masked by the glyphs.
+    val blend = remember(dark) {
+        if (dark) {
+            listOf(
+                BlendColorEntry(Color(0xe6a1a1a1), BlurBlendMode.ColorDodge),
+                BlendColorEntry(Color(0x4de6e6e6), BlurBlendMode.LinearLight),
+                BlendColorEntry(Color(0xff1af500), BlurBlendMode.Lab),
+            )
+        } else {
+            listOf(
+                BlendColorEntry(Color(0xcc4a4a4a), BlurBlendMode.ColorBurn),
+                BlendColorEntry(Color(0xff4f4f4f), BlurBlendMode.LinearLight),
+                BlendColorEntry(Color(0xff1af200), BlurBlendMode.Lab),
+            )
+        }
+    }
+    return Modifier.textureBlur(
+        backdrop = background,
+        shape = RectangleShape,
+        blurRadius = 100f,
+        noiseCoefficient = BlurDefaults.NoiseCoefficient,
+        colors = BlurDefaults.blurColors(blendColors = blend),
+        contentBlendMode = BlendMode.DstIn,
+    )
+}
+
+@Composable
+private fun AboutHero(modifier: Modifier, progress: () -> Float, background: Backdrop?) {
+    val ink = heroInk(background)
     val colors = MiuixTheme.colorScheme
     val fullyCollapsed by remember(progress) { derivedStateOf { progress() >= 0.5f } }
     Column(
@@ -256,12 +295,12 @@ private fun AboutHero(modifier: Modifier, progress: () -> Float) {
             painter = painterResource(R.drawable.guise_mark),
             contentDescription = null,
             colorFilter = ColorFilter.tint(colors.onBackground),
-            modifier = Modifier.size(100.dp).aboutHeroExit(progress, start = 0.35f),
+            modifier = Modifier.size(100.dp).aboutHeroExit(progress, start = 0.35f).then(ink),
         )
         Text(
             text = stringResource(R.string.app_name),
             modifier = Modifier.padding(top = 12.dp, bottom = 5.dp)
-                .aboutHeroExit(progress, start = 0.20f),
+                .aboutHeroExit(progress, start = 0.20f).then(ink),
             fontSize = 35.sp,
             fontWeight = FontWeight.Bold,
             color = colors.onBackground,
