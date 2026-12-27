@@ -1,20 +1,17 @@
 package com.houvven.guise.ui.routing.editor
 
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.clipScrollableContainer
-import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -55,7 +52,12 @@ private val localSetValue = mutableStateOf({ _: String -> })
 private val localPreset = mutableStateOf(emptyList<PresetAdapter>())
 
 @Composable
-private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
+private fun ConfigEditorItems(
+    state: ModuleConfigState,
+    scroll: LazyListState,
+    padding: PaddingValues,
+    launch: () -> Unit,
+) {
     @Composable
     fun PresetInputBox(
         state: MutableState<String>,
@@ -99,235 +101,250 @@ private fun ConfigEditorItems(state: ModuleConfigState, launch: () -> Unit) {
             }
         }
     }
-    val localConfiguration = LocalConfiguration.current
-    val carrierPresets = remember(context) { CarrierPresetRepository.get(context) }
     val presetCatalog = remember(context) { PresetRepository.get(context) }
-    val timeZonePresets = remember { TimeZonePresetRepository.presets }
-    val equivalentSmallestWidthDp = state.densityDpi.value.toIntOrNull()
-        ?.takeIf { it in 72..1000 && localConfiguration.smallestScreenWidthDp > 0 }
-        ?.let { targetDensityDpi ->
-            (localConfiguration.smallestScreenWidthDp *
-                localConfiguration.densityDpi.toFloat() / targetDensityDpi).roundToInt()
-        }
-    val densitySummary = equivalentSmallestWidthDp?.let {
-        stringResource(R.string.device_display_density_summary_with_dp, it)
-    } ?: stringResource(R.string.device_display_density_summary)
 
-    Title(text = stringResource(R.string.title_device_parameter))
-    PresetInputBox(
-        state = state.brand,
-        label = stringResource(R.string.device_brand),
-        preset = deviceCatalog?.brands.orEmpty().map {
-            object : PresetAdapter {
-                override val label: String = it.displayName
-                override val value: String = it.key
-            }
-        },
-        showOperateIcon = deviceCatalog != null,
-        setValue = { databaseKey ->
-            deviceCatalog?.brandByKey(databaseKey)?.let { brand ->
-                selectedDatabaseBrandKey = databaseKey
-                applySelectedBrandIdentity(state, brand.buildBrand, brand.manufacturer)
-            }
-        },
-    )
-    InputBox(
-        state.manufacturer,
-        stringResource(R.string.device_manufacturer),
-        supportingText = stringResource(R.string.device_manufacturer_summary),
-    )
-    PresetInputBox(
-        state = state.model,
-        label = stringResource(R.string.device_model),
-        preset = selectedDatabaseBrandKey
-            ?.let { deviceCatalog?.brandByKey(it)?.models }
-            .orEmpty()
-            .map { device ->
-                val name = device.versionName?.let { "${device.name} ($it)" } ?: device.name
-                object : PresetAdapter {
-                    override val label: String = "$name · ${device.model}"
-                    override val value: String = "${device.model}:${device.resolvedDevice()}"
-                }
-            },
-        showOperateIcon = deviceCatalog != null && selectedDatabaseBrandKey != null,
-        setValue = { value ->
-            applyDevicePreset(state, value)
-        }
-    )
-    InputBox(state.device, stringResource(R.string.device_device))
-    InputBox(state.product, stringResource(R.string.device_product))
-    InputBox(state.board, stringResource(R.string.device_board))
-    InputBox(state.hardware, stringResource(R.string.device_cpu))
-    InputBox(state.buildId, stringResource(R.string.device_build_id))
-    PresetInputBox(
-        state.androidVersion,
-        stringResource(R.string.device_system_android_version),
-        preset = presetCatalog.androidVersions.reversed(),
-    ) { value ->
-        state.androidVersion.value = value.substringBefore('|')
-        value.substringAfter('|', missingDelimiterValue = "")
-            .takeIf(String::isNotBlank)
-            ?.let { state.sdkInt.value = it }
-    }
-    PresetInputBox(
-        state = state.sdkInt,
-        label = stringResource(R.string.device_system_api_level),
-        preset = presetCatalog.sdkLevels.reversed(),
-    )
-    PresetInputBox(
-        state = state.densityDpi,
-        label = stringResource(R.string.device_display_density),
-        preset = presetCatalog.densityDpi.reversed(),
-        supportingText = densitySummary,
-        validate = { value -> value.length <= 4 && value.all(Char::isDigit) },
-    )
-    RandomInputBox(
-        state.fingerPrint,
-        stringResource(R.string.device_system_finger_print),
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        state = scroll,
+        contentPadding = padding,
     ) {
-        val generatedBuildId = Randoms.randomBuildId(state.androidVersion.value)
-        state.buildId.value = generatedBuildId
-        Randoms.randomFingerprint(
-            brand = state.brand.value,
-            product = state.product.value,
-            device = state.device.value,
-            androidVersion = state.androidVersion.value,
-            buildId = generatedBuildId,
-        )
-    }
+        item(key = "identity") {
+            Title(text = stringResource(R.string.title_device_parameter))
+            PresetInputBox(
+                state = state.brand,
+                label = stringResource(R.string.device_brand),
+                preset = deviceCatalog?.brands.orEmpty().map {
+                    object : PresetAdapter {
+                        override val label: String = it.displayName
+                        override val value: String = it.key
+                    }
+                },
+                showOperateIcon = deviceCatalog != null,
+                setValue = { databaseKey ->
+                    deviceCatalog?.brandByKey(databaseKey)?.let { brand ->
+                        selectedDatabaseBrandKey = databaseKey
+                        applySelectedBrandIdentity(state, brand.buildBrand, brand.manufacturer)
+                    }
+                },
+            )
+            InputBox(
+                state.manufacturer,
+                stringResource(R.string.device_manufacturer),
+                supportingText = stringResource(R.string.device_manufacturer_summary),
+            )
+            PresetInputBox(
+                state = state.model,
+                label = stringResource(R.string.device_model),
+                preset = selectedDatabaseBrandKey
+                    ?.let { deviceCatalog?.brandByKey(it)?.models }
+                    .orEmpty()
+                    .map { device ->
+                        val name = device.versionName?.let { "${device.name} ($it)" } ?: device.name
+                        object : PresetAdapter {
+                            override val label: String = "$name 路 ${device.model}"
+                            override val value: String = "${device.model}:${device.resolvedDevice()}"
+                        }
+                    },
+                showOperateIcon = deviceCatalog != null && selectedDatabaseBrandKey != null,
+                setValue = { value ->
+                    applyDevicePreset(state, value)
+                }
+            )
+        }
+        item(key = "hardware") {
+            InputBox(state.device, stringResource(R.string.device_device))
+            InputBox(state.product, stringResource(R.string.device_product))
+            InputBox(state.board, stringResource(R.string.device_board))
+            InputBox(state.hardware, stringResource(R.string.device_cpu))
+            InputBox(state.buildId, stringResource(R.string.device_build_id))
+        }
+        item(key = "version") {
+            val localConfiguration = LocalConfiguration.current
+            val equivalentSmallestWidthDp = state.densityDpi.value.toIntOrNull()
+                ?.takeIf { it in 72..1000 && localConfiguration.smallestScreenWidthDp > 0 }
+                ?.let { targetDensityDpi ->
+                    (localConfiguration.smallestScreenWidthDp *
+                        localConfiguration.densityDpi.toFloat() / targetDensityDpi).roundToInt()
+                }
+            val densitySummary = equivalentSmallestWidthDp?.let {
+                stringResource(R.string.device_display_density_summary_with_dp, it)
+            } ?: stringResource(R.string.device_display_density_summary)
 
-    Title(text = stringResource(R.string.title_net_info))
-    PresetInputBox(
-        state = state.networkType,
-        label = stringResource(R.string.net_type),
-        preset = presetCatalog.networks,
-    )
-    InputBox(state.wifiSSID, stringResource(R.string.net_wifi_ssid))
-    InputBox(state.wifiBSSID, stringResource(R.string.net_wifi_bssid))
-    InputBox(state.wifiMacAddress, stringResource(R.string.net_wifi_mac))
+            PresetInputBox(
+                state.androidVersion,
+                stringResource(R.string.device_system_android_version),
+                preset = presetCatalog.androidVersions.reversed(),
+            ) { value ->
+                state.androidVersion.value = value.substringBefore('|')
+                value.substringAfter('|', missingDelimiterValue = "")
+                    .takeIf(String::isNotBlank)
+                    ?.let { state.sdkInt.value = it }
+            }
+            PresetInputBox(
+                state = state.sdkInt,
+                label = stringResource(R.string.device_system_api_level),
+                preset = presetCatalog.sdkLevels.reversed(),
+            )
+            PresetInputBox(
+                state = state.densityDpi,
+                label = stringResource(R.string.device_display_density),
+                preset = presetCatalog.densityDpi.reversed(),
+                supportingText = densitySummary,
+                validate = { value -> value.length <= 4 && value.all(Char::isDigit) },
+            )
+            RandomInputBox(
+                state.fingerPrint,
+                stringResource(R.string.device_system_finger_print),
+            ) {
+                val generatedBuildId = Randoms.randomBuildId(state.androidVersion.value)
+                state.buildId.value = generatedBuildId
+                Randoms.randomFingerprint(
+                    brand = state.brand.value,
+                    product = state.product.value,
+                    device = state.device.value,
+                    androidVersion = state.androidVersion.value,
+                    buildId = generatedBuildId,
+                )
+            }
+        }
+        item(key = "network") {
+            val carrierPresets = remember(context) { CarrierPresetRepository.get(context) }
+            Title(text = stringResource(R.string.title_net_info))
+            PresetInputBox(
+                state = state.networkType,
+                label = stringResource(R.string.net_type),
+                preset = presetCatalog.networks,
+            )
+            InputBox(state.wifiSSID, stringResource(R.string.net_wifi_ssid))
+            InputBox(state.wifiBSSID, stringResource(R.string.net_wifi_bssid))
+            InputBox(state.wifiMacAddress, stringResource(R.string.net_wifi_mac))
 
-    Title(text = stringResource(R.string.title_sim))
-    PresetInputBox(
-        state.simOperator,
-        stringResource(R.string.net_sim_code),
-        carrierPresets,
-    ) { plmn ->
-        carrierPresets.firstOrNull { it.plmn == plmn }?.let { carrier ->
-            state.simOperatorName.value = carrier.name
-            state.simOperator.value = carrier.plmn
-            state.simCountry.value = carrier.countryCode
+            Title(text = stringResource(R.string.title_sim))
+            PresetInputBox(
+                state.simOperator,
+                stringResource(R.string.net_sim_code),
+                carrierPresets,
+            ) { plmn ->
+                carrierPresets.firstOrNull { it.plmn == plmn }?.let { carrier ->
+                    state.simOperatorName.value = carrier.name
+                    state.simOperator.value = carrier.plmn
+                    state.simCountry.value = carrier.countryCode
+                }
+            }
+            InputBox(state.simOperatorName, stringResource(R.string.net_sim_name))
+            InputBox(state.simCountry, stringResource(R.string.net_sim_iso))
+        }
+        item(key = "identifiers") {
+            Title(text = stringResource(R.string.title_unique_id))
+            RandomInputBox(
+                state = state.imei,
+                label = stringResource(R.string.id_imei),
+                supportingText = stringResource(R.string.id_imei_summary),
+            ) { Randoms.randomIMEI() }
+            RandomInputBox(
+                state.phoneNum,
+                stringResource(R.string.id_phone_num)
+            ) { Randoms.randomPhoneNum() }
+            RandomInputBox(state.androidId, stringResource(R.string.id_ssaid)) {
+                Randoms.randomAndroidId()
+            }
+
+            Title(text = stringResource(R.string.title_cell_location))
+            InputBox(state.lac, stringResource(R.string.gsm_lac))
+            InputBox(state.cid, stringResource(R.string.gsm_cid))
+        }
+        item(key = "location") {
+            Title(
+                text = stringResource(R.string.title_location_info),
+                supportingText = stringResource(R.string.location_info_summary),
+            )
+            InputBox(state.longitude, stringResource(R.string.location_lng))
+            InputBox(
+                state.latitude,
+                stringResource(R.string.location_lat),
+                supportingText = stringResource(R.string.location_coordinates_summary),
+            )
+            ContainerSwitch(
+                state.randomOffset,
+                stringResource(R.string.location_offset),
+                supportingText = stringResource(R.string.location_offset_summary),
+            )
+            if (state.randomOffset.value) {
+                InputBox(
+                    state = state.randomOffsetMeters,
+                    label = stringResource(R.string.location_offset_distance),
+                    supportingText = stringResource(R.string.location_offset_distance_summary),
+                    validate = { value ->
+                        value.isEmpty() || value.toDoubleOrNull()?.let {
+                            it.isFinite() && it in 0.0..ModuleConfig.MAX_RANDOM_OFFSET_METERS
+                        } == true
+                    },
+                )
+            }
+            ContainerSwitch(
+                state.makeWifiLocationFail,
+                stringResource(R.string.location_wifi_fail),
+                supportingText = stringResource(R.string.location_wifi_fail_summary),
+            )
+            ContainerSwitch(
+                state.makeCellLocationFail,
+                stringResource(R.string.location_cell_fail),
+                supportingText = stringResource(R.string.location_cell_fail_summary),
+            )
+        }
+        item(key = "build") {
+            Title(text = stringResource(R.string.title_build_config))
+            InputBox(state.versionCode, stringResource(R.string.build_config_version_code))
+            InputBox(state.versionName, stringResource(R.string.build_config_version_name))
+        }
+        item(key = "other") {
+            val timeZonePresets = remember { TimeZonePresetRepository.presets }
+            Title(text = stringResource(R.string.title_other))
+            RandomInputBox(
+                state = state.batteryLevel,
+                label = stringResource(R.string.other_battery_level),
+                validate = { value ->
+                    value.isEmpty() || (
+                        value.all(Char::isDigit) &&
+                            value.toIntOrNull()?.let { it in 0..100 } == true
+                        )
+                },
+                randomGenerator = { Randoms.randomBatteryLevel().toString() },
+            )
+            PresetInputBox(
+                state.language,
+                stringResource(R.string.other_language),
+                presetCatalog.languages,
+            )
+            PresetInputBox(
+                state = state.timeZone,
+                label = stringResource(R.string.other_time_zone),
+                preset = timeZonePresets,
+                supportingText = stringResource(R.string.other_time_zone_summary),
+                randomGenerator = TimeZonePresetRepository::randomId,
+            )
+            ContainerSwitch(
+                state.allowForceScreenshots,
+                stringResource(R.string.other_allow_force_screenshots),
+                supportingText = stringResource(R.string.other_allow_force_screenshots_summary),
+            )
+        }
+        item(key = "privacy") {
+            Title(text = stringResource(R.string.title_blank_pass))
+            ContainerSwitch(state.passContacts, stringResource(R.string.pass_contacts))
+            ContainerSwitch(state.passPhoto, stringResource(R.string.pass_photo))
+            ContainerSwitch(state.passVideo, stringResource(R.string.pass_video))
+            ContainerSwitch(state.passAudio, stringResource(R.string.pass_audio))
+            ContainerSwitch(
+                state.passApplications,
+                stringResource(R.string.pass_applications),
+                supportingText = stringResource(R.string.pass_applications_summary),
+            )
         }
     }
-    InputBox(state.simOperatorName, stringResource(R.string.net_sim_name))
-    InputBox(state.simCountry, stringResource(R.string.net_sim_iso))
-
-    Title(text = stringResource(R.string.title_unique_id))
-    RandomInputBox(
-        state = state.imei,
-        label = stringResource(R.string.id_imei),
-        supportingText = stringResource(R.string.id_imei_summary),
-    ) { Randoms.randomIMEI() }
-    RandomInputBox(
-        state.phoneNum,
-        stringResource(R.string.id_phone_num)
-    ) { Randoms.randomPhoneNum() }
-    RandomInputBox(state.androidId, stringResource(R.string.id_ssaid)) {
-        Randoms.randomAndroidId()
-    }
-
-    Title(text = stringResource(R.string.title_cell_location))
-    InputBox(state.lac, stringResource(R.string.gsm_lac))
-    InputBox(state.cid, stringResource(R.string.gsm_cid))
-
-    Title(
-        text = stringResource(R.string.title_location_info),
-        supportingText = stringResource(R.string.location_info_summary),
-    )
-    InputBox(state.longitude, stringResource(R.string.location_lng))
-    InputBox(
-        state.latitude,
-        stringResource(R.string.location_lat),
-        supportingText = stringResource(R.string.location_coordinates_summary),
-    )
-    ContainerSwitch(
-        state.randomOffset,
-        stringResource(R.string.location_offset),
-        supportingText = stringResource(R.string.location_offset_summary),
-    )
-    if (state.randomOffset.value) {
-        InputBox(
-            state = state.randomOffsetMeters,
-            label = stringResource(R.string.location_offset_distance),
-            supportingText = stringResource(R.string.location_offset_distance_summary),
-            validate = { value ->
-                value.isEmpty() || value.toDoubleOrNull()?.let {
-                    it.isFinite() && it in 0.0..ModuleConfig.MAX_RANDOM_OFFSET_METERS
-                } == true
-            },
-        )
-    }
-    ContainerSwitch(
-        state.makeWifiLocationFail,
-        stringResource(R.string.location_wifi_fail),
-        supportingText = stringResource(R.string.location_wifi_fail_summary),
-    )
-    ContainerSwitch(
-        state.makeCellLocationFail,
-        stringResource(R.string.location_cell_fail),
-        supportingText = stringResource(R.string.location_cell_fail_summary),
-    )
-
-    Title(text = stringResource(R.string.title_build_config))
-    InputBox(state.versionCode, stringResource(R.string.build_config_version_code))
-    InputBox(state.versionName, stringResource(R.string.build_config_version_name))
-
-    Title(text = stringResource(R.string.title_other))
-    RandomInputBox(
-        state = state.batteryLevel,
-        label = stringResource(R.string.other_battery_level),
-        validate = { value ->
-            value.isEmpty() || (
-                value.all(Char::isDigit) &&
-                    value.toIntOrNull()?.let { it in 0..100 } == true
-                )
-        },
-        randomGenerator = { Randoms.randomBatteryLevel().toString() },
-    )
-    PresetInputBox(
-        state.language,
-        stringResource(R.string.other_language),
-        presetCatalog.languages,
-    )
-    PresetInputBox(
-        state = state.timeZone,
-        label = stringResource(R.string.other_time_zone),
-        preset = timeZonePresets,
-        supportingText = stringResource(R.string.other_time_zone_summary),
-        randomGenerator = TimeZonePresetRepository::randomId,
-    )
-    ContainerSwitch(
-        state.allowForceScreenshots,
-        stringResource(R.string.other_allow_force_screenshots),
-        supportingText = stringResource(R.string.other_allow_force_screenshots_summary),
-    )
-
-    Title(text = stringResource(R.string.title_blank_pass))
-    ContainerSwitch(state.passContacts, stringResource(R.string.pass_contacts))
-    ContainerSwitch(state.passPhoto, stringResource(R.string.pass_photo))
-    ContainerSwitch(state.passVideo, stringResource(R.string.pass_video))
-    ContainerSwitch(state.passAudio, stringResource(R.string.pass_audio))
-    ContainerSwitch(
-        state.passApplications,
-        stringResource(R.string.pass_applications),
-        supportingText = stringResource(R.string.pass_applications_summary),
-    )
-
-    // bottom blank 底部留白
 }
+
 @Composable
-@OptIn(
-    ExperimentalFoundationApi::class
-)
 internal fun ConfigEditorView(
     moduleConfigState: ModuleConfigState,
     topBar: @Composable () -> Unit,
@@ -335,21 +352,13 @@ internal fun ConfigEditorView(
     var showPresets by remember { mutableStateOf(false) }
     var key by remember { mutableStateOf("") }
 
-    val editorScroll = rememberScrollState()
+    val editorScroll = rememberLazyListState()
     GuisePageScaffold(topBar = topBar, isContentScrolled = { editorScroll.canScrollBackward }) { padding ->
         Surface(
             modifier = Modifier.fillMaxSize(),
             color = MiuixTheme.colorScheme.surface
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .verticalScroll(editorScroll)
-                    .padding(padding)
-                    .clipScrollableContainer(Orientation.Vertical)
-            ) {
-                ConfigEditorItems(moduleConfigState) { showPresets = true }
-            }
+            ConfigEditorItems(moduleConfigState, editorScroll, padding) { showPresets = true }
         }
     }
 

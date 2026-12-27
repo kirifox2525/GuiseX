@@ -79,7 +79,7 @@ fun NavigationRoute() {
                 effects = NavDisplayEffects(cornerClipRadius = rememberNavSystemCornerRadius()),
             ) {
                 entry<GuiseRoute.Launcher> {
-                    TabletContentPane { LauncherRoute(pager, deploySearchExpanded) }
+                    LauncherRoute(pager, deploySearchExpanded)
                 }
                 entry<GuiseRoute.About> { AboutEntry(pop) }
                 entry<GuiseRoute.AppDetails> { route ->

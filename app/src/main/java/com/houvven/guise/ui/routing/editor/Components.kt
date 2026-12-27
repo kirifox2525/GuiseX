@@ -9,7 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
@@ -200,7 +200,7 @@ internal fun OperateInputBox(
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
-    val initialValue = remember(state) { state.value }
+    val initialValue = rememberSaveable(state) { state.value }
     val hasConfiguredValueOrChange = state.value.isNotBlank() || state.value != initialValue
     val operateIconTint = if (hasConfiguredValueOrChange) {
         MiuixTheme.colorScheme.primary

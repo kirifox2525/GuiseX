@@ -112,8 +112,13 @@ internal fun TabletContentPane(content: @Composable () -> Unit) {
             LocalTopBarRail provides layout.rail,
             LocalSearchTopPadding provides layout.capsuleSearchPadding * (1f - progress),
         ) {
-            // Keep each entry's layout unchanged while NavDisplay animates over it.
-            Box(Modifier.fillMaxSize().padding(start = gutter).clipToBounds()) {
+            // The surface travels under the rail; only the controls reserve its width.
+            Box(
+                Modifier.fillMaxSize()
+                    .background(MiuixTheme.colorScheme.surface)
+                    .padding(start = gutter)
+                    .clipToBounds(),
+            ) {
                 content()
             }
         }
@@ -205,29 +210,12 @@ internal fun LauncherShell(
             LocalDockPadding provides if (wide) 0.dp else 80.dp,
             LocalLauncherTabExit provides editorExit,
         ) {
-            // Capture the pane under the glass, but keep the navigation itself outside NavDisplay.
+            // Capture the full transition, including the native scrim, behind the fixed glass.
             Box(
                 Modifier.fillMaxSize()
-                    .then(if (backdrop != null) Modifier.layerBackdrop(backdrop) else Modifier)
                     .background(MiuixTheme.colorScheme.surface)
-                    .then(
-                        if (wide) Modifier.clipToBounds().drawWithContent {
-                            // A regular entry's parallax and scrim must never leak into the
-                            // sidebar capture. About owns the whole window until its exit settles.
-                            val start = rail.contentStartInset().toPx()
-                            if (start <= 0f || route == GuiseRoute.About || aboutMotion.hasPresentedEntry) {
-                                drawContent()
-                            } else if (layoutDirection == LayoutDirection.Rtl) {
-                                clipRect(right = (size.width - start).coerceAtLeast(0f)) {
-                                    this@drawWithContent.drawContent()
-                                }
-                            } else {
-                                clipRect(left = start.coerceAtMost(size.width)) {
-                                    this@drawWithContent.drawContent()
-                                }
-                            }
-                        } else Modifier,
-                    ),
+                    .then(if (wide) Modifier.clipToBounds() else Modifier)
+                    .then(if (backdrop != null) Modifier.layerBackdrop(backdrop) else Modifier),
             ) {
                 content(pager, deploySearchExpanded)
             }
@@ -290,15 +278,18 @@ internal fun LauncherRoute(pager: PagerState, deploySearchExpanded: MutableState
         modifier = Modifier.fillMaxSize(),
         userScrollEnabled = !deploySearchExpanded.value,
     ) { index ->
-        when (LauncherScreenType.entries[index]) {
-            LauncherScreenType.DEPLOY -> DeployScreen(
-                searching = deploySearchExpanded.value,
-                onSearchingChange = { deploySearchExpanded.value = it },
-                onOpenConfig = { navigator.open(GuiseRoute.AppDetails(it.packageName, it.label)) },
-            )
-            LauncherScreenType.TEMPLATE -> TemplateScreen()
-            LauncherScreenType.LOG -> LogScreen()
-            LauncherScreenType.SETTINGS -> SettingScreen(onAbout = { navigator.open(GuiseRoute.About) })
+        // Keep the pager full-width so moving pages pass beneath the glass rail.
+        TabletContentPane {
+            when (LauncherScreenType.entries[index]) {
+                LauncherScreenType.DEPLOY -> DeployScreen(
+                    searching = deploySearchExpanded.value,
+                    onSearchingChange = { deploySearchExpanded.value = it },
+                    onOpenConfig = { navigator.open(GuiseRoute.AppDetails(it.packageName, it.label)) },
+                )
+                LauncherScreenType.TEMPLATE -> TemplateScreen()
+                LauncherScreenType.LOG -> LogScreen()
+                LauncherScreenType.SETTINGS -> SettingScreen(onAbout = { navigator.open(GuiseRoute.About) })
+            }
         }
     }
 }
