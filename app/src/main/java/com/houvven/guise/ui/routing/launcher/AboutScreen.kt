@@ -94,7 +94,10 @@ private fun AboutScene(wide: Boolean, onBack: () -> Unit) {
         bgModifier = if (background != null) Modifier.layerBackdrop(background) else Modifier,
         alpha = { 1f - progress() },
     ) {
-        AboutContent(onBack, scroll, background, heroTravel, progress)
+        // Keep the shader full-window while the controls stay clear of the glass rail.
+        Box(Modifier.fillMaxSize().tabletPaneInsets()) {
+            AboutContent(onBack, scroll, background, heroTravel, progress)
+        }
     }
 }
 
