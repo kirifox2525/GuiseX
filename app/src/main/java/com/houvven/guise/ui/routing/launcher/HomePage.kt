@@ -19,6 +19,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -46,9 +50,7 @@ import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Document
 import top.yukonga.miuix.kmp.icon.symbol.Info
-import top.yukonga.miuix.kmp.icon.symbol.Layers
 import top.yukonga.miuix.kmp.icon.symbol.Processor
-import top.yukonga.miuix.kmp.icon.symbol.Repair1
 import top.yukonga.miuix.kmp.icon.symbol.Tags
 import top.yukonga.miuix.kmp.symbol.SymbolWeights
 import top.yukonga.miuix.kmp.symbol.toImageVector
@@ -93,12 +95,12 @@ internal fun HomePage(onLog: () -> Unit, onAbout: () -> Unit) {
                 apiVersion = info?.apiVersion,
             )
             Card(Modifier.fillMaxWidth()) {
-                HomeInfo(MiuixIcons.Symbol.Layers.toImageVector(weight = SymbolWeights.Medium), stringResource(R.string.home_framework),
+                HomeInfo(HomeIcons.Framework, stringResource(R.string.home_framework),
                     info?.name ?: stringResource(R.string.home_unavailable))
                 HomeInfo(MiuixIcons.Symbol.Tags.toImageVector(weight = SymbolWeights.Medium), stringResource(R.string.package_name), BuildConfig.APPLICATION_ID)
             }
             Card(Modifier.fillMaxWidth()) {
-                HomeInfo(MiuixIcons.Symbol.Repair1.toImageVector(weight = SymbolWeights.Medium), stringResource(R.string.home_system_version),
+                HomeInfo(HomeIcons.System, stringResource(R.string.home_system_version),
                     "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
                 HomeInfo(MiuixIcons.Symbol.Processor.toImageVector(weight = SymbolWeights.Medium), stringResource(R.string.home_architecture),
                     Build.SUPPORTED_ABIS.firstOrNull() ?: stringResource(R.string.home_unavailable))
@@ -207,4 +209,20 @@ private fun HomeInfo(icon: ImageVector, title: String, value: String) {
 @Composable
 private fun HomeIcon(icon: ImageVector, modifier: Modifier = Modifier) {
     Icon(icon, null, modifier.size(24.dp), tint = MiuixTheme.colorScheme.onSurface)
+}
+
+private object HomeIcons {
+    private fun outline(name: String, path: String) =
+        ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply {
+            addPath(
+                pathData = PathParser().parsePathString(path).toNodes(),
+                stroke = SolidColor(Color.Black),
+                strokeLineWidth = 1.8f,
+                strokeLineCap = StrokeCap.Round,
+                strokeLineJoin = StrokeJoin.Round,
+            )
+        }.build()
+
+    val Framework = outline("Framework", "M3,7 L12,2.5 L21,7 L12,11.5 Z M3,12 L12,16.5 L21,12 M3,17 L12,21.5 L21,17")
+    val System = outline("System", "M5,20 V11 C2,9 2,5 5,3 V7 H9 V3 C12,5 12,9 9,11 V20 Q7,22 5,20 Z M18,3 V10 M16,3 H20 M16,10 H20 V19 Q20,21 18,21 Q16,21 16,19 Z")
 }

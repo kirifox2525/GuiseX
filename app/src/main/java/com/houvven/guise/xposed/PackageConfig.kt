@@ -1,11 +1,13 @@
 package com.houvven.guise.xposed
 
 import android.content.SharedPreferences
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.core.content.edit
 import com.houvven.guise.ContextAmbient
 import com.houvven.guise.xposed.config.ModuleConfig
 import io.github.libxposed.service.XposedService
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 
 object PackageConfig {
 
@@ -15,7 +17,8 @@ object PackageConfig {
     private const val MIGRATION_STATE_FILE = "xposed_config_storage_v2"
     private const val LOCAL_SOURCE_INITIALIZED = "local_source_initialized"
 
-    val configurationRevision = mutableIntStateOf(0)
+    private val revision = MutableStateFlow(0)
+    val configurationRevision = revision.asStateFlow()
 
     val safePrefs: SharedPreferences
         get() = ContextAmbient.getSharedPreferences(PREF_FILE_NAME)
@@ -45,7 +48,7 @@ object PackageConfig {
                 safePrefs.all,
             )
         }
-        configurationRevision.intValue++
+        revision.update { it + 1 }
     }
 
     private fun replacePreferences(

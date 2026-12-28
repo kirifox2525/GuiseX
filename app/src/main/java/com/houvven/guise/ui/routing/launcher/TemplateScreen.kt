@@ -40,6 +40,7 @@ import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.houvven.guise.R
 import com.houvven.guise.db.Template
 import com.houvven.guise.db.TemplateTransfer
@@ -275,7 +276,7 @@ internal fun TemplateScreen() {
     val navController = LocalNavigator.current
     val scope = rememberCoroutineScope()
     val templates = LauncherState.templates.value
-    val configurationRevision = PackageConfig.configurationRevision.intValue
+    val configurationRevision by PackageConfig.configurationRevision.collectAsStateWithLifecycle()
     val templateSignatures = remember(templates) {
         templates.map { it.id to it.configuration }
     }

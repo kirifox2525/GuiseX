@@ -18,6 +18,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
+import com.houvven.guise.constant.AppConfigKey
 import com.houvven.guise.ui.components.LocalSearchTopPadding
 import com.houvven.guise.ui.components.miuix.GuiseTopBar
 import com.houvven.guise.ui.components.miuix.LocalTopBarRail
@@ -140,7 +141,9 @@ internal fun LauncherShell(
     val pages = LauncherScreenType.entries
     val pager = rememberPagerState(pageCount = { pages.size })
     val scope = rememberCoroutineScope()
-    val rail = rememberGlassNavigationRailState()
+    val rail = rememberGlassNavigationRailState(
+        initialExpanded = remember { AppConfigKey.mmkv.decodeBool(AppConfigKey.NAV_RAIL_EXPANDED, true) },
+    )
     val backdrop = rememberSceneBackdrop()
     val editorExit = remember { LauncherTabExit() }
     val deploySearchExpanded = rememberSaveable { mutableStateOf(false) }
@@ -166,14 +169,8 @@ internal fun LauncherShell(
     ) {
         val wide = useWideNavigation(maxWidth, maxHeight)
         val route = navigator.backStack.lastOrNull()
-        val searchInset = WindowInsets.statusBars.union(WindowInsets.displayCutout)
-            .asPaddingValues().calculateTopPadding()
-        val navigationInset = WindowInsets.systemBars.union(WindowInsets.displayCutout)
-            .asPaddingValues().calculateTopPadding()
-        val minTopInset = GlassNavigationRailDefaults.Margin - GlassNavigationRailDefaults.CollapsedTop
-        val capsuleTopInset = (maxOf(minTopInset, navigationInset) - searchInset).coerceAtLeast(0.dp)
-        // Only the wide search field goes below the capsule. Page actions share its row.
-        val searchTopPadding = capsuleTopInset + GlassNavigationRailDefaults.CollapsedTop +
+        val safeInsets = WindowInsets.systemBars.union(WindowInsets.captionBar).union(WindowInsets.displayCutout)
+        val searchTopPadding = GlassNavigationRailDefaults.CollapsedTop +
             GlassNavigationRailDefaults.CollapsedHeight + 4.dp
         CompositionLocalProvider(
             LocalWideNavigation provides wide,
@@ -192,7 +189,12 @@ internal fun LauncherShell(
             }
         }
         if (wide) {
+            LaunchedEffect(rail.expanded) {
+                AppConfigKey.mmkv.encode(AppConfigKey.NAV_RAIL_EXPANDED, rail.expanded)
+            }
             GlassNavigationRail(
+                modifier = Modifier.windowInsetsPadding(safeInsets),
+                defaultWindowInsetsPadding = false,
                 items = items,
                 selectedIndex = pager.currentPage,
                 onSelect = { select(it, instant = rail.expanded) },

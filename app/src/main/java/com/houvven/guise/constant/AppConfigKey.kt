@@ -9,6 +9,7 @@ object AppConfigKey {
     const val APP_REVERSE_SORT = "app.reverse.sort"
     const val DISPLAY_SYSTEM_APP = "display.system.app"
 
+    const val NAV_RAIL_EXPANDED = "navigation.rail.expanded"
     const val THEME_MODE = "theme.mode"
     const val DYNAMIC_COLOR = "monet.color"
     const val CUSTOM_THEME_COLOR = "custom.theme.color"
