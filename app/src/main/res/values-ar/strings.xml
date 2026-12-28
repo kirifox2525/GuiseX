@@ -45,12 +45,10 @@
     <string name="title_unique_id">معرف فريد</string>
     <string name="id_imei_summary">تُعاد هذه القيمة عند قراءة أي فتحة في الجهاز؛ وسيكون IMEI 1 وIMEI 2 متطابقين في الأجهزة ثنائية الشريحة</string>
     <string name="title_location_info">معلومات الموقع</string>
-    <string name="location_info_summary">تؤثر التغييرات التالية فقط في البيانات التي يقرأها التطبيق المستهدف، ولا تغيّر إعدادات موقع النظام أو التطبيقات الأخرى</string>
     <string name="title_other">أخرى</string>
     <string name="title_blank_pass">تمرير بيانات فارغة</string>
     <string name="device_brand">العلامة التجارية</string>
     <string name="device_manufacturer">الشركة المصنّعة</string>
-    <string name="device_manufacturer_summary">اتركه فارغًا لعدم تغيير الشركة المصنّعة الأصلية. يملؤه التعيين العشوائي بنقرة واحدة مع العلامة التجارية.</string>
     <string name="device_model">نموذج</string>
     <string name="device_product">المنتج</string>
     <string name="device_device">كود الجهاز</string>
@@ -58,8 +56,7 @@
     <string name="device_system_android_version">نسخة أندرويد</string>
     <string name="device_system_api_level">مستوى API</string>
     <string name="device_display_density">كثافة العرض (DPI)</string>
-    <string name="device_display_density_summary">كلما زادت القيمة، ظهرت عناصر الواجهة بحجم أكبر</string>
-    <string name="device_display_density_summary_with_dp">كلما زادت القيمة، كبرت عناصر الواجهة · تعادل تقريبًا %1$d dp لخيار «أصغر عرض» في خيارات المطوّر</string>
+    <string name="device_display_density_summary_with_dp">تعادل تقريبًا %1$d dp لخيار «أصغر عرض» في خيارات المطوّر</string>
     <string name="device_cpu">كود وحدة المعالجة المركزية</string>
     <string name="net_type">نوع الإنترنت</string>
     <string name="net_wifi_ssid">شبكة WiFi-SSID</string>
@@ -74,7 +71,7 @@
     <string name="location_offset_distance">أقصى مسافة للإزاحة (م)</string>
     <string name="location_offset_distance_summary">تحدد أقصى نصف قطر للإزاحة العشوائية؛ اتركها فارغة لاستخدام 5 م</string>
     <string name="location_wifi_fail">إخفاء بيانات موقع Wi-Fi</string>
-    <string name="location_wifi_fail_summary">تخفي نتائج مسح Wi-Fi القريبة ومعرّفات SSID وBSSID وMAC للشبكة المتصلة، ولها أولوية على قيم Wi-Fi المخصصة أعلاه؛ ولا تعطل Wi-Fi أو تمنع خدمات الموقع من إرجاع موقع</string>
+    <string name="location_wifi_fail_summary">تخفي نتائج مسح Wi-Fi القريبة ومعرّفات SSID وBSSID وMAC للشبكة المتصلة، ولها أولوية على قيم Wi-Fi المخصصة أعلاه، ولا تمنع خدمات الموقع من إرجاع موقع</string>
     <string name="other_battery_level">مستوى البطارية</string>
     <string name="other_language">اللغة</string>
     <string name="other_time_zone">المنطقة الزمنية</string>
@@ -201,7 +198,7 @@
     <string name="clear">مسح</string>
     <string name="operation_successful">تمت العملية بنجاح</string>
     <string name="location_cell_fail">إخفاء بيانات موقع برج الاتصالات</string>
-    <string name="location_cell_fail_summary">تخفي قوائم الأبراج ومعرّفات الموقع مثل LAC وCID وTAC وNCI، ولها أولوية على قيم LAC/CID أعلاه؛ ولا تعطل بيانات الهاتف أو تغيّر شركة الاتصالات وحالة الإشارة</string>
+    <string name="location_cell_fail_summary">تخفي قوائم الأبراج ومعرّفات الموقع مثل LAC وCID وTAC وNCI، ولها أولوية على قيم LAC/CID أعلاه، ولا تغيّر شركة الاتصالات وحالة الإشارة</string>
     <string name="xposed_service_not_connected">خدمة Xposed غير متصلة</string>
     <string name="manual_force_stop_required">لم يتم تحميل Guise في هذه العملية بعد. اضغط «فرض الإيقاف»، ثم افتح التطبيق مجددًا لتفعيل الربط</string>
     <string name="xposed_target_process_exit_failed">لم تخرج العملية الهدف. أوقفها يدويًا</string>

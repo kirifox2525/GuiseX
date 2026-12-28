@@ -40,12 +40,10 @@
     <string name="title_unique_id">一意のID</string>
     <string name="title_cell_location">基地局位置</string>
     <string name="title_location_info">位置情報</string>
-    <string name="location_info_summary">以下の変更は、対象のアプリが読み取るデータにのみ影響し、システムの位置情報設定や他のアプリには影響しません</string>
     <string name="title_other">その他</string>
     <string name="title_blank_pass">空白の通行証</string>
     <string name="device_brand">ブランド</string>
     <string name="device_manufacturer">メーカー</string>
-    <string name="device_manufacturer_summary">空欄の場合は元のメーカーを変更しません。一括ランダムではブランドと同時に設定します。</string>
     <string name="device_model">モデル</string>
     <string name="device_product">製品コード</string>
     <string name="device_device">デバイスコード</string>
@@ -53,8 +51,7 @@
     <string name="device_system_android_version">Android バージョン</string>
     <string name="device_system_api_level">API レベル</string>
     <string name="device_display_density">表示密度 (DPI)</string>
-    <string name="device_display_density_summary">数値が大きいほど、画面要素が大きく表示されます</string>
-    <string name="device_display_density_summary_with_dp">数値が大きいほど表示が大きくなります · 開発者向けオプションの「最小幅」で約 %1$d dp</string>
+    <string name="device_display_density_summary_with_dp">開発者向けオプションの「最小幅」で約 %1$d dp</string>
     <string name="device_cpu">CPU コード</string>
     <string name="net_type">インターネットの種類</string>
     <string name="net_wifi_ssid">WiFi-SSID</string>
@@ -71,7 +68,7 @@
     <string name="location_offset_distance">最大オフセット距離（m）</string>
     <string name="location_offset_distance_summary">ランダムオフセットの最大半径を設定します。空欄の場合は 5 m です</string>
     <string name="location_wifi_fail">Wi-Fi 位置情報を非表示</string>
-    <string name="location_wifi_fail_summary">周辺の Wi-Fi スキャン結果や、接続中の SSID、BSSID、MAC アドレス、および関連する識別子を隠蔽します。この設定は上記のカスタム Wi-Fi 値よりも優先されますが、Wi-Fi 機能自体を無効にしたり、位置情報サービスによる位置情報の取得を停止させたりするものではありません</string>
+    <string name="location_wifi_fail_summary">周辺の Wi-Fi スキャン結果や、接続中の SSID、BSSID、MAC アドレス、および関連する識別子を隠蔽します。この設定は上記のカスタム Wi-Fi 値よりも優先されますが、位置情報サービスによる位置情報の取得は妨げません</string>
     <string name="build_config_version_name">バージョン名</string>
     <string name="build_config_version_code">バージョンコード</string>
     <string name="other_battery_level">バッテリー残量</string>
@@ -192,7 +189,7 @@
     <string name="clear">消去</string>
     <string name="operation_successful">操作が完了しました</string>
     <string name="location_cell_fail">基地局位置情報を非表示</string>
-    <string name="location_cell_fail_summary">基地局一覧と LAC、CID、TAC、NCI などの位置識別子を非表示にし、上の LAC/CID 設定より優先します。モバイル通信を無効にせず、通信事業者や信号状態も変更しません</string>
+    <string name="location_cell_fail_summary">基地局一覧と LAC、CID、TAC、NCI などの位置識別子を非表示にし、上の LAC/CID 設定より優先します。通信事業者や信号状態は変更しません</string>
     <string name="xposed_service_not_connected">Xposed サービスに接続されていません</string>
     <string name="manual_force_stop_required">Guise はまだこのプロセスに読み込まれていません。「強制停止」をタップしてからアプリを開き直し、フックを有効にしてください</string>
     <string name="xposed_target_process_exit_failed">対象プロセスを終了できませんでした。手動で停止してください</string>

@@ -59,7 +59,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
 import java.text.Collator
@@ -210,11 +209,7 @@ private fun ConfigEditorItems(
                     }
                 },
             )
-            InputBox(
-                state.manufacturer,
-                stringResource(R.string.device_manufacturer),
-                supportingText = stringResource(R.string.device_manufacturer_summary),
-            )
+            InputBox(state.manufacturer, stringResource(R.string.device_manufacturer))
             PresetInputBox(
                 state = state.model,
                 label = stringResource(R.string.device_model),
@@ -239,7 +234,6 @@ private fun ConfigEditorItems(
             InputBox(state.product, stringResource(R.string.device_product))
             InputBox(state.board, stringResource(R.string.device_board))
             InputBox(state.hardware, stringResource(R.string.device_cpu))
-            InputBox(state.buildId, stringResource(R.string.device_build_id))
         }
         item(key = "version") {
             val localConfiguration = LocalConfiguration.current
@@ -251,7 +245,8 @@ private fun ConfigEditorItems(
                 }
             val densitySummary = equivalentSmallestWidthDp?.let {
                 stringResource(R.string.device_display_density_summary_with_dp, it)
-            } ?: stringResource(R.string.device_display_density_summary)
+            }
+            InputBox(state.buildId, stringResource(R.string.device_build_id))
 
             PresetInputBox(
                 state.androidVersion,
@@ -318,11 +313,13 @@ private fun ConfigEditorItems(
             InputBox(state.simCountry, stringResource(R.string.net_sim_iso))
         }
         item(key = "identifiers") {
-            Title(text = stringResource(R.string.title_unique_id))
+            Title(
+                text = stringResource(R.string.title_unique_id),
+                supportingText = stringResource(R.string.id_imei_summary),
+            )
             RandomInputBox(
                 state = state.imei,
                 label = stringResource(R.string.id_imei),
-                supportingText = stringResource(R.string.id_imei_summary),
             ) { Randoms.randomIMEI() }
             RandomInputBox(
                 state.phoneNum,
@@ -337,21 +334,20 @@ private fun ConfigEditorItems(
             InputBox(state.cid, stringResource(R.string.gsm_cid))
         }
         item(key = "location") {
-            Title(
-                text = stringResource(R.string.title_location_info),
-                supportingText = stringResource(R.string.location_info_summary),
-            )
+            Title(text = stringResource(R.string.title_location_info))
             InputBox(state.longitude, stringResource(R.string.location_lng))
             InputBox(
                 state.latitude,
                 stringResource(R.string.location_lat),
                 supportingText = stringResource(R.string.location_coordinates_summary),
             )
-            ContainerSwitch(
-                state.randomOffset,
-                stringResource(R.string.location_offset),
-                supportingText = stringResource(R.string.location_offset_summary),
-            )
+            SwitchGroup {
+                SwitchRow(
+                    state.randomOffset,
+                    stringResource(R.string.location_offset),
+                    summary = stringResource(R.string.location_offset_summary),
+                )
+            }
             if (state.randomOffset.value) {
                 InputBox(
                     state = state.randomOffsetMeters,
@@ -364,16 +360,18 @@ private fun ConfigEditorItems(
                     },
                 )
             }
-            ContainerSwitch(
-                state.makeWifiLocationFail,
-                stringResource(R.string.location_wifi_fail),
-                supportingText = stringResource(R.string.location_wifi_fail_summary),
-            )
-            ContainerSwitch(
-                state.makeCellLocationFail,
-                stringResource(R.string.location_cell_fail),
-                supportingText = stringResource(R.string.location_cell_fail_summary),
-            )
+            SwitchGroup {
+                SwitchRow(
+                    state.makeWifiLocationFail,
+                    stringResource(R.string.location_wifi_fail),
+                    summary = stringResource(R.string.location_wifi_fail_summary),
+                )
+                SwitchRow(
+                    state.makeCellLocationFail,
+                    stringResource(R.string.location_cell_fail),
+                    summary = stringResource(R.string.location_cell_fail_summary),
+                )
+            }
         }
         item(key = "build") {
             Title(text = stringResource(R.string.title_build_config))
@@ -414,15 +412,17 @@ private fun ConfigEditorItems(
         }
         item(key = "privacy") {
             Title(text = stringResource(R.string.title_blank_pass))
-            ContainerSwitch(state.passContacts, stringResource(R.string.pass_contacts))
-            ContainerSwitch(state.passPhoto, stringResource(R.string.pass_photo))
-            ContainerSwitch(state.passVideo, stringResource(R.string.pass_video))
-            ContainerSwitch(state.passAudio, stringResource(R.string.pass_audio))
-            ContainerSwitch(
-                state.passApplications,
-                stringResource(R.string.pass_applications),
-                supportingText = stringResource(R.string.pass_applications_summary),
-            )
+            SwitchGroup {
+                SwitchRow(state.passContacts, stringResource(R.string.pass_contacts))
+                SwitchRow(state.passPhoto, stringResource(R.string.pass_photo))
+                SwitchRow(state.passVideo, stringResource(R.string.pass_video))
+                SwitchRow(state.passAudio, stringResource(R.string.pass_audio))
+                SwitchRow(
+                    state.passApplications,
+                    stringResource(R.string.pass_applications),
+                    summary = stringResource(R.string.pass_applications_summary),
+                )
+            }
         }
     }
 }

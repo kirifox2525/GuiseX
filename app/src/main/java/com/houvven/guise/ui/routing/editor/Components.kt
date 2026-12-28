@@ -3,7 +3,6 @@ package com.houvven.guise.ui.routing.editor
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -30,6 +29,7 @@ import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.Switch
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextField
+import top.yukonga.miuix.kmp.basic.TextFieldDefaults
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private val FieldActionButtonSize = 44.dp
@@ -49,26 +49,14 @@ internal fun Title(
         )
     }
 }
-/**
- * 自定义容器 默认为水平排列
- */
+
 @Composable
-internal fun Container(content: @Composable RowScope.() -> Unit) {
+internal fun SwitchGroup(content: @Composable () -> Unit) {
     Card(
-        modifier = Modifier
-            .padding(horizontal = UiSpacing.Page)
-            .fillMaxWidth(),
-        cornerRadius = 16.dp
+        modifier = Modifier.fillMaxWidth().padding(horizontal = UiSpacing.Page).padding(bottom = UiSpacing.Gap),
+        cornerRadius = 16.dp,
     ) {
-        Row(
-            modifier = Modifier
-                .padding(horizontal = UiSpacing.Content, vertical = UiSpacing.Gap)
-                .fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            content()
-        }
+        Column { content() }
     }
 }
 
@@ -79,15 +67,34 @@ internal fun ContainerSwitch(
     supportingText: String? = null,
 ) {
     ConfigItem(supportingText) {
-        Container {
+        Card(modifier = Modifier.fillMaxWidth().padding(horizontal = UiSpacing.Page), cornerRadius = 16.dp) {
+            SwitchRow(state, label)
+        }
+    }
+}
+
+@Composable
+internal fun SwitchRow(state: MutableState<Boolean>, label: String, summary: String? = null) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = UiSpacing.Content, vertical = UiSpacing.Gap),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f).padding(end = UiSpacing.Gap)) {
             Text(
                 text = label,
-                modifier = Modifier.weight(1f).padding(end = UiSpacing.Gap),
                 style = MiuixTheme.textStyles.itemTitle,
                 color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
-            Switch(checked = state.value, onCheckedChange = { state.value = it })
+            if (summary != null) {
+                Text(
+                    text = summary,
+                    modifier = Modifier.padding(top = 2.dp),
+                    style = MiuixTheme.textStyles.body2,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                )
+            }
         }
+        Switch(checked = state.value, onCheckedChange = { state.value = it })
     }
 }
 
@@ -146,14 +153,16 @@ private fun BasicInputBox(
     validate: (String) -> Boolean = { true },
     trailingIcon: (@Composable () -> Unit)? = null,
 ) {
-    val modifier = Modifier
-        .padding(horizontal = UiSpacing.Page)
-        .fillMaxWidth()
     ConfigItem(supportingText) {
         TextField(
             value = state.value,
             onValueChange = { state.value = if (validate(it)) it else state.value },
-            modifier = modifier,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = UiSpacing.Page),
+            colors = TextFieldDefaults.textFieldColors(
+                backgroundColor = MiuixTheme.colorScheme.surfaceContainer,
+                labelColor = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+            ),
+            cornerRadius = 16.dp,
             singleLine = true,
             label = label,
             trailingIcon = trailingIcon,
