@@ -179,7 +179,7 @@ private fun ActivationCard(active: Boolean, warning: Boolean, apiVersion: Int?) 
                 Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
                     Text(stringResource(if (active) R.string.home_active else R.string.home_inactive),
                         color = ink, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
-                    Text(stringResource(R.string.home_version, appVersionLabel),
+                    Text(stringResource(R.string.home_version, appVersionLabel.removePrefix("v")),
                         color = ink, fontSize = 15.sp)
                 }
                 if (apiVersion != null) {
