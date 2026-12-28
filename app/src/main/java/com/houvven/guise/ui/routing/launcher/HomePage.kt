@@ -19,10 +19,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -47,20 +43,30 @@ import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.preference.ArrowPreference
+import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Layers
+import top.yukonga.miuix.kmp.icon.symbol.Processor
+import top.yukonga.miuix.kmp.icon.symbol.Repair1
+import top.yukonga.miuix.kmp.icon.symbol.Tags
+import top.yukonga.miuix.kmp.symbol.SymbolWeights
+import top.yukonga.miuix.kmp.symbol.toImageVector
 import top.yukonga.miuix.kmp.theme.MiuixTheme
+
+private data class FrameworkInfo(val name: String, val apiVersion: Int)
 
 @Composable
 internal fun HomePage(onLog: () -> Unit, onAbout: () -> Unit) {
     val service by ContextAmbient.serviceState.collectAsStateWithLifecycle()
-    val framework by produceState<Result<String>?>(null, service) {
+    val framework by produceState<Result<FrameworkInfo>?>(null, service) {
         val current = service
         value = null
         if (current != null) {
             value = withContext(Dispatchers.IO) {
-                runCatching { "${current.frameworkName} API ${current.apiVersion}" }
+                runCatching { FrameworkInfo(current.frameworkName, current.apiVersion) }
             }
         }
     }
+    val info = if (service != null) framework?.getOrNull() else null
     val scroll = rememberScrollState()
     val behavior = MiuixScrollBehavior()
     GuisePageScaffold(
@@ -79,16 +85,20 @@ internal fun HomePage(onLog: () -> Unit, onAbout: () -> Unit) {
                 ),
             verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
         ) {
-            ActivationCard(active = service != null, warning = service != null && framework?.isFailure == true)
+            ActivationCard(
+                active = service != null,
+                warning = service != null && framework?.isFailure == true,
+                apiVersion = info?.apiVersion,
+            )
             Card(Modifier.fillMaxWidth()) {
-                HomeInfo(HomeIcons.Framework, stringResource(R.string.home_framework),
-                    framework?.getOrNull() ?: stringResource(R.string.home_unavailable))
-                HomeInfo(HomeIcons.Package, stringResource(R.string.package_name), BuildConfig.APPLICATION_ID)
+                HomeInfo(MiuixIcons.Symbol.Layers.toImageVector(weight = SymbolWeights.Medium), stringResource(R.string.home_framework),
+                    info?.name ?: stringResource(R.string.home_unavailable))
+                HomeInfo(MiuixIcons.Symbol.Tags.toImageVector(weight = SymbolWeights.Medium), stringResource(R.string.package_name), BuildConfig.APPLICATION_ID)
             }
             Card(Modifier.fillMaxWidth()) {
-                HomeInfo(HomeIcons.System, stringResource(R.string.home_system_version),
+                HomeInfo(MiuixIcons.Symbol.Repair1.toImageVector(weight = SymbolWeights.Medium), stringResource(R.string.home_system_version),
                     "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})")
-                HomeInfo(HomeIcons.Cpu, stringResource(R.string.home_architecture),
+                HomeInfo(MiuixIcons.Symbol.Processor.toImageVector(weight = SymbolWeights.Medium), stringResource(R.string.home_architecture),
                     Build.SUPPORTED_ABIS.firstOrNull() ?: stringResource(R.string.home_unavailable))
             }
             Card(Modifier.fillMaxWidth()) {
@@ -100,7 +110,7 @@ internal fun HomePage(onLog: () -> Unit, onAbout: () -> Unit) {
 }
 
 @Composable
-private fun ActivationCard(active: Boolean, warning: Boolean) {
+private fun ActivationCard(active: Boolean, warning: Boolean, apiVersion: Int?) {
     val scheme = MiuixTheme.colorScheme
     val dynamic = MiuixTheme.isDynamicColor
     val dark = scheme.surface.luminance() < 0.5f
@@ -148,13 +158,22 @@ private fun ActivationCard(active: Boolean, warning: Boolean) {
                 )
             }
             Column(
-                Modifier.padding(start = UiSpacing.Content, end = 80.dp, top = 20.dp, bottom = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp),
+                Modifier.heightIn(min = 110.dp).padding(
+                    start = 16.dp, end = 80.dp,
+                    top = 14.dp, bottom = 10.dp,
+                ),
+                verticalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text(stringResource(if (active) R.string.home_active else R.string.home_inactive),
-                    color = ink, fontSize = 21.sp, fontWeight = FontWeight.SemiBold)
-                Text(stringResource(R.string.home_version, appVersionLabel),
-                    color = ink.copy(alpha = 0.82f), style = MiuixTheme.textStyles.body2)
+                Column(verticalArrangement = Arrangement.spacedBy(1.dp)) {
+                    Text(stringResource(if (active) R.string.home_active else R.string.home_inactive),
+                        color = ink, fontSize = 22.sp, fontWeight = FontWeight.SemiBold)
+                    Text(stringResource(R.string.home_version, appVersionLabel),
+                        color = ink, fontSize = 15.sp)
+                }
+                if (apiVersion != null) {
+                    Text("API $apiVersion", modifier = Modifier.padding(top = 4.dp),
+                        color = ink, fontSize = 16.sp, fontWeight = FontWeight.Medium)
+                }
             }
         }
     }
@@ -173,22 +192,4 @@ private fun HomeInfo(icon: ImageVector, title: String, value: String) {
             Text(value, style = MiuixTheme.textStyles.body2, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
         }
     }
-}
-
-private object HomeIcons {
-    private fun outline(name: String, path: String) =
-        ImageVector.Builder(name, 24.dp, 24.dp, 24f, 24f).apply {
-            addPath(
-                pathData = PathParser().parsePathString(path).toNodes(),
-                stroke = SolidColor(Color.Black),
-                strokeLineWidth = 1.8f,
-                strokeLineCap = StrokeCap.Round,
-                strokeLineJoin = StrokeJoin.Round,
-            )
-        }.build()
-
-    val Framework = outline("Framework", "M3,7 L12,2.5 L21,7 L12,11.5 Z M3,12 L12,16.5 L21,12 M3,17 L12,21.5 L21,17")
-    val Package = outline("Package", "M10,4 H5 Q3,4 3,6 V18 Q3,20 5,20 H19 Q21,20 21,18 V12 M14,4 H21 M17.5,4 V9 M7,11 H12 M7,15 H17")
-    val System = outline("System", "M5,20 V11 C2,9 2,5 5,3 V7 H9 V3 C12,5 12,9 9,11 V20 Q7,22 5,20 Z M18,3 V10 M16,3 H20 M16,10 H20 V19 Q20,21 18,21 Q16,21 16,19 Z")
-    val Cpu = outline("Cpu", "M8,5 H16 Q19,5 19,8 V16 Q19,19 16,19 H8 Q5,19 5,16 V8 Q5,5 8,5 Z M8,2 V5 M12,2 V5 M16,2 V5 M8,19 V22 M12,19 V22 M16,19 V22 M2,8 H5 M2,12 H5 M2,16 H5 M19,8 H22 M19,12 H22 M19,16 H22")
 }
