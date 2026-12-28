@@ -15,7 +15,7 @@ android {
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
-        applicationId = "com.kirifox.guisex"
+        applicationId = "com.kiri.project.guisex"
         minSdk = 29
         targetSdk = 37
         val versionConfig = getVersionConfig()
