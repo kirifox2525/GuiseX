@@ -150,6 +150,7 @@ internal fun OpenSourceLicensesSheet(show: Boolean, onDismiss: () -> Unit) {
         ) {
             Text(
                 text = stringResource(R.string.settings_open_source_licenses_summary),
+                modifier = Modifier.padding(horizontal = UiSpacing.Content),
                 style = MiuixTheme.textStyles.body2,
                 color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
             )
