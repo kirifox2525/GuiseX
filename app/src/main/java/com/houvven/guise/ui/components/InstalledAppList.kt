@@ -112,7 +112,7 @@ internal fun ListTypeTag(label: String, inlineTitle: Boolean = false) {
         modifier = Modifier
             .padding(start = if (inlineTitle) 6.dp else 0.dp, end = 8.dp)
             .background(colors.tertiaryContainer.copy(alpha = 0.6f), RoundedCornerShape(6.dp))
-            .padding(horizontal = if (inlineTitle) 6.dp else 4.dp, vertical = 2.dp),
+            .padding(horizontal = 6.dp, vertical = 2.dp),
         color = colors.onTertiaryContainer.copy(alpha = 0.8f),
         fontSize = 12.sp,
         lineHeight = 16.sp,
