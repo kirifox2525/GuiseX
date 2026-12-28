@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -27,14 +26,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
-import com.houvven.guise.constant.AppConfigKey
 import com.houvven.guise.module.apps.AppInfo
-import com.houvven.guise.module.apps.AppSortTypes
 import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.components.AppListSearchOverlay
+import com.houvven.guise.ui.components.AppListSettings
 import com.houvven.guise.ui.components.InstalledAppCard
 import com.houvven.guise.ui.components.InstalledAppList
-import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuisePageScaffold
 import com.houvven.guise.ui.components.miuix.TopBarButton
@@ -42,65 +39,13 @@ import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.xposed.config.ModuleConfig
 import com.houvven.guise.xposed.config.ModuleConfigManager
-import java.text.Collator
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.PullToRefresh
 import top.yukonga.miuix.kmp.glass.glassSearchBarTransition
 import top.yukonga.miuix.kmp.glass.rememberGlassSearchBarAlpha
-
-private val appSortType by derivedStateOf {
-    mutableStateOf(
-        AppSortTypes.valueOf(
-            AppConfigKey.mmkv.decodeString(
-                AppConfigKey.APP_SORT_TYPE,
-                AppSortTypes.NAME.name
-            ) ?: AppSortTypes.NAME.name
-        )
-    )
-}
-private val searchByPackageName by derivedStateOf {
-    mutableStateOf(AppConfigKey.run { mmkv.decodeBool(APP_SEARCH_BY_PACKAGE_NAME, false) })
-}
-
-private val displaySystemApp by derivedStateOf {
-    mutableStateOf(AppConfigKey.run { mmkv.decodeBool(DISPLAY_SYSTEM_APP, false) })
-}
-
-private val reverseOrder by derivedStateOf {
-    mutableStateOf(AppConfigKey.run { mmkv.decodeBool(APP_REVERSE_SORT, false) })
-}
-
-private fun generateApps(prioritizedPackages: Collection<String>, query: String): List<AppInfo> {
-    var result = LauncherState.apps.value
-    if (!displaySystemApp.value) result = result.filterNot { it.isSystemApp }
-
-    if (query.isNotBlank()) {
-        result = result.filter {
-            it.label.contains(query, true) ||
-                (searchByPackageName.value && it.packageName.contains(query, true))
-        }
-    }
-    result = when (appSortType.value) {
-        AppSortTypes.NAME -> result.sortedBy {
-            Collator.getInstance(Locale.CHINA).getCollationKey(it.label)
-        }
-
-        AppSortTypes.PACKAGE_NAME -> result.sortedBy { it.packageName }
-        AppSortTypes.INSTALL_TIME -> result.sortedBy { it.installTime }
-        AppSortTypes.UPDATE_TIME -> result.sortedBy { it.updateTime }
-    }
-    if (reverseOrder.value) result = result.reversed()
-    return result.sortedWith { a, b ->
-        val aPrioritized = a.packageName in prioritizedPackages
-        val bPrioritized = b.packageName in prioritizedPackages
-        if (aPrioritized == bPrioritized) 0 else if (aPrioritized) -1 else 1
-    }
-}
 
 @Composable
 fun DeployScreen(
@@ -142,28 +87,7 @@ fun DeployScreen(
                 description = stringResource(android.R.string.search_go),
                 onClick = { onSearchingChange(true) },
             )
-            fun toggle(label: String, key: String, state: MutableState<Boolean>) =
-                DropdownItem(text = label, selected = state.value, onClick = {
-                    state.value = !state.value
-                    AppConfigKey.mmkv.encode(key, state.value)
-                })
-
-            GlassActionMenu(
-                icon = GuiseIcons.Options,
-                description = stringResource(R.string.action_deploy),
-                collapseOnSelection = false,
-                items = AppSortTypes.entries.map { sort ->
-                    DropdownItem(text = sort.depict, selected = appSortType.value == sort, onClick = {
-                        appSortType.value = sort
-                        AppConfigKey.mmkv.encode(AppConfigKey.APP_SORT_TYPE, sort.name)
-                    })
-                },
-                secondaryItems = listOf(
-                    toggle(stringResource(R.string.also_search_for_package), AppConfigKey.APP_SEARCH_BY_PACKAGE_NAME, searchByPackageName),
-                    toggle(stringResource(R.string.display_system_apps), AppConfigKey.DISPLAY_SYSTEM_APP, displaySystemApp),
-                    toggle(stringResource(R.string.apps_reverse_order), AppConfigKey.APP_REVERSE_SORT, reverseOrder),
-                ),
-            )
+            AppListSettings.DEPLOY.OptionsMenu(stringResource(R.string.action_deploy))
         }
 
         LauncherTopBar(
@@ -183,7 +107,7 @@ fun DeployScreen(
         open: (AppInfo) -> Unit = onOpenConfig,
     ) {
         val apps by remember(query, prioritizedPackages) {
-            derivedStateOf { generateApps(prioritizedPackages, query) }
+            derivedStateOf { AppListSettings.DEPLOY.orderedApps(LauncherState.apps.value, prioritizedPackages, query) }
         }
         InstalledAppList(
             apps = apps,

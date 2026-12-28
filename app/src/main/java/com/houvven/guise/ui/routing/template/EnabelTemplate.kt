@@ -27,10 +27,10 @@ import com.houvven.guise.db.Template
 import com.houvven.guise.module.apps.AppInfo
 import com.houvven.guise.module.apps.AppInfoProvider
 import com.houvven.guise.ui.components.AppListSearchOverlay
+import com.houvven.guise.ui.components.AppListSettings
 import com.houvven.guise.ui.components.InstalledAppCard
 import com.houvven.guise.ui.components.InstalledAppList
 import com.houvven.guise.ui.components.miuix.ActionButton
-import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuisePageScaffold
@@ -41,12 +41,9 @@ import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.ui.routing.LocalNavigator
 import com.houvven.guise.xposed.config.ModuleConfig
 import com.houvven.guise.xposed.config.ModuleConfigManager
-import java.text.Collator
-import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.PullToRefresh
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.glass.glassSearchBarTransition
@@ -72,8 +69,6 @@ fun EnableTemplateScreen(template: Template) {
     var refreshing by remember { mutableStateOf(true) }
     var selectionLoaded by remember { mutableStateOf(false) }
     var searching by rememberSaveable { mutableStateOf(false) }
-    var displaySystemApps by rememberSaveable { mutableStateOf(false) }
-    var searchByPackageName by rememberSaveable { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
 
     var initiallySelected by remember(template.configuration) {
@@ -98,8 +93,7 @@ fun EnableTemplateScreen(template: Template) {
     var changesApplied by remember(template.configuration) { mutableStateOf(false) }
 
     suspend fun loadInstalledApps(): List<AppInfo> = withContext(Dispatchers.IO) {
-        val collator = Collator.getInstance(Locale.CHINA)
-        AppInfoProvider.getList().sortedBy { collator.getCollationKey(it.label) }
+        AppInfoProvider.getList()
     }
 
     fun refreshInstalledApps() {
@@ -118,19 +112,19 @@ fun EnableTemplateScreen(template: Template) {
 
     LaunchedEffect(template.configuration) {
         val snapshot = withContext(Dispatchers.IO) {
-            val sortedApps = loadInstalledApps()
+            val installedApps = loadInstalledApps()
             val templateSignature = templateConfig.parameterSignature()
             val configs = ModuleConfig.getAllSaved()
             val configuredPackages = configs
                 .asSequence()
                 .filter { it.enabled && it.parameterSignature() == templateSignature }
                 .mapTo(mutableSetOf()) { it.packageName }
-            val selectedPackages = sortedApps
+            val selectedPackages = installedApps
                 .asSequence()
                 .map { it.packageName }
                 .filterTo(mutableSetOf()) { it in configuredPackages }
             TemplateSelectionSnapshot(
-                apps = sortedApps,
+                apps = installedApps,
                 selectedPackages = selectedPackages,
                 configsByPackage = configs.associateBy { it.packageName },
                 templateNamesBySignature = availableTemplates.associate {
@@ -162,18 +156,6 @@ fun EnableTemplateScreen(template: Template) {
         )
     }
 
-    fun matchingApps(query: String): List<AppInfo> {
-        var result = if (displaySystemApps) apps else apps.filterNot(AppInfo::isSystemApp)
-        if (query.isNotBlank()) {
-            result = result.filter { appInfo ->
-                appInfo.label.contains(query, ignoreCase = true) ||
-                    searchByPackageName && appInfo.packageName.contains(query, ignoreCase = true)
-            }
-        }
-        val (prioritized, remaining) = result.partition { it.packageName in prioritizedPackages }
-        return prioritized + remaining
-    }
-
     fun toggleSelection(appInfo: AppInfo) {
         val selected = selects.containsKey(appInfo.packageName)
         if (selected) {
@@ -200,7 +182,7 @@ fun EnableTemplateScreen(template: Template) {
         contentPadding: PaddingValues,
         modifier: Modifier = Modifier,
     ) {
-        val filteredApps by remember(query) { derivedStateOf { matchingApps(query) } }
+        val filteredApps by remember(query) { derivedStateOf { AppListSettings.TEMPLATE.orderedApps(apps, prioritizedPackages, query) } }
         InstalledAppList(
             apps = filteredApps,
             state = state,
@@ -240,23 +222,7 @@ fun EnableTemplateScreen(template: Template) {
                             onClick = { searching = true },
                             description = stringResource(android.R.string.search_go),
                         )
-                        GlassActionMenu(
-                            icon = GuiseIcons.Options,
-                            description = stringResource(R.string.action_template),
-                            collapseOnSelection = false,
-                            items = listOf(
-                                DropdownItem(
-                                    text = stringResource(R.string.display_system_apps),
-                                    selected = displaySystemApps,
-                                    onClick = { displaySystemApps = !displaySystemApps },
-                                ),
-                                DropdownItem(
-                                    text = stringResource(R.string.also_search_for_package),
-                                    selected = searchByPackageName,
-                                    onClick = { searchByPackageName = !searchByPackageName },
-                                ),
-                            ),
-                        )
+                        AppListSettings.TEMPLATE.OptionsMenu(stringResource(R.string.action_template))
                     },
                 )
             },

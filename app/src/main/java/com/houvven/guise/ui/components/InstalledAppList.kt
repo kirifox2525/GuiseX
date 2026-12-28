@@ -18,6 +18,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import com.houvven.guise.constant.AppConfigKey
+import com.houvven.guise.module.apps.AppSortTypes
+import com.houvven.guise.ui.components.miuix.GlassActionMenu
+import com.houvven.guise.ui.components.miuix.GuiseIcons
+import java.text.Collator
+import java.util.Locale
+import top.yukonga.miuix.kmp.basic.DropdownItem
 import com.houvven.guise.R
 import com.houvven.guise.module.apps.AppInfo
 import com.houvven.guise.ui.components.miuix.CheckOption
@@ -97,5 +106,74 @@ internal fun InstalledAppCard(
             }
             CheckOption(checked = checked, onCheckedChange = onCheckedChange)
         }
+    }
+}
+
+internal enum class AppListSettings(prefix: String) {
+    DEPLOY(""),
+    TEMPLATE("template.");
+
+    private val sortKey = prefix + AppConfigKey.APP_SORT_TYPE
+    private val searchKey = prefix + AppConfigKey.APP_SEARCH_BY_PACKAGE_NAME
+    private val systemKey = prefix + AppConfigKey.DISPLAY_SYSTEM_APP
+    private val reverseKey = prefix + AppConfigKey.APP_REVERSE_SORT
+
+    private val appSortType = mutableStateOf(
+        AppConfigKey.mmkv.decodeString(sortKey, AppSortTypes.NAME.name).let { saved ->
+            AppSortTypes.entries.firstOrNull { it.name == saved } ?: AppSortTypes.NAME
+        }
+    )
+    private val searchByPackageName = mutableStateOf(AppConfigKey.mmkv.decodeBool(searchKey, false))
+    private val displaySystemApp = mutableStateOf(AppConfigKey.mmkv.decodeBool(systemKey, false))
+    private val reverseOrder = mutableStateOf(AppConfigKey.mmkv.decodeBool(reverseKey, false))
+
+    @Composable
+    fun OptionsMenu(description: String) {
+        fun toggle(label: String, key: String, state: MutableState<Boolean>) =
+            DropdownItem(text = label, selected = state.value, onClick = {
+                state.value = !state.value
+                AppConfigKey.mmkv.encode(key, state.value)
+            })
+
+        GlassActionMenu(
+            icon = GuiseIcons.Options,
+            description = description,
+            collapseOnSelection = false,
+            items = AppSortTypes.entries.map { sort ->
+                DropdownItem(text = stringResource(sort.labelRes), selected = appSortType.value == sort, onClick = {
+                    appSortType.value = sort
+                    AppConfigKey.mmkv.encode(sortKey, sort.name)
+                })
+            },
+            secondaryItems = listOf(
+                toggle(stringResource(R.string.also_search_for_package), searchKey, searchByPackageName),
+                toggle(stringResource(R.string.display_system_apps), systemKey, displaySystemApp),
+                toggle(stringResource(R.string.apps_reverse_order), reverseKey, reverseOrder),
+            ),
+        )
+    }
+
+    fun orderedApps(
+        apps: List<AppInfo>,
+        prioritizedPackages: Collection<String>,
+        query: String,
+    ): List<AppInfo> {
+        val filtered = apps.filter {
+            (displaySystemApp.value || !it.isSystemApp) &&
+                (query.isBlank() || it.label.contains(query, true) ||
+                    (searchByPackageName.value && it.packageName.contains(query, true)))
+        }
+        val sorted = when (appSortType.value) {
+            AppSortTypes.NAME -> {
+                val collator = Collator.getInstance(Locale.CHINA)
+                filtered.sortedWith(compareBy<AppInfo, String>(collator) { it.label })
+            }
+            AppSortTypes.PACKAGE_NAME -> filtered.sortedBy { it.packageName }
+            AppSortTypes.INSTALL_TIME -> filtered.sortedBy { it.installTime }
+            AppSortTypes.UPDATE_TIME -> filtered.sortedBy { it.updateTime }
+        }
+        val ordered = if (reverseOrder.value) sorted.asReversed() else sorted
+        val (prioritized, remaining) = ordered.partition { it.packageName in prioritizedPackages }
+        return prioritized + remaining
     }
 }
