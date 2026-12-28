@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_not_launchable">此應用程式沒有可啓動的界面</string>
+    <string name="action_home">主頁</string>
+    <string name="home_active">已啟用</string>
+    <string name="home_inactive">未啟用</string>
+    <string name="home_version">版本：%1$s</string>
+    <string name="home_framework">模組框架</string>
+    <string name="home_system_version">系統版本</string>
+    <string name="home_architecture">系統架構</string>
+    <string name="home_unavailable">未能取得</string>
     <string name="action_deploy">部署</string>
     <string name="action_template">模板</string>
     <string name="action_log">日誌</string>

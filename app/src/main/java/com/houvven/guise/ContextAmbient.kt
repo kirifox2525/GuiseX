@@ -10,6 +10,8 @@ import com.tencent.mmkv.MMKV
 import com.tencent.mmkv.MMKVLogLevel
 import io.github.libxposed.service.XposedService
 import io.github.libxposed.service.XposedServiceHelper
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 class ContextAmbient : Application(), XposedServiceHelper.OnServiceListener {
 
@@ -17,9 +19,9 @@ class ContextAmbient : Application(), XposedServiceHelper.OnServiceListener {
         @SuppressLint("StaticFieldLeak")
         lateinit var current: Context
 
-        @Volatile
-        var xposedService: XposedService? = null
-            private set
+        private val boundService = MutableStateFlow<XposedService?>(null)
+        internal val serviceState = boundService.asStateFlow()
+        val xposedService: XposedService? get() = boundService.value
 
         fun getSharedPreferences(
             name: String = BuildConfig.APPLICATION_ID,
@@ -36,7 +38,7 @@ class ContextAmbient : Application(), XposedServiceHelper.OnServiceListener {
     }
 
     override fun onServiceBind(service: XposedService) {
-        xposedService = service
+        boundService.value = service
         RuntimeLogStore.bind(service)
         PackageConfig.migrateToRemotePreferences(service)
         PackageConfig.notifyConfigurationsChanged()
@@ -45,7 +47,7 @@ class ContextAmbient : Application(), XposedServiceHelper.OnServiceListener {
 
     override fun onServiceDied(service: XposedService) {
         if (xposedService === service) {
-            xposedService = null
+            boundService.value = null
             RuntimeLogStore.unbind()
             PackageConfig.notifyConfigurationsChanged()
         }

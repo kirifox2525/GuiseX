@@ -1,5 +1,13 @@
 <resources>
     <string name="app_not_launchable">لا توجد لهذا التطبيق واجهة قابلة للتشغيل</string>
+    <string name="action_home">الرئيسية</string>
+    <string name="home_active">مفعّل</string>
+    <string name="home_inactive">غير مفعّل</string>
+    <string name="home_version">الإصدار: %1$s</string>
+    <string name="home_framework">إطار عمل الوحدة</string>
+    <string name="home_system_version">إصدار النظام</string>
+    <string name="home_architecture">معمارية النظام</string>
+    <string name="home_unavailable">غير متاح</string>
     <string name="action_deploy">التهيئة</string>
     <string name="action_template">القوالب</string>
     <string name="action_log">سجل</string>

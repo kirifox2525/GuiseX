@@ -33,6 +33,7 @@ import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.All
 import top.yukonga.miuix.kmp.icon.symbol.AppSettings
 import top.yukonga.miuix.kmp.icon.symbol.Custom
+import top.yukonga.miuix.kmp.icon.symbol.HomeScreen
 import top.yukonga.miuix.kmp.symbol.toImageVector
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
@@ -40,6 +41,10 @@ private enum class LauncherScreenType(
     val label: @Composable () -> String,
     val selectedIcon: ImageVector,
 ) {
+    HOME(
+        { stringResource(id = R.string.action_home) },
+        MiuixIcons.Symbol.HomeScreen.toImageVector(),
+    ),
     DEPLOY(
         { stringResource(id = R.string.action_deploy) },
         MiuixIcons.Symbol.All.toImageVector(),
@@ -224,6 +229,10 @@ internal fun LauncherRoute(pager: PagerState, deploySearchExpanded: MutableState
         // Keep the pager full-width so moving pages pass beneath the glass rail.
         TabletContentPane {
             when (LauncherScreenType.entries[index]) {
+                LauncherScreenType.HOME -> HomePage(
+                    onLog = { navigator.open(GuiseRoute.Log) },
+                    onAbout = { navigator.open(GuiseRoute.About) },
+                )
                 LauncherScreenType.DEPLOY -> DeployScreen(
                     searching = deploySearchExpanded.value,
                     onSearchingChange = { deploySearchExpanded.value = it },

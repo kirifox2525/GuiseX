@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -78,12 +79,13 @@ private object TemplateTypeFilter {
     const val EXCLUSIVE = Template.Type.EXCLUSIVE
 }
 
-private val typeFilter = mutableIntStateOf(TemplateTypeFilter.ALL)
-private val requestEnable = mutableStateOf(false)
-private val requestEnableTemplate = mutableStateOf<Template?>(null)
-
 @Composable
-private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Modifier) {
+private fun TemplateCard(
+    template: Template,
+    appliedAppCount: Int,
+    modifier: Modifier,
+    onRequestEnable: (Template) -> Unit,
+) {
     val navigator = LocalNavigator.current
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -205,8 +207,7 @@ private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Mod
                     resources.getString(R.string.exclusive_template_app_not_installed)
                 )
             } else if (isExclusive) {
-                requestEnable.value = true
-                requestEnableTemplate.value = template
+                onRequestEnable(template)
             } else {
                 navigator.open(GuiseRoute.EnableTemplate(template.copy()))
             }
@@ -266,6 +267,9 @@ private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Mod
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun TemplateScreen() {
+    val typeFilter = rememberSaveable { mutableIntStateOf(TemplateTypeFilter.ALL) }
+    val requestEnable = remember { mutableStateOf(false) }
+    val requestEnableTemplate = remember { mutableStateOf<Template?>(null) }
     val context = LocalContext.current
     val resources = LocalResources.current
     val navController = LocalNavigator.current
@@ -385,6 +389,10 @@ internal fun TemplateScreen() {
                     modifier = Modifier.animateItem(),
                     template = template,
                     appliedAppCount = appliedCounts[template.id] ?: 0,
+                    onRequestEnable = {
+                        requestEnableTemplate.value = it
+                        requestEnable.value = true
+                    },
                 )
             }
         }

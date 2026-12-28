@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_not_launchable">このアプリには起動可能なアクティビティがありません</string>
+    <string name="action_home">ホーム</string>
+    <string name="home_active">有効</string>
+    <string name="home_inactive">無効</string>
+    <string name="home_version">バージョン：%1$s</string>
+    <string name="home_framework">モジュールフレームワーク</string>
+    <string name="home_system_version">システムバージョン</string>
+    <string name="home_architecture">システムアーキテクチャ</string>
+    <string name="home_unavailable">取得不可</string>
     <string name="action_deploy">配備</string>
     <string name="action_template">テンプレート</string>
     <string name="action_log">ログ</string>
