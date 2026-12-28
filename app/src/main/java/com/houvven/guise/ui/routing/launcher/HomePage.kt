@@ -44,6 +44,8 @@ import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.icon.MiuixIcons
+import top.yukonga.miuix.kmp.icon.symbol.Document
+import top.yukonga.miuix.kmp.icon.symbol.Info
 import top.yukonga.miuix.kmp.icon.symbol.Layers
 import top.yukonga.miuix.kmp.icon.symbol.Processor
 import top.yukonga.miuix.kmp.icon.symbol.Repair1
@@ -102,8 +104,16 @@ internal fun HomePage(onLog: () -> Unit, onAbout: () -> Unit) {
                     Build.SUPPORTED_ABIS.firstOrNull() ?: stringResource(R.string.home_unavailable))
             }
             Card(Modifier.fillMaxWidth()) {
-                ArrowPreference(title = stringResource(R.string.action_log), onClick = onLog)
-                ArrowPreference(title = stringResource(R.string.settings_about), onClick = onAbout)
+                ArrowPreference(
+                    title = stringResource(R.string.action_log),
+                    startAction = { HomeIcon(MiuixIcons.Symbol.Document.toImageVector(weight = SymbolWeights.Medium), Modifier.padding(end = 4.dp)) },
+                    onClick = onLog,
+                )
+                ArrowPreference(
+                    title = stringResource(R.string.settings_about),
+                    startAction = { HomeIcon(MiuixIcons.Symbol.Info.toImageVector(weight = SymbolWeights.Medium), Modifier.padding(end = 4.dp)) },
+                    onClick = onAbout,
+                )
             }
         }
     }
@@ -186,10 +196,15 @@ private fun HomeInfo(icon: ImageVector, title: String, value: String) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Icon(icon, null, Modifier.size(24.dp), tint = MiuixTheme.colorScheme.onSurface)
+        HomeIcon(icon)
         Column {
             Text(title, style = MiuixTheme.textStyles.itemTitle)
             Text(value, style = MiuixTheme.textStyles.body2, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
         }
     }
+}
+
+@Composable
+private fun HomeIcon(icon: ImageVector, modifier: Modifier = Modifier) {
+    Icon(icon, null, modifier.size(24.dp), tint = MiuixTheme.colorScheme.onSurface)
 }
