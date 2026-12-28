@@ -30,7 +30,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
@@ -52,6 +51,7 @@ import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.FilterOption
 import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.GuiseIcons
+import com.houvven.guise.ui.components.miuix.GuiseTopBar
 import com.houvven.guise.ui.components.miuix.GuisePageScaffold
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
@@ -66,7 +66,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.LinearProgressIndicator
-import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Switch
 import top.yukonga.miuix.kmp.basic.Text
@@ -80,7 +79,7 @@ private enum class LogFilter {
 }
 
 @Composable
-internal fun LogScreen() {
+internal fun LogScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
@@ -116,13 +115,13 @@ internal fun LogScreen() {
     }
 
     val listState = rememberLazyListState()
-    val scrollBehavior = MiuixScrollBehavior()
     GuisePageScaffold(
         isContentScrolled = { listState.canScrollBackward },
-        modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            LauncherTopBar(
-                scrollBehavior = scrollBehavior,
+            GuiseTopBar(
+                navigationIcon = {
+                    TopBarButton(GuiseIcons.Back, onClick = onBack, description = stringResource(R.string.action_setting))
+                },
                 title = stringResource(R.string.action_log),
                 actions = {
                     TopBarButton(
@@ -167,7 +166,7 @@ internal fun LogScreen() {
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(
                 top = paddingValues.calculateTopPadding(),
-                bottom = paddingValues.calculateBottomPadding() + UiSpacing.Gap + LocalDockPadding.current,
+                bottom = paddingValues.calculateBottomPadding() + UiSpacing.Gap,
             ),
             verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
         ) {

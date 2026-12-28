@@ -33,7 +33,6 @@ import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.All
 import top.yukonga.miuix.kmp.icon.symbol.AppSettings
 import top.yukonga.miuix.kmp.icon.symbol.Custom
-import top.yukonga.miuix.kmp.icon.symbol.Log1
 import top.yukonga.miuix.kmp.symbol.toImageVector
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
@@ -48,10 +47,6 @@ private enum class LauncherScreenType(
     TEMPLATE(
         { stringResource(id = R.string.action_template) },
         MiuixIcons.Symbol.Custom.toImageVector(),
-    ),
-    LOG(
-        { stringResource(id = R.string.action_log) },
-        MiuixIcons.Symbol.Log1.toImageVector(),
     ),
     SETTINGS(
         { stringResource(id = R.string.action_setting) },
@@ -146,16 +141,18 @@ internal fun LauncherShell(
     val deploySearchExpanded = rememberSaveable { mutableStateOf(false) }
     val items = pages.map { GlassNavigationItem(icon = it.selectedIcon, label = it.label()) }
 
-    fun showTab(index: Int) {
-        deploySearchExpanded.value = false
-        navigator.popUntil { it == GuiseRoute.Launcher }
-        scope.launch { pager.animateScrollToPage(index) }
-    }
+    fun select(index: Int, instant: Boolean = false) {
+        fun showTab() {
+            deploySearchExpanded.value = false
+            navigator.popUntil { it == GuiseRoute.Launcher }
+            scope.launch {
+                if (instant) pager.scrollToPage(index) else pager.animateScrollToPage(index)
+            }
+        }
 
-    val select: (Int) -> Unit = { index ->
         when (navigator.backStack.lastOrNull()) {
-            is GuiseRoute.AppDetails -> editorExit.requestExit?.invoke { showTab(index) }
-            else -> showTab(index)
+            is GuiseRoute.AppDetails -> editorExit.requestExit?.invoke { showTab() }
+            else -> showTab()
         }
     }
 
@@ -193,7 +190,7 @@ internal fun LauncherShell(
             GlassNavigationRail(
                 items = items,
                 selectedIndex = pager.currentPage,
-                onSelect = select,
+                onSelect = { select(it, instant = rail.expanded) },
                 backdrop = backdrop,
                 state = rail,
             )
@@ -207,7 +204,7 @@ internal fun LauncherShell(
                 GlassNavigationBar(
                     items = items,
                     selectedIndex = pager.currentPage,
-                    onSelect = select,
+                    onSelect = { select(it) },
                     backdrop = backdrop,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
                 )
@@ -233,8 +230,10 @@ internal fun LauncherRoute(pager: PagerState, deploySearchExpanded: MutableState
                     onOpenConfig = { navigator.open(GuiseRoute.AppDetails(it.packageName, it.label)) },
                 )
                 LauncherScreenType.TEMPLATE -> TemplateScreen()
-                LauncherScreenType.LOG -> LogScreen()
-                LauncherScreenType.SETTINGS -> SettingScreen(onAbout = { navigator.open(GuiseRoute.About) })
+                LauncherScreenType.SETTINGS -> SettingScreen(
+                    onLog = { navigator.open(GuiseRoute.Log) },
+                    onAbout = { navigator.open(GuiseRoute.About) },
+                )
             }
         }
     }

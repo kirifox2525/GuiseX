@@ -10,6 +10,9 @@ internal sealed interface GuiseRoute : NavKey {
     data object Launcher : GuiseRoute
 
     @Serializable
+    data object Log : GuiseRoute
+
+    @Serializable
     data object About : GuiseRoute
 
     @Serializable

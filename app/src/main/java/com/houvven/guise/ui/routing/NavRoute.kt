@@ -12,6 +12,7 @@ import com.houvven.guise.ui.routing.editor.AddTemplateScreen
 import com.houvven.guise.ui.routing.editor.DeployConfigEditScreen
 import com.houvven.guise.ui.routing.editor.EditTemplateScreen
 import com.houvven.guise.ui.routing.launcher.AboutScreen
+import com.houvven.guise.ui.routing.launcher.LogScreen
 import com.houvven.guise.ui.routing.launcher.LauncherRoute
 import com.houvven.guise.ui.routing.launcher.LauncherShell
 import com.houvven.guise.ui.routing.launcher.TabletContentPane
@@ -69,6 +70,9 @@ fun NavigationRoute() {
             ) {
                 entry<GuiseRoute.Launcher> {
                     LauncherRoute(pager, deploySearchExpanded)
+                }
+                entry<GuiseRoute.Log> {
+                    DetailEntry(pop) { LogScreen(onBack = pop) }
                 }
                 entry<GuiseRoute.About> {
                     DetailEntry(pop, insetContent = false) { AboutScreen(onBack = pop) }
