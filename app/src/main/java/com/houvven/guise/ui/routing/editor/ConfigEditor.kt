@@ -1,17 +1,29 @@
 package com.houvven.guise.ui.routing.editor
 
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -20,11 +32,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
 import com.houvven.guise.device.DeviceCatalog
@@ -33,30 +48,39 @@ import com.houvven.guise.module.PresetAdapter
 import com.houvven.guise.module.preset.CarrierPresetRepository
 import com.houvven.guise.module.preset.PresetRepository
 import com.houvven.guise.module.preset.TimeZonePresetRepository
-import com.houvven.guise.ui.components.SearchBox
-import com.houvven.guise.ui.components.miuix.FilterOption
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuisePageScaffold
 import com.houvven.guise.ui.components.miuix.LocalSceneBackdrop
+import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.util.android.Randoms
 import com.houvven.guise.xposed.config.ModuleConfig
 import com.houvven.guise.xposed.config.ModuleConfigState
 import kotlin.math.roundToInt
+import top.yukonga.miuix.kmp.basic.Icon
+import top.yukonga.miuix.kmp.basic.InputField
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.glass.GlassBottomSheet
+import top.yukonga.miuix.kmp.glass.GlassCard
+import top.yukonga.miuix.kmp.glass.GlassIconButton
+import top.yukonga.miuix.kmp.glass.GlassSearchOverlayDefaults
+import top.yukonga.miuix.kmp.glass.glassSearchBarTransition
+import top.yukonga.miuix.kmp.glass.rememberGlassSearchBarAlpha
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
-private val localSetValue = mutableStateOf({ _: String -> })
-private val localPreset = mutableStateOf(emptyList<PresetAdapter>())
+private class PresetMenu(
+    val title: String,
+    val options: List<PresetAdapter>,
+    val onSelect: (String) -> Unit,
+)
 
 @Composable
 private fun ConfigEditorItems(
     state: ModuleConfigState,
     scroll: LazyListState,
     padding: PaddingValues,
-    launch: () -> Unit,
+    launch: (PresetMenu) -> Unit,
 ) {
     @Composable
     fun PresetInputBox(
@@ -82,9 +106,7 @@ private fun ConfigEditorItems(
             )
         },
         clickable = {
-            localPreset.value = preset
-            localSetValue.value = setValue
-            launch()
+            launch(PresetMenu(label, preset, setValue))
         },
     )
 
@@ -350,7 +372,7 @@ internal fun ConfigEditorView(
     topBar: @Composable () -> Unit,
 ) {
     var showPresets by remember { mutableStateOf(false) }
-    var key by remember { mutableStateOf("") }
+    var menu by remember { mutableStateOf<PresetMenu?>(null) }
 
     val editorScroll = rememberLazyListState()
     GuisePageScaffold(topBar = topBar, isContentScrolled = { editorScroll.canScrollBackward }) { padding ->
@@ -358,21 +380,80 @@ internal fun ConfigEditorView(
             modifier = Modifier.fillMaxSize(),
             color = MiuixTheme.colorScheme.surface
         ) {
-            ConfigEditorItems(moduleConfigState, editorScroll, padding) { showPresets = true }
+            ConfigEditorItems(moduleConfigState, editorScroll, padding) {
+                menu = it
+                showPresets = true
+            }
         }
     }
 
+    val active = menu ?: return
+    val backdrop = LocalSceneBackdrop.current
+    var query by remember(active) { mutableStateOf("") }
+    var searching by remember(active) { mutableStateOf(false) }
     GlassBottomSheet(
         show = showPresets,
-        onDismissRequest = { showPresets = false },
-        onDismissFinished = { key = "" },
-        backdrop = LocalSceneBackdrop.current,
-        insideMargin = DpSize(0.dp, 0.dp),
+        onDismissRequest = { if (searching) searching = false else showPresets = false },
+        onDismissFinished = { if (!showPresets) menu = null },
+        backdrop = backdrop,
+        progressiveBlur = backdrop != null,
         headerBottomContent = {
-            SearchBox(value = key, onValueChange = { key = it }, modifier = Modifier.padding(vertical = 6.dp))
+            val searchAlpha = rememberGlassSearchBarAlpha(searching)
+            val height = GlassSearchOverlayDefaults.BarHeight + GlassSearchOverlayDefaults.VerticalPadding * 2
+            Box(Modifier.fillMaxWidth().height(height)) {
+                Box(
+                    Modifier.fillMaxSize().glassSearchBarTransition(searching) { searchAlpha.value },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        active.title,
+                        modifier = Modifier.padding(horizontal = 48.dp),
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                    )
+                    TopBarButton(
+                        icon = GuiseIcons.Search,
+                        description = stringResource(android.R.string.search_go),
+                        onClick = { query = ""; searching = true },
+                        modifier = Modifier.align(Alignment.CenterEnd),
+                    )
+                }
+                // Animate the controls only: the sheet already supplies the glass backdrop.
+                AnimatedVisibility(
+                    visible = searching,
+                    enter = fadeIn(tween(150)) + scaleIn(tween(400), initialScale = 0.9f),
+                    exit = fadeOut(tween(150)) + scaleOut(tween(200), targetScale = 0.9f),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxSize().padding(horizontal = GlassSearchOverlayDefaults.HorizontalPadding),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        InputField(
+                            color = MiuixTheme.colorScheme.surface,
+                            query = query,
+                            onQueryChange = { query = it },
+                            onSearch = { },
+                            expanded = searching,
+                            onExpandedChange = { searching = it },
+                            label = stringResource(android.R.string.search_go),
+                            modifier = Modifier.weight(1f).height(GlassSearchOverlayDefaults.BarHeight),
+                        )
+                        GlassIconButton(
+                            modifier = Modifier.background(MiuixTheme.colorScheme.surface, CircleShape),
+                            onClick = { searching = false },
+                            size = GlassSearchOverlayDefaults.BarHeight,
+                        ) {
+                            Icon(GuiseIcons.Close, stringResource(android.R.string.cancel), Modifier.size(28.dp))
+                        }
+                    }
+                }
+            }
         },
     ) { padding ->
-        val allPresets = localPreset.value
+        val key = if (searching) query else ""
+        val allPresets = active.options
         val presets = remember(allPresets, key) {
             if (key.isBlank()) allPresets
             else allPresets.filter {
@@ -381,26 +462,32 @@ internal fun ConfigEditorView(
             }
         }
         LazyVerticalStaggeredGrid(
-            modifier = Modifier.fillMaxWidth().padding(padding),
+            modifier = Modifier.fillMaxWidth(),
             columns = StaggeredGridCells.Fixed(2),
             contentPadding = PaddingValues(
-                start = UiSpacing.Page,
-                end = UiSpacing.Page,
-                top = 6.dp,
-                bottom = UiSpacing.Gap,
+                top = padding.calculateTopPadding() + 6.dp,
+                bottom = padding.calculateBottomPadding() + UiSpacing.Gap,
             ),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalItemSpacing = 8.dp,
         ) {
             items(presets) { preset ->
-                FilterOption(
+                GlassCard(
+                    modifier = Modifier.fillMaxWidth(),
+                    cornerRadius = 16.dp,
+                    showIndication = true,
                     onClick = {
-                        localSetValue.value(preset.value)
+                        active.onSelect(preset.value)
                         showPresets = false
                     },
-                    label = { Row(Modifier.padding(vertical = UiSpacing.Gap)) { Text(preset.label) } },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                ) {
+                    Box(
+                        Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(12.dp),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Text(preset.label, textAlign = TextAlign.Center)
+                    }
+                }
             }
         }
     }
