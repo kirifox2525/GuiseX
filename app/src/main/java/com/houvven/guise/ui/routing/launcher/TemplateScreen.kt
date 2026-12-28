@@ -71,7 +71,6 @@ import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.glass.GlassTabRow
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.utils.PressFeedbackType
 
 private object TemplateTypeFilter {
     const val ALL = -1
@@ -199,7 +198,7 @@ private fun TemplateCard(template: Template, appliedAppCount: Int, modifier: Mod
 
     Card(
         modifier = modifier.fillMaxWidth(),
-        pressFeedbackType = PressFeedbackType.Sink,
+        showIndication = true,
         onClick = {
             if (isExclusive && !installed) {
                 GlobalSnackbarHost.showOnErrorByDismissPrevious(

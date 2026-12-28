@@ -57,6 +57,7 @@ internal fun InstalledAppCard(
     val typography = MiuixTheme.textStyles
     Card(
         modifier = modifier.padding(horizontal = UiSpacing.Page).fillMaxWidth(),
+        showIndication = true,
         onClick = onClick,
     ) {
         Row(
