@@ -25,6 +25,7 @@ import kotlin.math.sqrt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.union
@@ -439,7 +440,7 @@ internal fun ConfigEditorView(
             }
         }
         LazyVerticalStaggeredGrid(
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().navigationBarsPadding(),
             columns = StaggeredGridCells.Fixed(2),
             contentPadding = PaddingValues(
                 top = padding.calculateTopPadding() + 6.dp,
