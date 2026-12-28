@@ -52,6 +52,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -414,6 +415,7 @@ internal fun ConfigEditorView(
     val backdrop = LocalSceneBackdrop.current
     var query by remember(active) { mutableStateOf("") }
     var searching by remember(active) { mutableStateOf(false) }
+    var restingHeight by remember(active) { mutableIntStateOf(0) }
     GlassBottomSheet(
         show = showPresets,
         onDismissRequest = { if (searching) searching = false else showPresets = false },
@@ -440,7 +442,18 @@ internal fun ConfigEditorView(
             }
         }
         LazyVerticalStaggeredGrid(
-            modifier = Modifier.fillMaxWidth().navigationBarsPadding(),
+            modifier = Modifier.fillMaxWidth()
+                .layout { measurable, constraints ->
+                    // Keep the unfiltered sheet height, respecting IME and window bounds.
+                    val gridConstraints = if (searching && restingHeight > 0) {
+                        val height = restingHeight.coerceIn(constraints.minHeight, constraints.maxHeight)
+                        constraints.copy(minHeight = height, maxHeight = height)
+                    } else constraints
+                    val grid = measurable.measure(gridConstraints)
+                    if (!searching) restingHeight = grid.height
+                    layout(grid.width, grid.height) { grid.placeRelative(0, 0) }
+                }
+                .navigationBarsPadding(),
             columns = StaggeredGridCells.Fixed(2),
             contentPadding = PaddingValues(
                 top = padding.calculateTopPadding() + 6.dp,
