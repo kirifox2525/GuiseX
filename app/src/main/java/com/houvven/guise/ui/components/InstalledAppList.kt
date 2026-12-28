@@ -41,6 +41,7 @@ import com.houvven.guise.R
 import com.houvven.guise.module.apps.AppInfo
 import com.houvven.guise.ui.components.miuix.CheckOption
 import com.houvven.guise.ui.components.miuix.UiSpacing
+import com.houvven.guise.ui.theme.centeredLabel
 import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Text
@@ -141,6 +142,7 @@ internal fun ListTypeTag(label: String, inlineTitle: Boolean = false) {
             .background(colors.tertiaryContainer.copy(alpha = 0.6f), RoundedCornerShape(6.dp))
             .padding(horizontal = 6.dp, vertical = 2.dp),
         color = colors.onTertiaryContainer.copy(alpha = 0.8f),
+        style = MiuixTheme.textStyles.main.centeredLabel(),
         fontSize = 12.sp,
         lineHeight = 16.sp,
         fontWeight = FontWeight(750),

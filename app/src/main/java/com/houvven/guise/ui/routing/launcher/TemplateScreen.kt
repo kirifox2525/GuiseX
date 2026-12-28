@@ -66,12 +66,13 @@ import com.houvven.guise.xposed.config.ModuleConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.houvven.guise.ui.theme.centeredLabel
 import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.Text
-import top.yukonga.miuix.kmp.glass.GlassTabRow
+import com.houvven.guise.ui.components.TemplateTypeTabs
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private object TemplateTypeFilter {
@@ -138,7 +139,7 @@ private fun TemplateCard(
                     Text(
                         text = template.name,
                         modifier = Modifier.weight(1f, fill = false),
-                        style = MiuixTheme.textStyles.itemTitle,
+                        style = MiuixTheme.textStyles.itemTitle.centeredLabel(),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -167,7 +168,7 @@ private fun TemplateCard(
                     appliedAppCount,
                     appliedAppCount,
                 ),
-                style = MiuixTheme.textStyles.footnote1,
+                style = MiuixTheme.textStyles.footnote1.centeredLabel(),
                 color = if (appliedAppCount > 0) {
                     MiuixTheme.colorScheme.primary
                 } else {
@@ -330,8 +331,7 @@ internal fun TemplateScreen() {
         val exclusiveCount = templates.count { it.type == Template.Type.EXCLUSIVE }
 
         val filters = listOf(TemplateTypeFilter.ALL, TemplateTypeFilter.COMMON, TemplateTypeFilter.EXCLUSIVE)
-        GlassTabRow(
-            backdrop = null,
+        TemplateTypeTabs(
             tabs = listOf(
                 stringResource(R.string.template_type_with_count, stringResource(R.string.template_type_all), templates.size),
                 stringResource(R.string.template_type_with_count, stringResource(R.string.template_type_common), commonCount),

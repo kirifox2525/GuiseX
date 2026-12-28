@@ -26,8 +26,33 @@ import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.xposed.config.ModuleConfig
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextField
+import com.houvven.guise.ui.theme.centeredLabel
 import top.yukonga.miuix.kmp.glass.GlassTabRow
 import top.yukonga.miuix.kmp.theme.MiuixTheme
+
+@Composable
+internal fun TemplateTypeTabs(
+    tabs: List<String>,
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val styles = MiuixTheme.textStyles
+    MiuixTheme(
+        textStyles = styles.copy(
+            subtitle = styles.subtitle.centeredLabel(0.14f),
+            body2 = styles.body2.centeredLabel(0.14f),
+        ),
+    ) {
+        GlassTabRow(
+            backdrop = null,
+            tabs = tabs,
+            selectedIndex = selectedIndex,
+            onSelect = onSelect,
+            modifier = modifier,
+        )
+    }
+}
 
 @Composable
 private fun TemplateTypeSelector(
@@ -38,8 +63,7 @@ private fun TemplateTypeSelector(
         Template.Type.COMMON to stringResource(R.string.template_type_common),
         Template.Type.EXCLUSIVE to stringResource(R.string.template_type_app),
     )
-    GlassTabRow(
-        backdrop = null,
+    TemplateTypeTabs(
         tabs = options.map { it.second },
         selectedIndex = options.indexOfFirst { it.first == type }.coerceAtLeast(0),
         onSelect = { onTypeChanged(options[it].first) },
