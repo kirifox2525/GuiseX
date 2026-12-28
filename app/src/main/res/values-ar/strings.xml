@@ -41,6 +41,7 @@
     <string name="app_type_system">النظام</string>
     <string name="app_type_user">المستخدم</string>
     <string name="title_device_parameter">معلمات الجهاز</string>
+    <string name="title_system_info">معلومات النظام</string>
     <string name="title_net_info">معلومات الشبكة</string>
     <string name="title_unique_id">معرف فريد</string>
     <string name="id_imei_summary">تُعاد هذه القيمة عند قراءة أي فتحة في الجهاز؛ وسيكون IMEI 1 وIMEI 2 متطابقين في الأجهزة ثنائية الشريحة</string>

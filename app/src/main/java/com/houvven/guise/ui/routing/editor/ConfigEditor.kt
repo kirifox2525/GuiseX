@@ -246,6 +246,7 @@ private fun ConfigEditorItems(
             val densitySummary = equivalentSmallestWidthDp?.let {
                 stringResource(R.string.device_display_density_summary_with_dp, it)
             }
+            Title(text = stringResource(R.string.title_system_info))
             InputBox(state.buildId, stringResource(R.string.device_build_id))
 
             PresetInputBox(

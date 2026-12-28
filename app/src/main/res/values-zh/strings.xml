@@ -25,6 +25,7 @@
     <string name="app_type_system">系统</string>
     <string name="app_type_user">用户</string>
     <string name="title_device_parameter">设备参数</string>
+    <string name="title_system_info">系统信息</string>
     <string name="title_net_info">网络信息</string>
     <string name="title_unique_id">唯一标识</string>
     <string name="id_imei_summary">应用读取任一卡槽时均返回此值；双卡设备的 IMEI 1/2 将相同</string>

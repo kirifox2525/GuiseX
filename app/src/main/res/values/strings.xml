@@ -40,6 +40,7 @@
     <string name="app_type_system">System</string>
     <string name="app_type_user">User</string>
     <string name="title_device_parameter">Device Parameters</string>
+    <string name="title_system_info">System Information</string>
     <string name="title_net_info">Network Info</string>
     <string name="title_unique_id">Unique ID</string>
     <string name="title_cell_location">Cell Location</string>
