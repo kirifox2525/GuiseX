@@ -101,6 +101,7 @@
     <string name="settings_appearance">外观</string>
     <string name="settings_app_style">APP 风格</string>
     <string name="settings_app_style_summary">设置应用的明暗外观</string>
+    <string name="settings_app_language">应用语言</string>
     <string name="settings_theme_system">系统</string>
     <string name="settings_theme_light">浅色</string>
     <string name="settings_theme_dark">深色</string>

@@ -29,7 +29,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.activity.compose.LocalActivity
 import androidx.compose.ui.platform.LocalContext
+import com.houvven.guise.ui.MainActivity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
@@ -62,6 +64,26 @@ import top.yukonga.miuix.kmp.preference.SwitchPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 @Composable
+private fun AppLanguageSetting() {
+    val activity = LocalActivity.current as? MainActivity ?: return
+    val languages = listOf(
+        "" to stringResource(R.string.settings_theme_system),
+        "en" to "English",
+        "zh" to "简体中文",
+        "ja" to "日本語",
+        "ar" to "العربية",
+    )
+    val current = activity.appLanguage
+    GlassDropdownPreference(
+        title = stringResource(R.string.settings_app_language),
+        items = languages.map { it.second },
+        selectedIndex = languages.indexOfFirst { it.first == current }.coerceAtLeast(0),
+        onSelectedIndexChange = { activity.changeLanguage(languages[it].first) },
+        backdrop = LocalSceneBackdrop.current,
+    )
+}
+
+@Composable
 private fun ThemeModeSetting() {
     val modes = listOf(ThemeMode.SYSTEM, ThemeMode.LIGHT, ThemeMode.DARK)
     GlassDropdownPreference(
@@ -91,6 +113,7 @@ internal fun SettingScreen(onAbout: () -> Unit) {
         SmallTitle(text = stringResource(R.string.settings_appearance))
         Card(Modifier.padding(horizontal = UiSpacing.Page).fillMaxWidth()) {
             ThemeModeSetting()
+            AppLanguageSetting()
             SwitchPreference(
                 title = stringResource(R.string.settings_dynamic_color),
                 summary = stringResource(R.string.settings_dynamic_color_summary),

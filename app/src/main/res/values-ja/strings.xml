@@ -99,6 +99,7 @@
     <string name="settings_appearance">外観</string>
     <string name="settings_app_style">アプリのテーマ</string>
     <string name="settings_app_style_summary">アプリのライトまたはダークの外観を選択してください</string>
+    <string name="settings_app_language">アプリの言語</string>
     <string name="settings_theme_system">システム</string>
     <string name="settings_theme_light">ライト</string>
     <string name="settings_theme_dark">ダーク</string>

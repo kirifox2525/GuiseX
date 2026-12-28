@@ -1,13 +1,36 @@
 package com.houvven.guise.ui.routing.editor
 
-import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Easing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.scaleOut
+import androidx.compose.animation.core.updateTransition
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.BlurEffect
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.TileMode
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.unit.LayoutDirection
+import kotlin.math.cos
+import kotlin.math.exp
+import kotlin.math.sin
+import kotlin.math.sqrt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.union
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalFocusManager
+import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -58,7 +81,6 @@ import com.houvven.guise.xposed.config.ModuleConfig
 import com.houvven.guise.xposed.config.ModuleConfigState
 import kotlin.math.roundToInt
 import top.yukonga.miuix.kmp.basic.Icon
-import top.yukonga.miuix.kmp.basic.InputField
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.glass.GlassBottomSheet
@@ -398,58 +420,13 @@ internal fun ConfigEditorView(
         backdrop = backdrop,
         progressiveBlur = backdrop != null,
         headerBottomContent = {
-            val searchAlpha = rememberGlassSearchBarAlpha(searching)
-            val height = GlassSearchOverlayDefaults.BarHeight + GlassSearchOverlayDefaults.VerticalPadding * 2
-            Box(Modifier.fillMaxWidth().height(height)) {
-                Box(
-                    Modifier.fillMaxSize().glassSearchBarTransition(searching) { searchAlpha.value },
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        active.title,
-                        modifier = Modifier.padding(horizontal = 48.dp),
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        maxLines = 1,
-                    )
-                    TopBarButton(
-                        icon = GuiseIcons.Search,
-                        description = stringResource(android.R.string.search_go),
-                        onClick = { query = ""; searching = true },
-                        modifier = Modifier.align(Alignment.CenterEnd),
-                    )
-                }
-                // Animate the controls only: the sheet already supplies the glass backdrop.
-                AnimatedVisibility(
-                    visible = searching,
-                    enter = fadeIn(tween(150)) + scaleIn(tween(400), initialScale = 0.9f),
-                    exit = fadeOut(tween(150)) + scaleOut(tween(200), targetScale = 0.9f),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxSize().padding(horizontal = GlassSearchOverlayDefaults.HorizontalPadding),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        InputField(
-                            color = MiuixTheme.colorScheme.surface,
-                            query = query,
-                            onQueryChange = { query = it },
-                            onSearch = { },
-                            expanded = searching,
-                            onExpandedChange = { searching = it },
-                            label = stringResource(android.R.string.search_go),
-                            modifier = Modifier.weight(1f).height(GlassSearchOverlayDefaults.BarHeight),
-                        )
-                        GlassIconButton(
-                            modifier = Modifier.background(MiuixTheme.colorScheme.surface, CircleShape),
-                            onClick = { searching = false },
-                            size = GlassSearchOverlayDefaults.BarHeight,
-                        ) {
-                            Icon(GuiseIcons.Close, stringResource(android.R.string.cancel), Modifier.size(28.dp))
-                        }
-                    }
-                }
-            }
+            PresetSearchBar(
+                title = active.title,
+                expanded = searching,
+                query = query,
+                onQueryChange = { query = it },
+                onExpandedChange = { searching = it },
+            )
         },
     ) { padding ->
         val key = if (searching) query else ""
@@ -488,6 +465,135 @@ internal fun ConfigEditorView(
                         Text(preset.label, textAlign = TextAlign.Center)
                     }
                 }
+            }
+        }
+    }
+}
+
+// Same damped 400 ms geometry as GlassSearchOverlay, without its full-page scrim.
+private val presetSearchEasing = Easing { t ->
+    val omega = 2 * Math.PI / 0.75
+    val decay = 0.98 * omega
+    val frequency = sqrt(omega * omega - decay * decay)
+    val phase = frequency * t
+    (1 - exp(-decay * t) * (cos(phase) + decay / frequency * sin(phase))).toFloat()
+}
+
+@Composable
+private fun PresetSearchBar(
+    title: String,
+    expanded: Boolean,
+    query: String,
+    onQueryChange: (String) -> Unit,
+    onExpandedChange: (Boolean) -> Unit,
+) {
+    val transition = updateTransition(expanded, label = "presetSearch")
+    val progress by transition.animateFloat({ tween(400, easing = presetSearchEasing) }) { if (it) 1f else 0f }
+    val closeAlpha by transition.animateFloat({
+        tween(150, delayMillis = if (targetState) 100 else 0, easing = LinearEasing)
+    }) { if (it) 1f else 0f }
+    val barAlpha = rememberGlassSearchBarAlpha(expanded)
+    val height = GlassSearchOverlayDefaults.BarHeight
+    val topInsets = WindowInsets.statusBars.union(WindowInsets.displayCutout)
+    val colors = MiuixTheme.colorScheme
+    val direction = LocalLayoutDirection.current
+    val blurEnabled = isRuntimeShaderSupported()
+    Box(Modifier.fillMaxWidth().height(height + GlassSearchOverlayDefaults.VerticalPadding * 2)) {
+        // Deploy fades two page surfaces over the title. Fade the title instead on glass.
+        Box(
+            Modifier.fillMaxSize().glassSearchBarTransition(expanded) {
+                val remaining = 1f - progress
+                barAlpha.value * remaining * remaining
+            },
+            contentAlignment = Alignment.Center,
+        ) {
+            Text(
+                title,
+                modifier = Modifier.padding(horizontal = 48.dp),
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold,
+                maxLines = 1,
+            )
+            TopBarButton(
+                icon = GuiseIcons.Search,
+                description = stringResource(android.R.string.search_go),
+                onClick = { onExpandedChange(true) },
+                modifier = Modifier.align(Alignment.CenterEnd),
+            )
+        }
+        if (!expanded && progress <= 1f / 255f) return@Box
+        val focus = remember { FocusRequester() }
+        val focusManager = LocalFocusManager.current
+        val keyboard = LocalSoftwareKeyboardController.current
+        LaunchedEffect(expanded) {
+            onQueryChange("")
+            if (expanded) {
+                focus.requestFocus()
+                keyboard?.show()
+            } else {
+                focusManager.clearFocus()
+                keyboard?.hide()
+            }
+        }
+        // The sheet already positions its header. Only apply Deploy's inset travel, not its padding.
+        Box(
+            Modifier.fillMaxSize().padding(horizontal = GlassSearchOverlayDefaults.HorizontalPadding)
+                .graphicsLayer {
+                    alpha = progress
+                    translationY = -topInsets.getTop(this) * (1f - progress)
+                },
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            BasicTextField(
+                value = query,
+                onValueChange = onQueryChange,
+                enabled = expanded,
+                singleLine = true,
+                textStyle = MiuixTheme.textStyles.body1.copy(color = colors.onSurface),
+                cursorBrush = SolidColor(colors.primary),
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                keyboardActions = KeyboardActions(onDone = { keyboard?.hide() }),
+                modifier = Modifier.fillMaxWidth()
+                    .layout { measurable, constraints ->
+                        val endSpace = ((height + 10.dp).toPx() * progress).toInt()
+                        val width = (constraints.maxWidth - endSpace).coerceAtLeast(0)
+                        val field = measurable.measure(constraints.copy(minWidth = width, maxWidth = width))
+                        layout(constraints.maxWidth, field.height) { field.placeRelative(0, 0) }
+                    }
+                    .height(height).background(colors.surface, CircleShape).focusRequester(focus),
+            ) { field ->
+                Row(
+                    Modifier.fillMaxSize().padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(GuiseIcons.Search, null, Modifier.size(28.dp), tint = colors.onSurfaceContainerHigh)
+                    Box(Modifier.weight(1f)) {
+                        if (query.isEmpty()) {
+                            Text(stringResource(android.R.string.search_go), color = colors.onSurfaceContainerHigh)
+                        }
+                        field()
+                    }
+                    if (query.isNotEmpty()) {
+                        GlassIconButton(onClick = { onQueryChange(""); focus.requestFocus() }, size = 24.dp) {
+                            Icon(GuiseIcons.Close, stringResource(R.string.clear), Modifier.size(16.dp))
+                        }
+                    }
+                }
+            }
+            GlassIconButton(
+                modifier = Modifier.align(Alignment.CenterEnd).graphicsLayer {
+                    translationX = 66.dp.toPx() * (1f - progress) * if (direction == LayoutDirection.Ltr) 1f else -1f
+                    scaleX = progress
+                    scaleY = progress
+                    alpha = closeAlpha
+                    val blur = 50f * (1f - closeAlpha)
+                    renderEffect = if (blurEnabled && blur > 0.5f) BlurEffect(blur, blur, TileMode.Decal) else null
+                }.background(colors.surface, CircleShape),
+                onClick = { onExpandedChange(false) },
+                size = height,
+            ) {
+                Icon(GuiseIcons.Close, stringResource(android.R.string.cancel), Modifier.size(28.dp))
             }
         }
     }

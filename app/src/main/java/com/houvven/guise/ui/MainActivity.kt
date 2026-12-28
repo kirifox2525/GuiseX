@@ -1,6 +1,10 @@
 package com.houvven.guise.ui
 
+import android.app.LocaleManager
+import android.content.Context
+import android.content.res.Configuration
 import android.os.Build
+import android.os.LocaleList
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -19,6 +23,35 @@ import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 class MainActivity : ComponentActivity() {
+    private fun Context.languagePrefs() = getSharedPreferences("ui_language", MODE_PRIVATE)
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        if (Build.VERSION.SDK_INT < 33) {
+            val tag = newBase.languagePrefs().getString("tag", "").orEmpty()
+            if (tag.isNotEmpty()) {
+                applyOverrideConfiguration(Configuration().apply { setLocales(LocaleList.forLanguageTags(tag)) })
+            }
+        }
+    }
+
+    val appLanguage: String
+        get() = if (Build.VERSION.SDK_INT >= 33) {
+            getSystemService(LocaleManager::class.java).applicationLocales.get(0)?.language.orEmpty()
+        } else {
+            languagePrefs().getString("tag", "").orEmpty()
+        }
+
+    fun changeLanguage(tag: String) {
+        if (tag == appLanguage) return
+        if (Build.VERSION.SDK_INT >= 33) {
+            getSystemService(LocaleManager::class.java).applicationLocales = LocaleList.forLanguageTags(tag)
+        } else {
+            languagePrefs().edit().putString("tag", tag).apply()
+            recreate()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Android 12+ adds a platform splash exit animation after the first app frame.
