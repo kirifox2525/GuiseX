@@ -44,6 +44,7 @@ import com.houvven.guise.R
 import com.houvven.guise.db.Template
 import com.houvven.guise.db.TemplateTransfer
 import com.houvven.guise.ui.GlobalSnackbarHost
+import com.houvven.guise.ui.components.ListNavigationArrow
 import com.houvven.guise.ui.components.ListTypeTag
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseIcons
@@ -174,6 +175,7 @@ private fun TemplateCard(
                 },
                 maxLines = 1,
             )
+            if (installed) ListNavigationArrow()
         }
     }
 

@@ -123,6 +123,7 @@ fun DeployScreen(
                 modifier = Modifier.animateItem(),
                 appInfo = appInfo,
                 checked = appInfo.isEnable,
+                showNavigationArrow = true,
                 onClick = { open(appInfo) },
                 onCheckedChange = { enabled ->
                     val manager = ModuleConfigManager.of(
