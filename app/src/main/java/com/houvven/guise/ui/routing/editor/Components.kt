@@ -2,6 +2,7 @@ package com.houvven.guise.ui.routing.editor
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -22,14 +23,15 @@ import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.UiSpacing
+import com.houvven.guise.ui.components.miuix.configTextFieldColors
 import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
 import top.yukonga.miuix.kmp.basic.Switch
+import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextField
-import top.yukonga.miuix.kmp.basic.TextFieldDefaults
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private val FieldActionButtonSize = 44.dp
@@ -41,11 +43,9 @@ internal fun Title(
     supportingText: String? = null,
 ) {
     ConfigItem(supportingText, bottom = if (supportingText == null) 0.dp else UiSpacing.Gap) {
-        Text(
+        SmallTitle(
             text = text,
-            modifier = Modifier.padding(horizontal = UiSpacing.Label, vertical = 8.dp),
-            style = MiuixTheme.textStyles.subtitle,
-            color = MiuixTheme.colorScheme.primary,
+            insideMargin = PaddingValues(horizontal = UiSpacing.Label, vertical = 8.dp),
         )
     }
 }
@@ -158,10 +158,7 @@ private fun BasicInputBox(
             value = state.value,
             onValueChange = { state.value = if (validate(it)) it else state.value },
             modifier = Modifier.fillMaxWidth().padding(horizontal = UiSpacing.Page),
-            colors = TextFieldDefaults.textFieldColors(
-                backgroundColor = MiuixTheme.colorScheme.surfaceContainer,
-                labelColor = MiuixTheme.colorScheme.onSurfaceVariantSummary,
-            ),
+            colors = configTextFieldColors(),
             cornerRadius = 16.dp,
             singleLine = true,
             label = label,

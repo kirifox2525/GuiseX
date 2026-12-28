@@ -1,10 +1,10 @@
 package com.houvven.guise.ui.components
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -15,19 +15,23 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
 import com.houvven.guise.db.Template
+import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.GlobalSnackbarHost
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.UiSpacing
+import com.houvven.guise.ui.components.miuix.configTextFieldColors
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.xposed.config.ModuleConfig
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextField
 import com.houvven.guise.ui.theme.centeredLabel
+import top.yukonga.miuix.kmp.blur.Backdrop
 import top.yukonga.miuix.kmp.glass.GlassTabRow
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
@@ -37,6 +41,7 @@ internal fun TemplateTypeTabs(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    backdrop: Backdrop? = null,
 ) {
     val styles = MiuixTheme.textStyles
     MiuixTheme(
@@ -46,7 +51,7 @@ internal fun TemplateTypeTabs(
         ),
     ) {
         GlassTabRow(
-            backdrop = null,
+            backdrop = backdrop,
             tabs = tabs,
             selectedIndex = selectedIndex,
             onSelect = onSelect,
@@ -84,7 +89,8 @@ fun SaveTemplate(
     var type by remember { mutableIntStateOf(Template.Type.COMMON) }
     var name by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
-    var nameError by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val requiredMessage = stringResource(R.string.template_name_required)
     var packageName by remember { mutableStateOf(moduleConfig.packageName) }
 
     GuiseDialog(
@@ -95,6 +101,7 @@ fun SaveTemplate(
                 TemplateTypeSelector(type = type, onTypeChanged = { type = it })
                 if (type == Template.Type.EXCLUSIVE && moduleConfig.packageName.isBlank()) {
                     TextField(
+                        colors = configTextFieldColors(),
                         value = packageName,
                         onValueChange = { packageName = it },
                         singleLine = true,
@@ -103,24 +110,15 @@ fun SaveTemplate(
                     )
                 }
                 TextField(
+                    colors = configTextFieldColors(),
                     value = name,
-                    onValueChange = {
-                        name = it
-                        if (nameError && name.isNotBlank()) nameError = false
-                    },
+                    onValueChange = { name = it },
                     singleLine = true,
                     label = stringResource(R.string.name),
                     cornerRadius = 12.dp,
                 )
-                if (nameError) {
-                    Text(
-                        text = stringResource(R.string.template_name_required),
-                        modifier = Modifier.padding(horizontal = UiSpacing.Content),
-                        style = MiuixTheme.textStyles.footnote1,
-                        color = MiuixTheme.colorScheme.error
-                    )
-                }
                 TextField(
+                    colors = configTextFieldColors(),
                     value = description,
                     onValueChange = { description = it },
                     label = stringResource(R.string.description),
@@ -132,7 +130,7 @@ fun SaveTemplate(
         confirmButton = {
             ActionButton(onClick = {
                 if (name.isBlank()) {
-                    nameError = true
+                    context.showToast(requiredMessage, Toast.LENGTH_SHORT)
                     return@ActionButton
                 }
                 Template(
@@ -174,7 +172,8 @@ fun SaveEditTemplate(
     var type by remember { mutableIntStateOf(template.type) }
     var name by remember { mutableStateOf(template.name) }
     var description by remember { mutableStateOf(template.description ?: "") }
-    var nameError by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val requiredMessage = stringResource(R.string.template_name_required)
     var packageName by remember { mutableStateOf(template.packageName ?: "") }
 
     GuiseDialog(
@@ -185,6 +184,7 @@ fun SaveEditTemplate(
                 TemplateTypeSelector(type = type, onTypeChanged = { type = it })
                 if (type == Template.Type.EXCLUSIVE && template.packageName.isNullOrBlank()) {
                     TextField(
+                        colors = configTextFieldColors(),
                         value = packageName,
                         onValueChange = { packageName = it },
                         singleLine = true,
@@ -193,24 +193,15 @@ fun SaveEditTemplate(
                     )
                 }
                 TextField(
+                    colors = configTextFieldColors(),
                     value = name,
-                    onValueChange = {
-                        name = it
-                        if (nameError && name.isNotBlank()) nameError = false
-                    },
+                    onValueChange = { name = it },
                     singleLine = true,
                     label = stringResource(R.string.name),
                     cornerRadius = 12.dp,
                 )
-                if (nameError) {
-                    Text(
-                        text = stringResource(R.string.template_name_required),
-                        modifier = Modifier.padding(horizontal = UiSpacing.Content),
-                        style = MiuixTheme.textStyles.footnote1,
-                        color = MiuixTheme.colorScheme.error
-                    )
-                }
                 TextField(
+                    colors = configTextFieldColors(),
                     value = description,
                     onValueChange = { description = it },
                     label = stringResource(R.string.description),
@@ -222,7 +213,7 @@ fun SaveEditTemplate(
         confirmButton = {
             ActionButton(onClick = {
                 if (name.isBlank()) {
-                    nameError = true
+                    context.showToast(requiredMessage, Toast.LENGTH_SHORT)
                     return@ActionButton
                 }
                 prepareConfigForSave()

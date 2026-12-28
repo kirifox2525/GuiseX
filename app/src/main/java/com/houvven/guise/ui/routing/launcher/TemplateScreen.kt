@@ -4,9 +4,11 @@ import android.graphics.Bitmap
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -52,6 +54,8 @@ import com.houvven.guise.ui.components.miuix.GuiseMenu
 import com.houvven.guise.ui.components.miuix.GuisePageScaffold
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
+import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
+import top.yukonga.miuix.kmp.blur.layerBackdrop
 import com.houvven.guise.ui.components.simplify.SimplifyDropdownMenuItem
 import com.houvven.guise.ui.components.simplify.SimplifyImage
 import com.houvven.guise.ui.routing.LauncherState
@@ -325,6 +329,9 @@ internal fun TemplateScreen() {
         )
     }
 
+    // Capture the background separately so the filters never sample their own layer.
+    val filterBackdrop = rememberSceneBackdrop()
+
     @Composable
     fun TypeFilter() {
         val commonCount = templates.count { it.type == Template.Type.COMMON }
@@ -332,6 +339,7 @@ internal fun TemplateScreen() {
 
         val filters = listOf(TemplateTypeFilter.ALL, TemplateTypeFilter.COMMON, TemplateTypeFilter.EXCLUSIVE)
         TemplateTypeTabs(
+            backdrop = filterBackdrop,
             tabs = listOf(
                 stringResource(R.string.template_type_with_count, stringResource(R.string.template_type_all), templates.size),
                 stringResource(R.string.template_type_with_count, stringResource(R.string.template_type_common), commonCount),
@@ -349,6 +357,7 @@ internal fun TemplateScreen() {
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = topBar,
     ) { paddingValues ->
+        if (filterBackdrop != null) Box(Modifier.fillMaxSize().layerBackdrop(filterBackdrop))
         LazyColumn(
             state = listState,
             contentPadding = PaddingValues(

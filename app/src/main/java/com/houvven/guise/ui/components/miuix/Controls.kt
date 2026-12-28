@@ -37,6 +37,7 @@ import top.yukonga.miuix.kmp.glass.GlassNavigationRailState
 import top.yukonga.miuix.kmp.glass.GlassTopAppBar
 import top.yukonga.miuix.kmp.glass.GlassTopAppBarDefaults
 import top.yukonga.miuix.kmp.theme.LocalContentColor
+import top.yukonga.miuix.kmp.basic.TextFieldDefaults
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 import top.yukonga.miuix.kmp.window.WindowListPopup
 
@@ -50,6 +51,12 @@ internal object UiSpacing {
     val ActionGap = 8.dp
     val ActionIcon = 28.dp
 }
+
+@Composable
+internal fun configTextFieldColors() = TextFieldDefaults.textFieldColors(
+    backgroundColor = MiuixTheme.colorScheme.surfaceContainer,
+    labelColor = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+)
 
 internal fun Modifier.glassSheetScroll(
     scroll: ScrollState,
