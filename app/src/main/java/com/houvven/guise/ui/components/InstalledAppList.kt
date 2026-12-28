@@ -1,5 +1,6 @@
 package com.houvven.guise.ui.components
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -12,12 +13,15 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import com.houvven.guise.constant.AppConfigKey
@@ -77,25 +81,13 @@ internal fun InstalledAppCard(
                 appInfo.packageName,
                 modifier = Modifier.padding(end = UiSpacing.Gap).size(36.dp),
             )
-            Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = appInfo.label,
-                        modifier = Modifier.weight(1f),
-                        style = typography.itemTitle,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = stringResource(
-                            if (appInfo.isSystemApp) R.string.app_type_system else R.string.app_type_user,
-                        ),
-                        modifier = Modifier.padding(start = 6.dp, end = 4.dp),
-                        style = typography.footnote2,
-                        color = colors.onSurfaceVariantSummary.copy(alpha = 0.45f),
-                        maxLines = 1,
-                    )
-                }
+            Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                Text(
+                    text = appInfo.label,
+                    style = typography.itemTitle,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
                 Text(
                     text = appInfo.packageName,
                     style = typography.body2,
@@ -104,9 +96,30 @@ internal fun InstalledAppCard(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
+            if (appInfo.isSystemApp) {
+                ListTypeTag(label = stringResource(R.string.app_type_system).uppercase())
+            }
             CheckOption(checked = checked, onCheckedChange = onCheckedChange)
         }
     }
+}
+
+@Composable
+internal fun ListTypeTag(label: String, inlineTitle: Boolean = false) {
+    val colors = MiuixTheme.colorScheme
+    Text(
+        text = label,
+        modifier = Modifier
+            .padding(start = if (inlineTitle) 6.dp else 0.dp, end = 8.dp)
+            .background(colors.tertiaryContainer.copy(alpha = 0.6f), RoundedCornerShape(6.dp))
+            .padding(horizontal = if (inlineTitle) 6.dp else 4.dp, vertical = 2.dp),
+        color = colors.onTertiaryContainer.copy(alpha = 0.8f),
+        fontSize = 12.sp,
+        lineHeight = 16.sp,
+        fontWeight = FontWeight(750),
+        maxLines = 1,
+        softWrap = false,
+    )
 }
 
 internal enum class AppListSettings(prefix: String) {

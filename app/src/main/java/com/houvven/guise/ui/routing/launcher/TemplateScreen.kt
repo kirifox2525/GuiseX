@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -45,6 +44,7 @@ import com.houvven.guise.R
 import com.houvven.guise.db.Template
 import com.houvven.guise.db.TemplateTransfer
 import com.houvven.guise.ui.GlobalSnackbarHost
+import com.houvven.guise.ui.components.ListTypeTag
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuiseMenu
@@ -69,7 +69,6 @@ import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
-import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.glass.GlassTabRow
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -137,38 +136,17 @@ private fun TemplateCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         text = template.name,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f, fill = false),
                         style = MiuixTheme.textStyles.itemTitle,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
-                    Spacer(modifier = Modifier.width(8.dp))
-                    Surface(
-                        color = if (isExclusive) {
-                            MiuixTheme.colorScheme.tertiaryContainer
-                        } else {
-                            MiuixTheme.colorScheme.primary
-                        },
-                        contentColor = if (isExclusive) {
-                            MiuixTheme.colorScheme.onTertiaryContainer
-                        } else {
-                            MiuixTheme.colorScheme.onPrimary
-                        },
-                        shape = RoundedCornerShape(4.dp),
-                    ) {
-                        Text(
-                            text = stringResource(
-                                if (isExclusive) {
-                                    R.string.template_badge_exclusive
-                                } else {
-                                    R.string.template_badge_common
-                                }
-                            ),
-                            modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp),
-                            style = MiuixTheme.textStyles.footnote2,
-                            maxLines = 1,
-                        )
-                    }
+                    ListTypeTag(
+                        label = stringResource(
+                            if (isExclusive) R.string.template_badge_exclusive else R.string.template_badge_common,
+                        ).uppercase(),
+                        inlineTitle = true,
+                    )
                 }
                 if (!template.description.isNullOrBlank()) {
                     Spacer(modifier = Modifier.height(2.dp))
@@ -181,8 +159,8 @@ private fun TemplateCard(
                     )
                 }
             }
-            Spacer(modifier = Modifier.width(12.dp))
             Text(
+                modifier = Modifier.padding(start = 8.dp),
                 text = pluralStringResource(
                     R.plurals.template_applied_app_count,
                     appliedAppCount,
