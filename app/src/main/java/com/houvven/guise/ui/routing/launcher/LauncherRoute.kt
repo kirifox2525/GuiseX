@@ -211,7 +211,7 @@ internal fun LauncherShell(
                     selectedIndex = pager.currentPage,
                     onSelect = { select(it) },
                     backdrop = backdrop,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp),
+                    modifier = Modifier.padding(horizontal = 24.dp).widthIn(max = 400.dp),
                 )
             }
         }
