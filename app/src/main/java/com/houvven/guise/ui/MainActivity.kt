@@ -37,7 +37,14 @@ class MainActivity : ComponentActivity() {
 
     val appLanguage: String
         get() = if (Build.VERSION.SDK_INT >= 33) {
-            getSystemService(LocaleManager::class.java).applicationLocales.get(0)?.language.orEmpty()
+            getSystemService(LocaleManager::class.java).applicationLocales.get(0)?.let { locale ->
+                when {
+                    locale.language != "zh" -> locale.language
+                    locale.country == "HK" -> "zh-HK"
+                    locale.country == "TW" || locale.script == "Hant" -> "zh-TW"
+                    else -> "zh"
+                }
+            }.orEmpty()
         } else {
             languagePrefs().getString("tag", "").orEmpty()
         }

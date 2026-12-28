@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="import_qr">匯入 QR Code 圖片</string>
+    <string name="export_qr">匯出 QR Code 圖片</string>
+    <string name="import_json_file">匯入 JSON 檔案</string>
+    <string name="export_json_file">匯出 JSON 檔案</string>
+    <string name="scan_qr_code">掃描 QR Code</string>
+    <string name="import_from_url">從 URL 匯入</string>
+    <string name="template_url">範本 URL</string>
+    <string name="show_qr_code">匯出 QR Code</string>
+    <string name="save_qr_image">儲存 QR Code 圖片</string>
+    <string name="template_qr_code">範本 QR Code</string>
+    <string name="template_qr_code_part">範本 QR Code %1$d/%2$d</string>
+    <string name="previous_qr_code">上一個</string>
+    <string name="next_qr_code">下一個</string>
+    <string name="qr_parts_scanned">已掃描 %1$d/%2$d 個 QR Code</string>
+    <string name="choose_qr_image">選擇 QR Code 圖片</string>
+    <string name="camera_permission_required">掃描 QR Code需要相機許可權</string>
+    <string name="save">儲存</string>
+</resources>

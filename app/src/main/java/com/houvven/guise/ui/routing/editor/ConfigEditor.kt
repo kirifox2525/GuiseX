@@ -61,6 +61,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalConfiguration
+import java.text.Collator
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -92,6 +94,36 @@ import top.yukonga.miuix.kmp.glass.GlassSearchOverlayDefaults
 import top.yukonga.miuix.kmp.glass.glassSearchBarTransition
 import top.yukonga.miuix.kmp.glass.rememberGlassSearchBarAlpha
 import top.yukonga.miuix.kmp.theme.MiuixTheme
+
+// Keep localized display names separate from the catalog keys used for selection and search.
+private val brandLabels = mapOf(
+    "360" to R.string.brand_360,
+    "apple" to R.string.brand_apple,
+    "asus" to R.string.brand_asus,
+    "blackshark" to R.string.brand_blackshark,
+    "coolpad" to R.string.brand_coolpad,
+    "google" to R.string.brand_google,
+    "honor" to R.string.brand_honor,
+    "huawei" to R.string.brand_huawei,
+    "lenovo" to R.string.brand_lenovo,
+    "letv" to R.string.brand_letv,
+    "meizu" to R.string.brand_meizu,
+    "xiaomi" to R.string.brand_xiaomi,
+    "mitv" to R.string.brand_mitv,
+    "motorola" to R.string.brand_motorola,
+    "nokia" to R.string.brand_nokia,
+    "nothing" to R.string.brand_nothing,
+    "nubia" to R.string.brand_nubia,
+    "oneplus" to R.string.brand_oneplus,
+    "oppo" to R.string.brand_oppo,
+    "realme" to R.string.brand_realme,
+    "samsung" to R.string.brand_samsung,
+    "smartisan" to R.string.brand_smartisan,
+    "sony" to R.string.brand_sony,
+    "vivo" to R.string.brand_vivo,
+    "zhixuan" to R.string.brand_zhixuan,
+    "zte" to R.string.brand_zte,
+)
 
 private class PresetMenu(
     val title: String,
@@ -147,6 +179,16 @@ private fun ConfigEditorItems(
             }
         }
     }
+    val locale = LocalConfiguration.current.locales[0]
+    val brandPresets = remember(deviceCatalog, locale, context) {
+        val collator = Collator.getInstance(locale).apply { strength = Collator.PRIMARY }
+        deviceCatalog?.brands.orEmpty().map { brand ->
+            object : PresetAdapter {
+                override val label = brandLabels[brand.key]?.let { context.getString(it) } ?: brand.displayName
+                override val value = brand.key
+            }
+        }.sortedWith(compareBy<PresetAdapter, String>(collator) { it.label }.thenBy { it.value })
+    }
     val presetCatalog = remember(context) { PresetRepository.get(context) }
 
     LazyColumn(
@@ -159,12 +201,7 @@ private fun ConfigEditorItems(
             PresetInputBox(
                 state = state.brand,
                 label = stringResource(R.string.device_brand),
-                preset = deviceCatalog?.brands.orEmpty().map {
-                    object : PresetAdapter {
-                        override val label: String = it.displayName
-                        override val value: String = it.key
-                    }
-                },
+                preset = brandPresets,
                 showOperateIcon = deviceCatalog != null,
                 setValue = { databaseKey ->
                     deviceCatalog?.brandByKey(databaseKey)?.let { brand ->

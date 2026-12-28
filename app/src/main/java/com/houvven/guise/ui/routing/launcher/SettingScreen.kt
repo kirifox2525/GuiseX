@@ -70,6 +70,8 @@ private fun AppLanguageSetting() {
         "" to stringResource(R.string.settings_theme_system),
         "en" to "English",
         "zh" to "简体中文",
+        "zh-TW" to "繁體中文（台灣）",
+        "zh-HK" to "繁體中文（香港）",
         "ja" to "日本語",
         "ar" to "العربية",
     )

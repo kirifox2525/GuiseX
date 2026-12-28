@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="import_qr">導入二維碼圖片</string>
+    <string name="export_qr">導出二維碼圖片</string>
+    <string name="import_json_file">導入 JSON 檔案</string>
+    <string name="export_json_file">導出 JSON 檔案</string>
+    <string name="scan_qr_code">掃描二維碼</string>
+    <string name="import_from_url">從 URL 導入</string>
+    <string name="template_url">模板 URL</string>
+    <string name="show_qr_code">導出二維碼</string>
+    <string name="save_qr_image">保存二維碼圖片</string>
+    <string name="template_qr_code">模板二維碼</string>
+    <string name="template_qr_code_part">模板二維碼 %1$d/%2$d</string>
+    <string name="previous_qr_code">上一個</string>
+    <string name="next_qr_code">下一個</string>
+    <string name="qr_parts_scanned">已掃描 %1$d/%2$d 個二維碼</string>
+    <string name="choose_qr_image">選擇二維碼圖片</string>
+    <string name="camera_permission_required">掃描二維碼需要相機權限</string>
+    <string name="save">保存</string>
+</resources>
