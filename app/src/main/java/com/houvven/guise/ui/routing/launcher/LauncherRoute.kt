@@ -250,7 +250,7 @@ internal fun LauncherRoute(pager: PagerState, deploySearchExpanded: MutableState
                 )
                 LauncherScreenType.DEPLOY -> DeployScreen(
                     enabledSnapshot = enabledSnapshot,
-                    onSortChanged = {
+                    onRegroup = {
                         enabledSnapshot = LauncherState.apps.value.filter { it.isEnable }.map { it.packageName }
                     },
                     searching = deploySearchExpanded.value,

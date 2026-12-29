@@ -103,6 +103,7 @@ fun EnableTemplateScreen(template: Template) {
             try {
                 apps = loadInstalledApps()
                 LauncherState.apps.value = apps
+                prioritizedPackages = selects.keys.toSet()
             } finally {
                 refreshing = false
             }

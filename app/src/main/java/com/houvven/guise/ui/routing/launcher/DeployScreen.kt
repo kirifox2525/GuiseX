@@ -50,7 +50,7 @@ import top.yukonga.miuix.kmp.glass.rememberGlassSearchBarAlpha
 @Composable
 fun DeployScreen(
     enabledSnapshot: List<String>?,
-    onSortChanged: () -> Unit,
+    onRegroup: () -> Unit,
     searching: Boolean,
     onSearchingChange: (Boolean) -> Unit,
     onOpenConfig: (AppInfo) -> Unit,
@@ -67,11 +67,14 @@ fun DeployScreen(
     val onRefresh: () -> Unit = {
         coroutineScope.launch {
             refreshing = true
-            val apps = withContext(Dispatchers.IO) {
-                com.houvven.guise.module.apps.AppInfoProvider.getList()
+            try {
+                LauncherState.apps.value = withContext(Dispatchers.IO) {
+                    com.houvven.guise.module.apps.AppInfoProvider.getList()
+                }
+                onRegroup()
+            } finally {
+                refreshing = false
             }
-            LauncherState.apps.value = apps
-            refreshing = false
         }
     }
 
@@ -85,7 +88,7 @@ fun DeployScreen(
                 onClick = { onSearchingChange(true) },
             )
             AppListSettings.DEPLOY.OptionsMenu(stringResource(R.string.action_deploy)) {
-                onSortChanged()
+                onRegroup()
                 listState.requestScrollToItem(0)
             }
         }
