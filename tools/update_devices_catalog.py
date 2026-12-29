@@ -15,18 +15,32 @@ EXCLUDED_MODEL_KEYWORDS = {
 }
 # Match exact regional SKUs, not product families shared with Android devices.
 EXCLUDED_MODELS = {
-    "honor": {"HBE-B19", "HBE-B39", "MNS-B19", "MNS-B39"},  # MagicWatch 2
+    "oppo": {
+        "OWW206", "OWW208", "OWW262", "OWWE201", "OWWE262",
+    },
+    "mitv": {
+        "P27UDA-RGP", "P27UEA-RGP", "P32UEA-RGP",
+    },
+    "meizu": {
+        "M460A", "M465A", "M578A", "M578CA", "M578MA", "M8",
+        "M8SE",
+    },
+    "honor": {
+        "HBE-B19", "HBE-B39", "MNS-B19", "MNS-B39",  # MagicWatch 2
+        "HES-B19", "HES-B59", "MUS-B19", "KAN-B19", "KAN-B39", "WTS-B19", "TLS-B19", "TMA-L19",
+    },
     "oneplus": {"OPBBE221", "W301CN", "W301GB", "W501CN"},  # Nord Watch and first-gen Watch
     "huawei": {
+        # Watches without confirmed Android support
+        "AND-B19", "ARA-B19", "ATM-B19", "ATM-B29", "CHT-B19", "ELA-B19",
+        "FRG-B19", "FTN-B19", "HCT-B19", "JNA-B19", "JNA-B29", "JPT-B19",
+        "JPT-B29", "KSU-B19", "KSU-B29", "LCA-B10", "LCA-B11", "LCA-B29",
+        "MIL-B19", "MLY-B10", "MLY-B11", "NKI-B19", "NKI-B29", "OCF-B29",
+        "ODN-B19", "PNX-B19", "RUN-B19", "RUN-B29", "SLO-B19", "SYA-B19",
+        "SYA-B29", "TIA-B19", "TIA-B29", "TIA-B39", "VLI-B19", "VLI-B29",
+        "YDA-B09S", "YDA-B19S", "YDA-B19V",
         # WATCH GT 2 and GT 2 Pro
         "DAN-B19", "LTN-B19", "VID-B19", "VID-B99",
-        # Excluded by catalog policy; HarmonyOS 4.x rollback availability is unconfirmed.
-        "SUP-AL90", "GRL-AL20", "KEE-AL00", "MLN-AL00", "SCA-AL00", "VDE-AL00", "VDE-AL10",
-        "HOP-AL00", "HOP-AL10", "PSN-AL00", "KLE-AL00U", "SLY-AL00", "PSD-AL80",
-        "JUY-AL80", "JUY-AL50", "CHZ-AL00", "QXS-W00", "QXS-W10", "QXS-W20",
-        "MLR-AL00", "MLR-AL10", "GEM-W00", "GEM-W10", "GEM-W40",
-        # Mainland Mate 80 and Mate X7
-        "VYG-AL00", "SGT-AL00", "SGT-AL50", "SGT-AL10", "SGU-AL10", "DEL-AL10", "DEL-AL20",
         # MateTV, MateTV Max and MateTV Pro
         "HD65EDIH", "HD75EDIH", "HD8XEDIH", "HD98EDIH", "HD1XEDIJ", "HD75EDIJ", "HD8XEDIJ", "HD98EDIJ",
     },
@@ -44,6 +58,8 @@ EXCLUDED_MODELS = {
         "M2301E1", "M2419E1",
     },
     "vivo": {
+        # Watches without confirmed Android support
+        "WA2052", "WA2056", "WA2156A",
         # BlueOS watches, including iQOO
         "WA2356A", "WA2356C", "WA2556A", "WA2556B", "WA2456A", "WA2456C", "WA2536A", "WA2536B",
         "IWA2356A", "IWA2356C", "IWA2556A", "IWA2556B", "IWA2456A", "IWA2456C", "IWA2536A", "IWA2536C",
