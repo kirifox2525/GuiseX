@@ -20,9 +20,11 @@ class DeviceCatalogTest {
     fun catalogHasExpectedCompleteShape() {
         assertEquals(1, catalog.schemaVersion)
         assertEquals("e950666a1e7a485f9853b7877791080c452ad72f", catalog.sourceRevision)
-        assertEquals(26, catalog.brands.size)
-        assertEquals(8_533, catalog.brands.sumOf { it.models.size })
+        assertEquals(25, catalog.brands.size)
+        assertEquals(8_075, catalog.brands.sumOf { it.models.size })
         assertEquals(catalog.brands.size, catalog.brands.map { it.key }.distinct().size)
+
+        assertTrue(catalog.brands.none { it.key.equals("apple", ignoreCase = true) })
 
         catalog.brands.forEach { brand ->
             assertTrue(brand.key.isNotBlank())

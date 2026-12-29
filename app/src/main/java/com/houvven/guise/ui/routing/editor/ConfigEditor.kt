@@ -97,7 +97,6 @@ import top.yukonga.miuix.kmp.theme.MiuixTheme
 // Keep localized display names separate from the catalog keys used for selection and search.
 private val brandLabels = mapOf(
     "360" to R.string.brand_360,
-    "apple" to R.string.brand_apple,
     "asus" to R.string.brand_asus,
     "blackshark" to R.string.brand_blackshark,
     "coolpad" to R.string.brand_coolpad,

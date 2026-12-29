@@ -6,6 +6,7 @@ import csv
 import json
 from pathlib import Path
 
+EXCLUDED_BRANDS = {"apple"}
 SUPPORTED_TYPES = {"mob", "pad", "tv", "tv_hub", "watch"}
 REQUIRED_COLUMNS = {
     "model", "dtype", "brand", "brand_title", "code", "code_alias",
@@ -26,7 +27,11 @@ def main() -> None:
     args = parser.parse_args()
 
     catalog = json.loads(args.catalog.read_text(encoding="utf-8"))
-    brands = catalog.get("brands", [])
+    brands = [
+        brand for brand in catalog.get("brands", [])
+        if brand["key"].strip().casefold() not in EXCLUDED_BRANDS
+    ]
+    catalog["brands"] = brands
     identities = {brand["key"]: brand for brand in brands}
     if not identities or len(identities) != len(brands):
         raise ValueError("Catalog must contain unique brand keys")
@@ -41,6 +46,8 @@ def main() -> None:
     unknown_brands = set()
     for row in rows:
         key = row["brand"].strip()
+        if key.casefold() in EXCLUDED_BRANDS:
+            continue
         model = row["model"].strip()
         name = row["model_name"].strip()
         dtype = row["dtype"].strip()
