@@ -7906,294 +7906,6 @@
           "alias": "Hendry2"
         },
         {
-          "model": "TUM-L19",
-          "name": "荣耀手表 4 Pro",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "STL-L19",
-          "name": "荣耀手表 5",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "HAL-L19",
-          "name": "荣耀手表 5 Pro",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Halo"
-        },
-        {
-          "model": "TUR-L19",
-          "name": "荣耀手表 5 Ultra",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Tumir"
-        },
-        {
-          "model": "ROM-B19",
-          "name": "荣耀手表 6 Plus",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "IVY-B39",
-          "name": "荣耀手表 GS 5",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "LWS-WB10",
-          "name": "荣耀手表 X5",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "OSCA-550A",
-          "name": "荣耀智慧屏",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸 (2GB+16GB)",
-          "alias": "Oscar"
-        },
-        {
-          "model": "OSCA-550AX",
-          "name": "荣耀智慧屏",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸 (4GB+32GB)",
-          "alias": "Oscar"
-        },
-        {
-          "model": "HN65TAG",
-          "name": "荣耀智慧屏 5",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸",
-          "alias": null
-        },
-        {
-          "model": "HN75TAG",
-          "name": "荣耀智慧屏 5",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 英寸",
-          "alias": null
-        },
-        {
-          "model": "OSCA-550",
-          "name": "荣耀智慧屏 PRO",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸 (2GB+32GB)",
-          "alias": "Oscar"
-        },
-        {
-          "model": "OSCA-550X",
-          "name": "荣耀智慧屏 PRO",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸 (4GB+64GB)",
-          "alias": "Oscar"
-        },
-        {
-          "model": "HN55LOKS",
-          "name": "荣耀智慧屏 X1",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸 2022 款 (4GB+32GB)",
-          "alias": "Locke"
-        },
-        {
-          "model": "HN65LOKS",
-          "name": "荣耀智慧屏 X1",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸 2022 款 (4GB+32GB)",
-          "alias": "Locke"
-        },
-        {
-          "model": "LOK-330",
-          "name": "荣耀智慧屏 X1",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 英寸",
-          "alias": "Locke"
-        },
-        {
-          "model": "LOK-350",
-          "name": "荣耀智慧屏 X1",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸 (2GB+16GB)",
-          "alias": "Locke"
-        },
-        {
-          "model": "LOK-350C",
-          "name": "荣耀智慧屏 X1",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸 (2GB+16GB)",
-          "alias": "Locke"
-        },
-        {
-          "model": "LOK-350S",
-          "name": "荣耀智慧屏 X1",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸 (4GB+32GB)",
-          "alias": "Locke"
-        },
-        {
-          "model": "LOK-360",
-          "name": "荣耀智慧屏 X1",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸 (2GB+16GB)",
-          "alias": "Locke"
-        },
-        {
-          "model": "LOK-360C",
-          "name": "荣耀智慧屏 X1",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸 (2GB+16GB)",
-          "alias": "Locke"
-        },
-        {
-          "model": "LOK-360S",
-          "name": "荣耀智慧屏 X1",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸 (4GB+32GB)",
-          "alias": "Locke"
-        },
-        {
-          "model": "LOK-370",
-          "name": "荣耀智慧屏 X1",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 英寸",
-          "alias": "Locke"
-        },
-        {
-          "model": "HN43DNTA",
-          "name": "荣耀智慧屏 X2",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 英寸",
-          "alias": null
-        },
-        {
-          "model": "HN55DNTA",
-          "name": "荣耀智慧屏 X2",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸",
-          "alias": null
-        },
-        {
-          "model": "HN65DNTA",
-          "name": "荣耀智慧屏 X2",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸",
-          "alias": null
-        },
-        {
-          "model": "HN55DNTS",
-          "name": "荣耀智慧屏 X3",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸",
-          "alias": null
-        },
-        {
-          "model": "HN65DNTS",
-          "name": "荣耀智慧屏 X3",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸",
-          "alias": null
-        },
-        {
-          "model": "HN55BYRA",
-          "name": "荣耀智慧屏 X3i",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸",
-          "alias": null
-        },
-        {
-          "model": "HN65BYRA",
-          "name": "荣耀智慧屏 X3i",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸",
-          "alias": null
-        },
-        {
-          "model": "HN75BYRA",
-          "name": "荣耀智慧屏 X3i",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 英寸",
-          "alias": null
-        },
-        {
-          "model": "HN43DNTH",
-          "name": "荣耀智慧屏 Z3",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 英寸",
-          "alias": null
-        },
-        {
           "model": "KOZ-AL00",
           "name": "荣耀畅玩 20",
           "device": "",
@@ -12936,213 +12648,6 @@
           "alias": "Leo"
         },
         {
-          "model": "GLL-AL00",
-          "name": "HUAWEI WATCH 3",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Galileo"
-        },
-        {
-          "model": "GLL-AL30",
-          "name": "HUAWEI WATCH 3",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Galileo"
-        },
-        {
-          "model": "GLL-AL01",
-          "name": "HUAWEI WATCH 3 Pro",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "GalileoPro"
-        },
-        {
-          "model": "GLL-AL08",
-          "name": "HUAWEI WATCH 3 Pro new",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "时尚款",
-          "alias": "GalileoPro"
-        },
-        {
-          "model": "GLL-AL09",
-          "name": "HUAWEI WATCH 3 Pro new",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "尊享款",
-          "alias": "GalileoPro"
-        },
-        {
-          "model": "ARC-AL00",
-          "name": "HUAWEI WATCH 4",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Archi"
-        },
-        {
-          "model": "MDS-AL00",
-          "name": "HUAWEI WATCH 4 Pro",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Medes"
-        },
-        {
-          "model": "MDS-AL10",
-          "name": "HUAWEI WATCH 4 Pro",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Medes"
-        },
-        {
-          "model": "RTS-AL00",
-          "name": "HUAWEI WATCH 5",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "46mm",
-          "alias": null
-        },
-        {
-          "model": "SOC-AL00",
-          "name": "HUAWEI WATCH 5",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "42mm",
-          "alias": "Socrates"
-        },
-        {
-          "model": "JPT-B29B",
-          "name": "HUAWEI WATCH B5",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "536",
-          "alias": "Jupiter"
-        },
-        {
-          "model": "MIL-B29B",
-          "name": "HUAWEI WATCH B5",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "532",
-          "alias": "Milo"
-        },
-        {
-          "model": "ODN-B99",
-          "name": "HUAWEI WATCH B5",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "736",
-          "alias": "Odin"
-        },
-        {
-          "model": "GLL-AL09B",
-          "name": "HUAWEI WATCH B7",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "738",
-          "alias": "GalileoPro"
-        },
-        {
-          "model": "GLL-AL30B",
-          "name": "HUAWEI WATCH B7",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "536",
-          "alias": "Galileo"
-        },
-        {
-          "model": "SGA-B19",
-          "name": "HUAWEI WATCH Buds",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Saga"
-        },
-        {
-          "model": "LBA-B19",
-          "name": "HUAWEI WATCH Buds 2",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "CHC-AL00",
-          "name": "HUAWEI WATCH ULTIMATE DESIGN 非凡大师",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "星钻绽放",
-          "alias": null
-        },
-        {
-          "model": "EDD-B39",
-          "name": "HUAWEI WATCH ULTIMATE DESIGN 非凡大师",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "蓝宝石黄金款",
-          "alias": null
-        },
-        {
-          "model": "LNG-AL00",
-          "name": "HUAWEI WATCH ULTIMATE DESIGN 非凡大师",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "紫金款",
-          "alias": null
-        },
-        {
-          "model": "CLB-B19",
-          "name": "HUAWEI WATCH Ultimate",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "非凡大师",
-          "alias": null
-        },
-        {
-          "model": "WDS-B19",
-          "name": "HUAWEI WATCH Ultimate",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "非凡探索",
-          "alias": "Woods"
-        },
-        {
-          "model": "MCH-AL00",
-          "name": "HUAWEI WATCH Ultimate 2",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "非凡探索",
-          "alias": null
-        },
-        {
           "model": "AMN-LX1",
           "name": "HUAWEI Y5 2019",
           "device": "",
@@ -15573,564 +15078,6 @@
           "alias": "Alice"
         },
         {
-          "model": "HD65FRUC",
-          "name": "华为 Vision 智慧屏",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "Z65 电竞版",
-          "alias": null
-        },
-        {
-          "model": "HD65MILA",
-          "name": "华为 Vision 智慧屏",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD75FRUC",
-          "name": "华为 Vision 智慧屏",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "Z75 电竞版",
-          "alias": null
-        },
-        {
-          "model": "HD75MILA",
-          "name": "华为 Vision 智慧屏",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD86KHAA",
-          "name": "华为 Vision 智慧屏",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "86",
-          "alias": null
-        },
-        {
-          "model": "HD65QINA",
-          "name": "华为 Vision 智慧屏 3",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD75QINA",
-          "name": "华为 Vision 智慧屏 3",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD86QINA",
-          "name": "华为 Vision 智慧屏 3",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "86",
-          "alias": null
-        },
-        {
-          "model": "HD6XQINA",
-          "name": "华为 Vision 智慧屏 4",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD7XQINA",
-          "name": "华为 Vision 智慧屏 4",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD8XQINA",
-          "name": "华为 Vision 智慧屏 4",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "86",
-          "alias": null
-        },
-        {
-          "model": "HD65ARIN",
-          "name": "华为 Vision 智慧屏 4 New",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD75ARIN",
-          "name": "华为 Vision 智慧屏 4 New",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD86ARIN",
-          "name": "华为 Vision 智慧屏 4 New",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "86",
-          "alias": null
-        },
-        {
-          "model": "HD75ARQD",
-          "name": "华为 Vision 智慧屏 4 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD85ARQD",
-          "name": "华为 Vision 智慧屏 4 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD55KUNL",
-          "name": "华为 Vision 智慧屏 4 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "HD65KUNL",
-          "name": "华为 Vision 智慧屏 4 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD75KUNL",
-          "name": "华为 Vision 智慧屏 4 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD85KUNL",
-          "name": "华为 Vision 智慧屏 4 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD6XAJMN",
-          "name": "华为 Vision 智慧屏 5",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD7XAJMN",
-          "name": "华为 Vision 智慧屏 5",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD8XAJMN",
-          "name": "华为 Vision 智慧屏 5",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD9XAJMN",
-          "name": "华为 Vision 智慧屏 5",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "98",
-          "alias": null
-        },
-        {
-          "model": "HD65NEWN",
-          "name": "华为 Vision 智慧屏 5 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD75NEWN",
-          "name": "华为 Vision 智慧屏 5 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD85NEWN",
-          "name": "华为 Vision 智慧屏 5 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD55KULU",
-          "name": "华为 Vision 智慧屏 5 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "HD65KULU",
-          "name": "华为 Vision 智慧屏 5 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD75KULU",
-          "name": "华为 Vision 智慧屏 5 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD85KULU",
-          "name": "华为 Vision 智慧屏 5 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HDB525A9",
-          "name": "华为 Vision 智慧屏 5 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "优享版 55",
-          "alias": null
-        },
-        {
-          "model": "HDB526A9",
-          "name": "华为 Vision 智慧屏 5 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "优享版 65",
-          "alias": null
-        },
-        {
-          "model": "HDB527A9",
-          "name": "华为 Vision 智慧屏 5 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "优享版 75",
-          "alias": null
-        },
-        {
-          "model": "HD6XWATN",
-          "name": "华为 Vision 智慧屏 6",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD7XWATN",
-          "name": "华为 Vision 智慧屏 6",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD8XWATN",
-          "name": "华为 Vision 智慧屏 6",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD9XWATN",
-          "name": "华为 Vision 智慧屏 6",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "98",
-          "alias": null
-        },
-        {
-          "model": "HD1XAJMS",
-          "name": "华为 Vision 智慧屏 6 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD77AJMS",
-          "name": "华为 Vision 智慧屏 6 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD85AJMS",
-          "name": "华为 Vision 智慧屏 6 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD98AJMS",
-          "name": "华为 Vision 智慧屏 6 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "98",
-          "alias": null
-        },
-        {
-          "model": "HD55KLY26A",
-          "name": "华为 Vision 智慧屏 6 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "HD55KLY26E",
-          "name": "华为 Vision 智慧屏 6 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "RGB 55",
-          "alias": null
-        },
-        {
-          "model": "HD65KLY26A",
-          "name": "华为 Vision 智慧屏 6 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD65KLY26E",
-          "name": "华为 Vision 智慧屏 6 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "RGB 65",
-          "alias": null
-        },
-        {
-          "model": "HD75KLY26A",
-          "name": "华为 Vision 智慧屏 6 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD75KLY26E",
-          "name": "华为 Vision 智慧屏 6 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "RGB 75",
-          "alias": null
-        },
-        {
-          "model": "HD85KLY26A",
-          "name": "华为 Vision 智慧屏 6 SE",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD55KUNA",
-          "name": "华为 Vision 智慧屏 SE3",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "HD65KUNA",
-          "name": "华为 Vision 智慧屏 SE3",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD75KUNA",
-          "name": "华为 Vision 智慧屏 SE3",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "SIM-AL00",
-          "name": "华为儿童手表 3 Pro",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Simba"
-        },
-        {
-          "model": "ALX-AL10",
-          "name": "华为儿童手表 3X",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Alex"
-        },
-        {
-          "model": "NEO-AL10",
-          "name": "华为儿童手表 3s",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Nemo"
-        },
-        {
-          "model": "ASN-AL10",
-          "name": "华为儿童手表 4 Pro",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "NIK-AL00",
-          "name": "华为儿童手表 4X",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Nick"
-        },
-        {
-          "model": "KTY-L10",
-          "name": "华为儿童手表 5",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "KTY-L10D",
-          "name": "华为儿童手表 5",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "新耀版",
-          "alias": null
-        },
-        {
-          "model": "TGR-L10",
-          "name": "华为儿童手表 5 Pro",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "ALA-AL10",
-          "name": "华为儿童手表 5X",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "AHP-AL10",
-          "name": "华为儿童手表 5X Pro",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
-        },
-        {
           "model": "BLM-00",
           "name": "华为小精灵学习智慧屏",
           "device": "",
@@ -16885,1014 +15832,6 @@
           "type": "pad",
           "versionName": "11.5 英寸 Wi-Fi 版",
           "alias": "Salinger"
-        },
-        {
-          "model": "SYA-B19B",
-          "name": "华为擎云 H3540",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Seiya"
-        },
-        {
-          "model": "PNX-B19B",
-          "name": "华为擎云 H5546",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Phoinix"
-        },
-        {
-          "model": "VLI-B19B",
-          "name": "华为擎云 H5556",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Vili"
-        },
-        {
-          "model": "ATM-B19B",
-          "name": "华为擎云 H5566",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Atum"
-        },
-        {
-          "model": "VLI-B29B",
-          "name": "华为擎云 H5756",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Vilipro"
-        },
-        {
-          "model": "ARC-AL2B",
-          "name": "华为擎云 H7546",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Archi"
-        },
-        {
-          "model": "RTS-AL2B",
-          "name": "华为擎云 H7556",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "LCA-B12",
-          "name": "华为擎云 H9D20",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Luca"
-        },
-        {
-          "model": "HD55DESB",
-          "name": "华为智慧屏 B 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "3-500",
-          "alias": null
-        },
-        {
-          "model": "HD55KANY",
-          "name": "华为智慧屏 B 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "5-510",
-          "alias": null
-        },
-        {
-          "model": "HD65DESB",
-          "name": "华为智慧屏 B 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "3-600",
-          "alias": null
-        },
-        {
-          "model": "HD65FRUN",
-          "name": "华为智慧屏 B 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "7 65",
-          "alias": null
-        },
-        {
-          "model": "HD65KANY",
-          "name": "华为智慧屏 B 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "5-610",
-          "alias": null
-        },
-        {
-          "model": "HD75FRUN",
-          "name": "华为智慧屏 B 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "7 75",
-          "alias": null
-        },
-        {
-          "model": "HD86FRUN",
-          "name": "华为智慧屏 B 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "7 86",
-          "alias": null
-        },
-        {
-          "model": "HDB325A7",
-          "name": "华为智慧屏 B 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "3 55",
-          "alias": null
-        },
-        {
-          "model": "HDB326A7",
-          "name": "华为智慧屏 B 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "3 65",
-          "alias": null
-        },
-        {
-          "model": "HDB729A7",
-          "name": "华为智慧屏 B 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "9 98",
-          "alias": null
-        },
-        {
-          "model": "HEGE-550AX",
-          "name": "华为智慧屏 B 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "7-500",
-          "alias": null
-        },
-        {
-          "model": "HEGE-550X",
-          "name": "华为智慧屏 B 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "7-510",
-          "alias": null
-        },
-        {
-          "model": "HD55DESU",
-          "name": "华为智慧屏 S Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55i Pro",
-          "alias": null
-        },
-        {
-          "model": "HD65DESU",
-          "name": "华为智慧屏 S Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65i Pro",
-          "alias": null
-        },
-        {
-          "model": "HD86KEPA",
-          "name": "华为智慧屏 S Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "86 Pro",
-          "alias": "Kepler"
-        },
-        {
-          "model": "HD55AJMA",
-          "name": "华为智慧屏 S 二代",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 二代",
-          "alias": null
-        },
-        {
-          "model": "HD65AJMA",
-          "name": "华为智慧屏 S 二代",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 二代",
-          "alias": null
-        },
-        {
-          "model": "HD75AJMA",
-          "name": "华为智慧屏 S 二代",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 二代",
-          "alias": null
-        },
-        {
-          "model": "HD55KANB",
-          "name": "华为智慧屏 S 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 60Hz (3GB+16GB)",
-          "alias": "Kant"
-        },
-        {
-          "model": "HD55KANC",
-          "name": "华为智慧屏 S 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 60Hz (3GB+32GB)",
-          "alias": "Kant"
-        },
-        {
-          "model": "HD55KANS",
-          "name": "华为智慧屏 S 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "Pro 55 120Hz (3GB+16GB)",
-          "alias": "Kant"
-        },
-        {
-          "model": "HD65KANA",
-          "name": "华为智慧屏 S 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 (3GB+16GB)",
-          "alias": "Kant"
-        },
-        {
-          "model": "HD65KANS",
-          "name": "华为智慧屏 S 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "Pro 65 (3GB+32GB)",
-          "alias": "Kant"
-        },
-        {
-          "model": "HD75KANA",
-          "name": "华为智慧屏 S 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 (3GB+16GB)",
-          "alias": "Kant"
-        },
-        {
-          "model": "HD75KANS",
-          "name": "华为智慧屏 S 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "Pro 75 (3GB+32GB)",
-          "alias": "Kant"
-        },
-        {
-          "model": "HD65AJMS",
-          "name": "华为智慧屏 S3 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD75AJMS",
-          "name": "华为智慧屏 S3 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD86AJMS",
-          "name": "华为智慧屏 S3 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "86",
-          "alias": null
-        },
-        {
-          "model": "HDB5256H",
-          "name": "华为智慧屏 S5",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "HDB5266H",
-          "name": "华为智慧屏 S5",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HDB5276H",
-          "name": "华为智慧屏 S5",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HDB5286H",
-          "name": "华为智慧屏 S5",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD85KUNM",
-          "name": "华为智慧屏 S5 New",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HDB525G6",
-          "name": "华为智慧屏 S5 New",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "HDB526G6",
-          "name": "华为智慧屏 S5 New",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HDB527G6",
-          "name": "华为智慧屏 S5 New",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD65AJMN",
-          "name": "华为智慧屏 S5 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD75AJMN",
-          "name": "华为智慧屏 S5 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD86AJMN",
-          "name": "华为智慧屏 S5 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "86",
-          "alias": null
-        },
-        {
-          "model": "HD65WATN",
-          "name": "华为智慧屏 S5 Pro New",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD75WATN",
-          "name": "华为智慧屏 S5 Pro New",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD86WATN",
-          "name": "华为智慧屏 S5 Pro New",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "86",
-          "alias": null
-        },
-        {
-          "model": "HD55KULX",
-          "name": "华为智慧屏 S6",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "HD65KULX",
-          "name": "华为智慧屏 S6",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD75KULX",
-          "name": "华为智慧屏 S6",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD85KULX",
-          "name": "华为智慧屏 S6",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD6XAJMS",
-          "name": "华为智慧屏 S6 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD7XAJMS",
-          "name": "华为智慧屏 S6 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD8XAJMS",
-          "name": "华为智慧屏 S6 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD9XAJMS",
-          "name": "华为智慧屏 S6 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "98",
-          "alias": null
-        },
-        {
-          "model": "HD55KLY26B",
-          "name": "华为智慧屏 S7",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "HD65KLY26B",
-          "name": "华为智慧屏 S7",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD75KLY26B",
-          "name": "华为智慧屏 S7",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD85KLY26B",
-          "name": "华为智慧屏 S7",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD98QINA",
-          "name": "华为智慧屏 S7",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "98",
-          "alias": null
-        },
-        {
-          "model": "HD6XNEWN",
-          "name": "华为智慧屏 S7 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD7XNEWN",
-          "name": "华为智慧屏 S7 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD8XNEWN",
-          "name": "华为智慧屏 S7 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD9XNEWN",
-          "name": "华为智慧屏 S7 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "98",
-          "alias": null
-        },
-        {
-          "model": "HD1XQINA",
-          "name": "华为智慧屏 S7X Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "HD77QINA",
-          "name": "华为智慧屏 S7X Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD85QINA",
-          "name": "华为智慧屏 S7X Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD55DESA",
-          "name": "华为智慧屏 SE 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 (2GB+16GB)",
-          "alias": null
-        },
-        {
-          "model": "HD55DESS",
-          "name": "华为智慧屏 SE 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55A 会员版 4K (2GB+16GB)",
-          "alias": null
-        },
-        {
-          "model": "HD55DESV",
-          "name": "华为智慧屏 SE 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 畅连通话版 4K (2GB+16GB)",
-          "alias": null
-        },
-        {
-          "model": "HD55DESY",
-          "name": "华为智慧屏 SE 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 畅连通话版 1080P 金属底座 (2GB+16GB)",
-          "alias": null
-        },
-        {
-          "model": "HD55DESZ",
-          "name": "华为智慧屏 SE 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 畅连通话版 1080P (2GB+16GB)",
-          "alias": null
-        },
-        {
-          "model": "HD65DESA",
-          "name": "华为智慧屏 SE 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 (2GB+16GB)",
-          "alias": null
-        },
-        {
-          "model": "HD65DESV",
-          "name": "华为智慧屏 SE 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 畅连通话版 4K (2GB+16GB)",
-          "alias": null
-        },
-        {
-          "model": "HD65DESY",
-          "name": "华为智慧屏 SE 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 畅连通话版 1080P 金属底座 (2GB+16GB)",
-          "alias": null
-        },
-        {
-          "model": "HD65DESZ",
-          "name": "华为智慧屏 SE 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 畅连通话版 1080P (2GB+16GB)",
-          "alias": null
-        },
-        {
-          "model": "HD75DESA",
-          "name": "华为智慧屏 SE 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 (2GB+16GB)",
-          "alias": null
-        },
-        {
-          "model": "HD43KHAA",
-          "name": "华为智慧屏 SE 系列 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 2022",
-          "alias": null
-        },
-        {
-          "model": "HD55KHAA",
-          "name": "华为智慧屏 SE 系列 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 2022",
-          "alias": null
-        },
-        {
-          "model": "HD55KHAS",
-          "name": "华为智慧屏 SE 系列 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 Pro 2022",
-          "alias": null
-        },
-        {
-          "model": "HD65KHAA",
-          "name": "华为智慧屏 SE 系列 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 2022",
-          "alias": null
-        },
-        {
-          "model": "HD65KHAS",
-          "name": "华为智慧屏 SE 系列 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 Pro 2022",
-          "alias": null
-        },
-        {
-          "model": "HD65FRUA",
-          "name": "华为智慧屏 V Pro 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 Pro",
-          "alias": null
-        },
-        {
-          "model": "HD75FRUA",
-          "name": "华为智慧屏 V Pro 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 Pro",
-          "alias": null
-        },
-        {
-          "model": "HD65FRUB",
-          "name": "华为智慧屏 V 三代",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 三代",
-          "alias": null
-        },
-        {
-          "model": "HD75FRUB",
-          "name": "华为智慧屏 V 三代",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 三代",
-          "alias": null
-        },
-        {
-          "model": "HEGE-550",
-          "name": "华为智慧屏 V 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55i-A (4GB+64GB)",
-          "alias": "Hege"
-        },
-        {
-          "model": "HEGE-550B",
-          "name": "华为智慧屏 V 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55i-B (4GB+32GB)",
-          "alias": "Hege"
-        },
-        {
-          "model": "HEGE-560",
-          "name": "华为智慧屏 V 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": "Hege"
-        },
-        {
-          "model": "HEGE-560B",
-          "name": "华为智慧屏 V 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65i",
-          "alias": "Hege"
-        },
-        {
-          "model": "HEGE-560S",
-          "name": "华为智慧屏 V 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 尊爵版",
-          "alias": "Hege"
-        },
-        {
-          "model": "HEGE-570",
-          "name": "华为智慧屏 V 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": "Hege"
-        },
-        {
-          "model": "HD55THAA",
-          "name": "华为智慧屏 V 系列 2021",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 2021",
-          "alias": null
-        },
-        {
-          "model": "HD65THAA",
-          "name": "华为智慧屏 V 系列 2021",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 2021",
-          "alias": null
-        },
-        {
-          "model": "HD75FREA",
-          "name": "华为智慧屏 V 系列 2021",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 Super",
-          "alias": null
-        },
-        {
-          "model": "HD75THAA",
-          "name": "华为智慧屏 V 系列 2021",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 2021",
-          "alias": null
-        },
-        {
-          "model": "HD85THAA",
-          "name": "华为智慧屏 V 系列 2021",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85 2021",
-          "alias": null
-        },
-        {
-          "model": "HD98SOKA",
-          "name": "华为智慧屏 V 系列 2021",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "98 2021",
-          "alias": null
-        },
-        {
-          "model": "HD75ARKB",
-          "name": "华为智慧屏 V5",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD85ARKB",
-          "name": "华为智慧屏 V5",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD98ARKB",
-          "name": "华为智慧屏 V5",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "98",
-          "alias": null
-        },
-        {
-          "model": "HDC0ARIA",
-          "name": "华为智慧屏 V5 Max",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "110",
-          "alias": null
-        },
-        {
-          "model": "HD75ARKA",
-          "name": "华为智慧屏 V5 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD85ARKA",
-          "name": "华为智慧屏 V5 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD98ARKA",
-          "name": "华为智慧屏 V5 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "98",
-          "alias": null
-        },
-        {
-          "model": "HD75ARIC",
-          "name": "华为智慧屏 V6",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "HD85ARIC",
-          "name": "华为智慧屏 V6",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "HD98ARIC",
-          "name": "华为智慧屏 V6",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "98",
-          "alias": null
-        },
-        {
-          "model": "PLAT-760",
-          "name": "华为智慧屏 X 系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": "Plato"
         },
         {
           "model": "ART-AL00m",
@@ -18775,24 +16714,6 @@
           "type": "pad",
           "versionName": "10.1 英寸 Wi-Fi 版",
           "alias": "Agassi3"
-        },
-        {
-          "model": "DRA-L10",
-          "name": "华为超新星手表 X1",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "DRP-L10",
-          "name": "华为超新星手表 X1 Pro",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
         },
         {
           "model": "HUAWEI C199s",
@@ -30742,30 +28663,12 @@
           "alias": null
         },
         {
-          "model": "L55M5-AI",
-          "name": "Mi TV 4",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "LED Smart TV 4 55",
-          "alias": null
-        },
-        {
           "model": "L55M5-AN",
           "name": "Mi TV 4",
           "device": "",
           "code": null,
           "type": "tv",
           "versionName": "LED Smart TV 4 Pro 55",
-          "alias": null
-        },
-        {
-          "model": "L32M5-AI",
-          "name": "Mi TV 4A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "LED Smart TV 4A 32",
           "alias": null
         },
         {
@@ -30868,15 +28771,6 @@
           "alias": null
         },
         {
-          "model": "L32M6-INC",
-          "name": "Mi TV 4C",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "32",
-          "alias": null
-        },
-        {
           "model": "L43M6-INC",
           "name": "Mi TV 4C",
           "device": "",
@@ -30928,15 +28822,6 @@
           "code": null,
           "type": "tv",
           "versionName": "50",
-          "alias": null
-        },
-        {
-          "model": "L55M5-5ARU",
-          "name": "Mi TV 4S (Russia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
           "alias": null
         },
         {
@@ -31102,114 +28987,6 @@
           "alias": null
         },
         {
-          "model": "L43RB-APE",
-          "name": "REDMI 智能电视 A Pro 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 2025 节能版 (二级能效)",
-          "alias": null
-        },
-        {
-          "model": "L50RB-APE",
-          "name": "REDMI 智能电视 A Pro 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 2025 节能版 (二级能效)",
-          "alias": null
-        },
-        {
-          "model": "L55RB-APE",
-          "name": "REDMI 智能电视 A Pro 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 2025 节能版 (二级能效)",
-          "alias": null
-        },
-        {
-          "model": "L65RB-APE",
-          "name": "REDMI 智能电视 A Pro 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 2025 节能版 (二级能效)",
-          "alias": null
-        },
-        {
-          "model": "L75RB-APE",
-          "name": "REDMI 智能电视 A Pro 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 2025 节能版 (一级能效)",
-          "alias": null
-        },
-        {
-          "model": "L32RA-RAE",
-          "name": "REDMI 电视 A 2025",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "32 2025 节能版 (一级能效)",
-          "alias": "O39"
-        },
-        {
-          "model": "L43RA-RAE",
-          "name": "REDMI 电视 A 2025",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "43 2025 节能版 (一级能效)",
-          "alias": "O39"
-        },
-        {
-          "model": "L50RB-RAD",
-          "name": "REDMI 电视 A 2025",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "50 一级能效版",
-          "alias": "O39"
-        },
-        {
-          "model": "L50RB-RAE",
-          "name": "REDMI 电视 A 2025",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "50 2025 节能版 (二级能效)",
-          "alias": "O39"
-        },
-        {
-          "model": "L55RB-RAE",
-          "name": "REDMI 电视 A 2025",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "55 2025 节能版 (一级能效)",
-          "alias": "O39"
-        },
-        {
-          "model": "L65RB-RAE",
-          "name": "REDMI 电视 A 2025",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "65 2025 节能版 (一级能效)",
-          "alias": "O39"
-        },
-        {
-          "model": "L70RB-RAE",
-          "name": "REDMI 电视 A 2025",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "70 2025 节能版 (一级能效)",
-          "alias": "O39"
-        },
-        {
           "model": "L75MA-RAE",
           "name": "REDMI 电视 A 2025",
           "device": "O39",
@@ -31217,222 +28994,6 @@
           "type": "tv",
           "versionName": "75 2025 节能版 (一级能效)",
           "alias": "O39"
-        },
-        {
-          "model": "L43RC-AP",
-          "name": "REDMI 电视 A Pro 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 2026",
-          "alias": null
-        },
-        {
-          "model": "L50RC-AP",
-          "name": "REDMI 电视 A Pro 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 2026",
-          "alias": null
-        },
-        {
-          "model": "L55RC-AP",
-          "name": "REDMI 电视 A Pro 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 2026",
-          "alias": null
-        },
-        {
-          "model": "L65RC-AP",
-          "name": "REDMI 电视 A Pro 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 2026",
-          "alias": null
-        },
-        {
-          "model": "L70RB-APD",
-          "name": "REDMI 电视 A Pro 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "70 2026",
-          "alias": null
-        },
-        {
-          "model": "L75RC-AP",
-          "name": "REDMI 电视 A Pro 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 2026",
-          "alias": null
-        },
-        {
-          "model": "L100RC-AP",
-          "name": "REDMI 电视 MAX 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "100 2026",
-          "alias": null
-        },
-        {
-          "model": "L100RC-MAXE",
-          "name": "REDMI 电视 MAX 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "100 一级能效版",
-          "alias": null
-        },
-        {
-          "model": "L85RC-AP",
-          "name": "REDMI 电视 MAX 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85 2026",
-          "alias": null
-        },
-        {
-          "model": "L85RC-MAXE",
-          "name": "REDMI 电视 MAX 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85 一级能效版",
-          "alias": null
-        },
-        {
-          "model": "L55RC-RX",
-          "name": "REDMI 电视 X 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 2026",
-          "alias": null
-        },
-        {
-          "model": "L65RC-RX",
-          "name": "REDMI 电视 X 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 2026",
-          "alias": null
-        },
-        {
-          "model": "L75RC-RX",
-          "name": "REDMI 电视 X 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 2026",
-          "alias": null
-        },
-        {
-          "model": "L85RC-RX",
-          "name": "REDMI 电视 X 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85 2026",
-          "alias": null
-        },
-        {
-          "model": "L98RC-RX",
-          "name": "REDMI 电视 X 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "98 2026",
-          "alias": null
-        },
-        {
-          "model": "L55R9-XT",
-          "name": "Redmi AI 智能电视 X",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "L65R9-XT",
-          "name": "Redmi AI 智能电视 X",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "L75R9-XT",
-          "name": "Redmi AI 智能电视 X",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "L55MA-XT",
-          "name": "Redmi AI 智能电视 X 2024",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 2024",
-          "alias": null
-        },
-        {
-          "model": "L65MA-XT",
-          "name": "Redmi AI 智能电视 X 2024",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 2024",
-          "alias": null
-        },
-        {
-          "model": "L75MA-XT",
-          "name": "Redmi AI 智能电视 X 2024",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 2024",
-          "alias": null
-        },
-        {
-          "model": "L55RB-XT",
-          "name": "Redmi AI 智能电视 X 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 2025",
-          "alias": null
-        },
-        {
-          "model": "L65RB-XT",
-          "name": "Redmi AI 智能电视 X 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 2025",
-          "alias": null
-        },
-        {
-          "model": "L75RB-XT",
-          "name": "Redmi AI 智能电视 X 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 2025",
-          "alias": null
         },
         {
           "model": "L32MA-FVIN",
@@ -31498,24 +29059,6 @@
           "alias": null
         },
         {
-          "model": "L43M6-RA",
-          "name": "Redmi Smart TV",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43",
-          "alias": null
-        },
-        {
-          "model": "L43M7-RA",
-          "name": "Redmi Smart TV",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43",
-          "alias": null
-        },
-        {
           "model": "L43R7-7AIN",
           "name": "Redmi Smart TV",
           "device": "",
@@ -31552,60 +29095,6 @@
           "alias": null
         },
         {
-          "model": "L32R6-A",
-          "name": "Redmi 智能电视 A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "32 (2020)",
-          "alias": null
-        },
-        {
-          "model": "L40M5-RA",
-          "name": "Redmi 智能电视 A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "红米电视 40 英寸 R40A",
-          "alias": null
-        },
-        {
-          "model": "L42R7-RA",
-          "name": "Redmi 智能电视 A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "42 英寸",
-          "alias": null
-        },
-        {
-          "model": "L43R6-A",
-          "name": "Redmi 智能电视 A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 (2020)",
-          "alias": null
-        },
-        {
-          "model": "L50R6-A",
-          "name": "Redmi 智能电视 A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 (2020)",
-          "alias": null
-        },
-        {
-          "model": "L55R6-A",
-          "name": "Redmi 智能电视 A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 (2020)",
-          "alias": null
-        },
-        {
           "model": "L65R6-A",
           "name": "Redmi 智能电视 A",
           "device": "",
@@ -31624,237 +29113,12 @@
           "alias": null
         },
         {
-          "model": "L32R8-A",
-          "name": "Redmi 智能电视 A 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "32 2022",
-          "alias": null
-        },
-        {
-          "model": "L43R8-A",
-          "name": "Redmi 智能电视 A 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 2022",
-          "alias": null
-        },
-        {
-          "model": "L50R8-A",
-          "name": "Redmi 智能电视 A 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 2022",
-          "alias": null
-        },
-        {
-          "model": "L55R8-A",
-          "name": "Redmi 智能电视 A 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 2022",
-          "alias": null
-        },
-        {
-          "model": "L58R8-A",
-          "name": "Redmi 智能电视 A 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "58 2022",
-          "alias": null
-        },
-        {
-          "model": "L65R8-A",
-          "name": "Redmi 智能电视 A 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 2022",
-          "alias": null
-        },
-        {
-          "model": "L70R8-A",
-          "name": "Redmi 智能电视 A 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "70 2022",
-          "alias": null
-        },
-        {
-          "model": "L75R8-A",
-          "name": "Redmi 智能电视 A 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 2022",
-          "alias": null
-        },
-        {
-          "model": "L32RA-RA",
-          "name": "Redmi 智能电视 A 2024",
-          "device": "N39",
-          "code": "N39",
-          "type": "tv",
-          "versionName": "32 2024",
-          "alias": "N39"
-        },
-        {
-          "model": "L43RA-RA",
-          "name": "Redmi 智能电视 A 2024",
-          "device": "N39",
-          "code": "N39",
-          "type": "tv",
-          "versionName": "43 2024",
-          "alias": "N39"
-        },
-        {
-          "model": "L50RA-RA",
-          "name": "Redmi 智能电视 A 2024",
-          "device": "N39",
-          "code": "N39",
-          "type": "tv",
-          "versionName": "50 2024",
-          "alias": "N39"
-        },
-        {
-          "model": "L55RA-RA",
-          "name": "Redmi 智能电视 A 2024",
-          "device": "N39",
-          "code": "N39",
-          "type": "tv",
-          "versionName": "55 2024",
-          "alias": "N39"
-        },
-        {
-          "model": "L65RA-RA",
-          "name": "Redmi 智能电视 A 2024",
-          "device": "N39",
-          "code": "N39",
-          "type": "tv",
-          "versionName": "65 2024",
-          "alias": "N39"
-        },
-        {
-          "model": "L70RA-RA",
-          "name": "Redmi 智能电视 A 2024",
-          "device": "N39",
-          "code": "N39",
-          "type": "tv",
-          "versionName": "70 2024",
-          "alias": "N39"
-        },
-        {
-          "model": "L75MA-RA",
-          "name": "Redmi 智能电视 A 2024",
-          "device": "N39",
-          "code": "N39",
-          "type": "tv",
-          "versionName": "75 2024",
-          "alias": "N39"
-        },
-        {
-          "model": "L50RB-RA",
-          "name": "Redmi 智能电视 A 2025",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "50 2025",
-          "alias": "O39"
-        },
-        {
-          "model": "L55RB-RA",
-          "name": "Redmi 智能电视 A 2025",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "55 2025",
-          "alias": "O39"
-        },
-        {
-          "model": "L65RB-RA",
-          "name": "Redmi 智能电视 A 2025",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "65 2025",
-          "alias": "O39"
-        },
-        {
-          "model": "L70RB-RA",
-          "name": "Redmi 智能电视 A 2025",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "70 2025",
-          "alias": "O39"
-        },
-        {
-          "model": "L43RB-AP",
-          "name": "Redmi 智能电视 A Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43",
-          "alias": null
-        },
-        {
-          "model": "L50RB-AP",
-          "name": "Redmi 智能电视 A Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 节能版 (二级能效)",
-          "alias": null
-        },
-        {
-          "model": "L55RB-AP",
-          "name": "Redmi 智能电视 A Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 节能版 (二级能效)",
-          "alias": null
-        },
-        {
-          "model": "L65RB-AP",
-          "name": "Redmi 智能电视 A Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 节能版 (二级能效)",
-          "alias": null
-        },
-        {
-          "model": "L70RB-AP",
-          "name": "Redmi 智能电视 A Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "70 节能版 (二级能效)",
-          "alias": null
-        },
-        {
           "model": "L75RB-AP",
           "name": "Redmi 智能电视 A Pro",
           "device": "",
           "code": null,
           "type": "tv",
           "versionName": "75 节能版 (一级能效)",
-          "alias": null
-        },
-        {
-          "model": "L100R8-MAX",
-          "name": "Redmi 智能电视 MAX",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "100 英寸",
           "alias": null
         },
         {
@@ -31867,150 +29131,6 @@
           "alias": null
         },
         {
-          "model": "L90R9-MAX",
-          "name": "Redmi 智能电视 MAX",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "90 英寸",
-          "alias": null
-        },
-        {
-          "model": "L98M6-RK",
-          "name": "Redmi 智能电视 MAX",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "98 英寸",
-          "alias": null
-        },
-        {
-          "model": "L100RA-MAX",
-          "name": "Redmi 智能电视 MAX 2025",
-          "device": "N36",
-          "code": "N36",
-          "type": "tv",
-          "versionName": "100 2025",
-          "alias": "N36"
-        },
-        {
-          "model": "L100RA-MAXE",
-          "name": "Redmi 智能电视 MAX 2025",
-          "device": "N36",
-          "code": "N36",
-          "type": "tv",
-          "versionName": "电视 MAX 100 2025 节能版 (一级能效)",
-          "alias": "N36"
-        },
-        {
-          "model": "L85RB-MAX",
-          "name": "Redmi 智能电视 MAX 2025",
-          "device": "N36",
-          "code": "N36",
-          "type": "tv",
-          "versionName": "85 2025",
-          "alias": "N36"
-        },
-        {
-          "model": "L85RB-MAXE",
-          "name": "Redmi 智能电视 MAX 2025",
-          "device": "N36",
-          "code": "N36",
-          "type": "tv",
-          "versionName": "电视 MAX 85 2025 节能版 (一级能效)",
-          "alias": "N36"
-        },
-        {
-          "model": "L50M5-RK",
-          "name": "Redmi 智能电视 X",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 (2020)",
-          "alias": null
-        },
-        {
-          "model": "L55M5-RK",
-          "name": "Redmi 智能电视 X",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 (2020)",
-          "alias": null
-        },
-        {
-          "model": "L65M5-RK",
-          "name": "Redmi 智能电视 X",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 (2020)",
-          "alias": null
-        },
-        {
-          "model": "L50R8-X",
-          "name": "Redmi 智能电视 X 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 2022",
-          "alias": null
-        },
-        {
-          "model": "L55R8-X",
-          "name": "Redmi 智能电视 X 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 2022",
-          "alias": null
-        },
-        {
-          "model": "L65R8-X",
-          "name": "Redmi 智能电视 X 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 2022",
-          "alias": null
-        },
-        {
-          "model": "L75R8-X",
-          "name": "Redmi 智能电视 X 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 2022",
-          "alias": null
-        },
-        {
-          "model": "L85RA-RX",
-          "name": "Redmi 智能电视 X 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "L86R9-X",
-          "name": "Redmi 智能电视 X 2022",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "86",
-          "alias": null
-        },
-        {
-          "model": "L55RB-RX",
-          "name": "Redmi 智能电视 X 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 2025",
-          "alias": null
-        },
-        {
           "model": "L65RB-RX",
           "name": "Redmi 智能电视 X 2025",
           "device": "",
@@ -32020,102 +29140,12 @@
           "alias": null
         },
         {
-          "model": "L75RB-RX",
-          "name": "Redmi 智能电视 X 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 2025",
-          "alias": null
-        },
-        {
-          "model": "L85RB-RX",
-          "name": "Redmi 智能电视 X 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85 2025",
-          "alias": null
-        },
-        {
-          "model": "L65R9-XP",
-          "name": "Redmi 智能电视 X Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "L75R9-XP",
-          "name": "Redmi 智能电视 X Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "L55RA-XT",
-          "name": "Redmi 智能电视 XT",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55T",
-          "alias": null
-        },
-        {
-          "model": "L65RA-XT",
-          "name": "Redmi 智能电视 XT",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65T",
-          "alias": null
-        },
-        {
-          "model": "L75RA-XT",
-          "name": "Redmi 智能电视 XT",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75T",
-          "alias": null
-        },
-        {
-          "model": "L55RB-RXE",
-          "name": "Redmi 电视 X 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 2025 节能版 (二级能效)",
-          "alias": null
-        },
-        {
-          "model": "L65RB-RXE",
-          "name": "Redmi 电视 X 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 2025 节能版 (二级能效)",
-          "alias": null
-        },
-        {
           "model": "L75RB-RXE",
           "name": "Redmi 电视 X 2025",
           "device": "",
           "code": null,
           "type": "tv",
           "versionName": "75 2025 节能版 (一级能效)",
-          "alias": null
-        },
-        {
-          "model": "L85RB-RXE",
-          "name": "Redmi 电视 X 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85 2025 节能版 (一级能效)",
           "alias": null
         },
         {
@@ -32515,42 +29545,6 @@
           "alias": null
         },
         {
-          "model": "L32MB-AEA",
-          "name": "Xiaomi TV A (East Asia)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "32 2026",
-          "alias": "O39"
-        },
-        {
-          "model": "L43MA-AFTWN",
-          "name": "Xiaomi TV A (East Asia)",
-          "device": "N39",
-          "code": "N39",
-          "type": "tv",
-          "versionName": "43 FHD 2025",
-          "alias": "N39"
-        },
-        {
-          "model": "L43MB-AFEA",
-          "name": "Xiaomi TV A (East Asia)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "43 FHD 2026",
-          "alias": "O39"
-        },
-        {
-          "model": "L50MB-AEA",
-          "name": "Xiaomi TV A (East Asia)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "50 2026",
-          "alias": "O39"
-        },
-        {
           "model": "L55MA-ATWN",
           "name": "Xiaomi TV A (East Asia)",
           "device": "N39",
@@ -32560,48 +29554,12 @@
           "alias": "N39"
         },
         {
-          "model": "L55MB-AEA",
-          "name": "Xiaomi TV A (East Asia)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "55 2026",
-          "alias": "O39"
-        },
-        {
-          "model": "L65MA-ATWN",
-          "name": "Xiaomi TV A (East Asia)",
-          "device": "N39",
-          "code": "N39",
-          "type": "tv",
-          "versionName": "65 2025",
-          "alias": "N39"
-        },
-        {
-          "model": "L65MB-AEA",
-          "name": "Xiaomi TV A (East Asia)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "65 2026",
-          "alias": "O39"
-        },
-        {
           "model": "L32M8-P2EU",
           "name": "Xiaomi TV A (Europe)",
           "device": "",
           "code": null,
           "type": "tv",
           "versionName": "32",
-          "alias": null
-        },
-        {
-          "model": "L43M8-P2EU",
-          "name": "Xiaomi TV A (Europe)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 FHD",
           "alias": null
         },
         {
@@ -32614,15 +29572,6 @@
           "alias": "N39"
         },
         {
-          "model": "L50M8-P2EU",
-          "name": "Xiaomi TV A (Europe)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50",
-          "alias": null
-        },
-        {
           "model": "L50MA-AEU",
           "name": "Xiaomi TV A (Europe)",
           "device": "N39",
@@ -32630,15 +29579,6 @@
           "type": "tv",
           "versionName": "50 2025",
           "alias": "N39"
-        },
-        {
-          "model": "L55M8-P2EU",
-          "name": "Xiaomi TV A (Europe)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
         },
         {
           "model": "L55MA-AEU",
@@ -32668,24 +29608,6 @@
           "alias": null
         },
         {
-          "model": "L32MB-AID",
-          "name": "Xiaomi TV A (Indonesia)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "32 2026",
-          "alias": "O39"
-        },
-        {
-          "model": "L43M8-P2ID",
-          "name": "Xiaomi TV A (Indonesia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 FHD",
-          "alias": null
-        },
-        {
           "model": "L43MA-AFID",
           "name": "Xiaomi TV A (Indonesia)",
           "device": "N39",
@@ -32704,30 +29626,12 @@
           "alias": "O39"
         },
         {
-          "model": "L55M8-P2ID",
-          "name": "Xiaomi TV A (Indonesia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
           "model": "L55MA-AID",
           "name": "Xiaomi TV A (Indonesia)",
           "device": "N39",
           "code": "N39",
           "type": "tv",
           "versionName": "55 2025",
-          "alias": "N39"
-        },
-        {
-          "model": "L43MA-APH",
-          "name": "Xiaomi TV A (Latin America)",
-          "device": "N39",
-          "code": "N39",
-          "type": "tv",
-          "versionName": "43 UHD 2025",
           "alias": "N39"
         },
         {
@@ -32756,42 +29660,6 @@
           "type": "tv",
           "versionName": "65 2025",
           "alias": "N39"
-        },
-        {
-          "model": "L32MB-AMX",
-          "name": "Xiaomi TV A (Mexico)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "32 2026",
-          "alias": "O39"
-        },
-        {
-          "model": "L43MB-AFMX",
-          "name": "Xiaomi TV A (Mexico)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "43 FHD 2026",
-          "alias": "O39"
-        },
-        {
-          "model": "L55MB-AMX",
-          "name": "Xiaomi TV A (Mexico)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "55 2026",
-          "alias": "O39"
-        },
-        {
-          "model": "L65MB-AMX",
-          "name": "Xiaomi TV A (Mexico)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "65 2026",
-          "alias": "O39"
         },
         {
           "model": "L32MB-APH",
@@ -32911,15 +29779,6 @@
           "alias": "O39"
         },
         {
-          "model": "L50MB-AORU",
-          "name": "Xiaomi TV A (Russia/Belarus/Kazakhstan)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "50 2026",
-          "alias": "O39"
-        },
-        {
           "model": "L50MB-ARU",
           "name": "Xiaomi TV A (Russia/Belarus/Kazakhstan)",
           "device": "O39",
@@ -32938,15 +29797,6 @@
           "alias": "O39"
         },
         {
-          "model": "L65MB-AORU",
-          "name": "Xiaomi TV A (Russia/Belarus/Kazakhstan)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "65 2026",
-          "alias": "O39"
-        },
-        {
           "model": "L65MB-ARU",
           "name": "Xiaomi TV A (Russia/Belarus/Kazakhstan)",
           "device": "O39",
@@ -32954,15 +29804,6 @@
           "type": "tv",
           "versionName": "65 2026",
           "alias": "O39"
-        },
-        {
-          "model": "L50MA-AKR",
-          "name": "Xiaomi TV A (South Korea)",
-          "device": "N39",
-          "code": "N39",
-          "type": "tv",
-          "versionName": "50 2025",
-          "alias": "N39"
         },
         {
           "model": "L32M8-P2SEA",
@@ -32983,30 +29824,12 @@
           "alias": "O39"
         },
         {
-          "model": "L43M8-P2SEA",
-          "name": "Xiaomi TV A (Southeast Asia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 FHD",
-          "alias": null
-        },
-        {
           "model": "L43MA-AFSEA",
           "name": "Xiaomi TV A (Southeast Asia)",
           "device": "N39",
           "code": "N39",
           "type": "tv",
           "versionName": "43 FHD 2025",
-          "alias": "N39"
-        },
-        {
-          "model": "L43MA-ASEA",
-          "name": "Xiaomi TV A (Southeast Asia)",
-          "device": "N39",
-          "code": "N39",
-          "type": "tv",
-          "versionName": "43 UHD 2025",
           "alias": "N39"
         },
         {
@@ -33064,48 +29887,12 @@
           "alias": "O39"
         },
         {
-          "model": "L55MB-ATR",
-          "name": "Xiaomi TV A (Turkey)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "55 2026",
-          "alias": "O39"
-        },
-        {
-          "model": "L65MB-ATR",
-          "name": "Xiaomi TV A (Turkey)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "65 2026",
-          "alias": "O39"
-        },
-        {
-          "model": "L32MB-AME",
-          "name": "Xiaomi TV A (Ukraine/Middle East)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "32 2026",
-          "alias": "O39"
-        },
-        {
           "model": "L43MA-AFME",
           "name": "Xiaomi TV A (Ukraine/Middle East)",
           "device": "N39",
           "code": "N39",
           "type": "tv",
           "versionName": "43 FHD 2025",
-          "alias": "N39"
-        },
-        {
-          "model": "L43MA-AME",
-          "name": "Xiaomi TV A (Ukraine/Middle East)",
-          "device": "N39",
-          "code": "N39",
-          "type": "tv",
-          "versionName": "43 UHD 2025",
           "alias": "N39"
         },
         {
@@ -33181,24 +29968,6 @@
           "alias": null
         },
         {
-          "model": "L32MB-APEA",
-          "name": "Xiaomi TV A Pro (East Asia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "32 2026",
-          "alias": null
-        },
-        {
-          "model": "L43M8-A2TWN",
-          "name": "Xiaomi TV A Pro (East Asia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43",
-          "alias": null
-        },
-        {
           "model": "L43MA-STWN",
           "name": "Xiaomi TV A Pro (East Asia)",
           "device": "",
@@ -33208,57 +29977,12 @@
           "alias": null
         },
         {
-          "model": "L43MB-APTWN",
-          "name": "Xiaomi TV A Pro (East Asia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 2026",
-          "alias": null
-        },
-        {
-          "model": "L50MB-APTWN",
-          "name": "Xiaomi TV A Pro (East Asia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 2026",
-          "alias": null
-        },
-        {
-          "model": "L55M8-A2TWN",
-          "name": "Xiaomi TV A Pro (East Asia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
           "model": "L55MA-STWN",
           "name": "Xiaomi TV A Pro (East Asia)",
           "device": "",
           "code": null,
           "type": "tv",
           "versionName": "55 2025",
-          "alias": null
-        },
-        {
-          "model": "L55MB-APTWN",
-          "name": "Xiaomi TV A Pro (East Asia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 2026",
-          "alias": null
-        },
-        {
-          "model": "L65M8-A2TWN",
-          "name": "Xiaomi TV A Pro (East Asia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
           "alias": null
         },
         {
@@ -33277,24 +30001,6 @@
           "code": null,
           "type": "tv",
           "versionName": "65 2026",
-          "alias": null
-        },
-        {
-          "model": "L75MA-STWN",
-          "name": "Xiaomi TV A Pro (East Asia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 2025",
-          "alias": null
-        },
-        {
-          "model": "L75MB-APTWN",
-          "name": "Xiaomi TV A Pro (East Asia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 2026",
           "alias": null
         },
         {
@@ -33388,15 +30094,6 @@
           "alias": null
         },
         {
-          "model": "L65M8-A2EU",
-          "name": "Xiaomi TV A Pro (Europe)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
           "model": "L65MA-SEU",
           "name": "Xiaomi TV A Pro (Europe)",
           "device": "",
@@ -33442,15 +30139,6 @@
           "alias": null
         },
         {
-          "model": "L43M8-A2ID",
-          "name": "Xiaomi TV A Pro (Indonesia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43",
-          "alias": null
-        },
-        {
           "model": "L43MA-SID",
           "name": "Xiaomi TV A Pro (Indonesia)",
           "device": "",
@@ -33466,15 +30154,6 @@
           "code": null,
           "type": "tv",
           "versionName": "43 2026",
-          "alias": null
-        },
-        {
-          "model": "L50MB-APID",
-          "name": "Xiaomi TV A Pro (Indonesia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 2026",
           "alias": null
         },
         {
@@ -33541,42 +30220,6 @@
           "alias": null
         },
         {
-          "model": "L32M8A2T",
-          "name": "Xiaomi TV A Pro (Japan)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "32",
-          "alias": null
-        },
-        {
-          "model": "L43M8A2T",
-          "name": "Xiaomi TV A Pro (Japan)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43",
-          "alias": null
-        },
-        {
-          "model": "L55M8A2T",
-          "name": "Xiaomi TV A Pro (Japan)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "L65M8A2T",
-          "name": "Xiaomi TV A Pro (Japan)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
           "model": "L32M8-A2LA",
           "name": "Xiaomi TV A Pro (Latin America)",
           "device": "",
@@ -33622,24 +30265,6 @@
           "alias": null
         },
         {
-          "model": "L43MB-APMX",
-          "name": "Xiaomi TV A Pro (Mexico)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 2026",
-          "alias": null
-        },
-        {
-          "model": "L50MB-APMX",
-          "name": "Xiaomi TV A Pro (Mexico)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 2026",
-          "alias": null
-        },
-        {
           "model": "L55MB-APMX",
           "name": "Xiaomi TV A Pro (Mexico)",
           "device": "",
@@ -33658,24 +30283,6 @@
           "alias": null
         },
         {
-          "model": "L75MB-APMX",
-          "name": "Xiaomi TV A Pro (Mexico)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 2026",
-          "alias": null
-        },
-        {
-          "model": "L32MB-APPH",
-          "name": "Xiaomi TV A Pro (Philippines/Chile/Peru)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "32 2026",
-          "alias": null
-        },
-        {
           "model": "L43MA-SPH",
           "name": "Xiaomi TV A Pro (Philippines/Chile/Peru)",
           "device": "",
@@ -33691,15 +30298,6 @@
           "code": null,
           "type": "tv",
           "versionName": "43 2026",
-          "alias": null
-        },
-        {
-          "model": "L50MB-APPH",
-          "name": "Xiaomi TV A Pro (Philippines/Chile/Peru)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 2026",
           "alias": null
         },
         {
@@ -33736,15 +30334,6 @@
           "code": null,
           "type": "tv",
           "versionName": "65 2026",
-          "alias": null
-        },
-        {
-          "model": "L75MA-SPH",
-          "name": "Xiaomi TV A Pro (Philippines/Chile/Peru)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 2025",
           "alias": null
         },
         {
@@ -33847,33 +30436,6 @@
           "alias": null
         },
         {
-          "model": "L50M8-A2KR",
-          "name": "Xiaomi TV A Pro (South Korea)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50",
-          "alias": null
-        },
-        {
-          "model": "L55M8-A2KR",
-          "name": "Xiaomi TV A Pro (South Korea)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "L65M8-A2KR",
-          "name": "Xiaomi TV A Pro (South Korea)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
           "model": "L32MB-APSEA",
           "name": "Xiaomi TV A Pro (Southeast Asia)",
           "device": "",
@@ -33910,15 +30472,6 @@
           "alias": null
         },
         {
-          "model": "L50MB-APSEA",
-          "name": "Xiaomi TV A Pro (Southeast Asia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 2026",
-          "alias": null
-        },
-        {
           "model": "L55M8-A2SEA",
           "name": "Xiaomi TV A Pro (Southeast Asia)",
           "device": "",
@@ -33934,24 +30487,6 @@
           "code": null,
           "type": "tv",
           "versionName": "55 2025",
-          "alias": null
-        },
-        {
-          "model": "L55MB-APSEA",
-          "name": "Xiaomi TV A Pro (Southeast Asia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 2026",
-          "alias": null
-        },
-        {
-          "model": "L65M8-A2SEA",
-          "name": "Xiaomi TV A Pro (Southeast Asia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
           "alias": null
         },
         {
@@ -33979,24 +30514,6 @@
           "code": null,
           "type": "tv",
           "versionName": "75 2026",
-          "alias": null
-        },
-        {
-          "model": "L43MB-APTR",
-          "name": "Xiaomi TV A Pro (Turkey)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 2026",
-          "alias": null
-        },
-        {
-          "model": "L50MB-APTR",
-          "name": "Xiaomi TV A Pro (Turkey)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 2026",
           "alias": null
         },
         {
@@ -34171,15 +30688,6 @@
           "alias": null
         },
         {
-          "model": "L55M7-EAUKR",
-          "name": "Xiaomi TV A2 (Bangladesh)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
           "model": "L32M7-EAEU",
           "name": "Xiaomi TV A2 (Europe)",
           "device": "",
@@ -34216,30 +30724,12 @@
           "alias": null
         },
         {
-          "model": "L58M7-EAEU",
-          "name": "Xiaomi TV A2 (Europe)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "58",
-          "alias": null
-        },
-        {
           "model": "L32M7-EAID",
           "name": "Xiaomi TV A2 (Indonesia)",
           "device": "",
           "code": null,
           "type": "tv",
           "versionName": "32",
-          "alias": null
-        },
-        {
-          "model": "L43M7-EAID",
-          "name": "Xiaomi TV A2 (Indonesia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 UHD",
           "alias": null
         },
         {
@@ -34306,15 +30796,6 @@
           "alias": null
         },
         {
-          "model": "L43M7-ESEA",
-          "name": "Xiaomi TV A2 (Southeast Asia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 FHD",
-          "alias": null
-        },
-        {
           "model": "L58M7-EASEA",
           "name": "Xiaomi TV A2 (Southeast Asia)",
           "device": "",
@@ -34342,15 +30823,6 @@
           "alias": null
         },
         {
-          "model": "L43M7-ETH",
-          "name": "Xiaomi TV A2 (Vietnam)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 FHD",
-          "alias": null
-        },
-        {
           "model": "MDZ-28-AA",
           "name": "Xiaomi TV Box",
           "device": "",
@@ -34367,15 +30839,6 @@
           "type": "tv",
           "versionName": "S (3rd Gen)",
           "alias": null
-        },
-        {
-          "model": "L32MB-FAEU",
-          "name": "Xiaomi TV F (Europe)",
-          "device": "O39",
-          "code": "O39",
-          "type": "tv",
-          "versionName": "32 2026",
-          "alias": "O39"
         },
         {
           "model": "L43MB-FAEU",
@@ -34423,39 +30886,12 @@
           "alias": null
         },
         {
-          "model": "L43MB-FPEU",
-          "name": "Xiaomi TV F Pro (Europe)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 2026",
-          "alias": null
-        },
-        {
-          "model": "L50MB-FPEU",
-          "name": "Xiaomi TV F Pro (Europe)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 2026",
-          "alias": null
-        },
-        {
           "model": "L55MB-FPEU",
           "name": "Xiaomi TV F Pro (Europe)",
           "device": "",
           "code": null,
           "type": "tv",
           "versionName": "55 2026",
-          "alias": null
-        },
-        {
-          "model": "L65MB-FPEU",
-          "name": "Xiaomi TV F Pro (Europe)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 2026",
           "alias": null
         },
         {
@@ -34468,15 +30904,6 @@
           "alias": null
         },
         {
-          "model": "L100MA-MAXEA",
-          "name": "Xiaomi TV Max (East Asia)",
-          "device": "N36",
-          "code": "N36",
-          "type": "tv",
-          "versionName": "100",
-          "alias": "N36"
-        },
-        {
           "model": "L85MA-MAXEA",
           "name": "Xiaomi TV Max (East Asia)",
           "device": "N36",
@@ -34484,15 +30911,6 @@
           "type": "tv",
           "versionName": "85",
           "alias": "N36"
-        },
-        {
-          "model": "L86M7-ESTWN",
-          "name": "Xiaomi TV Max (East Asia)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "86",
-          "alias": null
         },
         {
           "model": "L100MA-MAXEU",
@@ -34540,15 +30958,6 @@
           "alias": null
         },
         {
-          "model": "L100MA-MAXME",
-          "name": "Xiaomi TV Max (Ukraine/Middle East)",
-          "device": "N36",
-          "code": "N36",
-          "type": "tv",
-          "versionName": "100",
-          "alias": "N36"
-        },
-        {
           "model": "L85MA-MAXME",
           "name": "Xiaomi TV Max (Ukraine/Middle East)",
           "device": "N36",
@@ -34578,33 +30987,6 @@
         {
           "model": "L55M7-7AEU",
           "name": "Xiaomi TV P1E (Europe)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "L55M6-ESG",
-          "name": "Xiaomi TV Q1E",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "L50M7-Q2EU",
-          "name": "Xiaomi TV Q2 (Europe)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50",
-          "alias": null
-        },
-        {
-          "model": "L55M7-Q2EU",
-          "name": "Xiaomi TV Q2 (Europe)",
           "device": "",
           "code": null,
           "type": "tv",
@@ -34675,15 +31057,6 @@
           "alias": "P32"
         },
         {
-          "model": "L55MC-SAU",
-          "name": "Xiaomi TV S Mini LED (Australia/New Zealand)",
-          "device": "P32",
-          "code": "P32",
-          "type": "tv",
-          "versionName": "55 2026",
-          "alias": "P32"
-        },
-        {
           "model": "L65MC-SAU",
           "name": "Xiaomi TV S Mini LED (Australia/New Zealand)",
           "device": "P32",
@@ -34727,15 +31100,6 @@
           "type": "tv",
           "versionName": "55 2025",
           "alias": "N32"
-        },
-        {
-          "model": "L55MC-STWN",
-          "name": "Xiaomi TV S Mini LED (East Asia)",
-          "device": "P32",
-          "code": "P32",
-          "type": "tv",
-          "versionName": "55 2026",
-          "alias": "P32"
         },
         {
           "model": "L65MA-SPLEA",
@@ -34864,15 +31228,6 @@
           "alias": "P32"
         },
         {
-          "model": "L55MC-SHK",
-          "name": "Xiaomi TV S Mini LED (Hong Kong SAR)",
-          "device": "P32",
-          "code": "P32",
-          "type": "tv",
-          "versionName": "55 2026",
-          "alias": "P32"
-        },
-        {
           "model": "L65MC-SHK",
           "name": "Xiaomi TV S Mini LED (Hong Kong SAR)",
           "device": "P32",
@@ -34888,15 +31243,6 @@
           "code": "P32",
           "type": "tv",
           "versionName": "75 2026",
-          "alias": "P32"
-        },
-        {
-          "model": "L55MC-SJP",
-          "name": "Xiaomi TV S Mini LED (Japan tuner)",
-          "device": "P32",
-          "code": "P32",
-          "type": "tv",
-          "versionName": "55 2026",
           "alias": "P32"
         },
         {
@@ -34933,15 +31279,6 @@
           "code": "P32",
           "type": "tv",
           "versionName": "98 2026",
-          "alias": "P32"
-        },
-        {
-          "model": "L55MC-SMX",
-          "name": "Xiaomi TV S Mini LED (Mexico)",
-          "device": "P32",
-          "code": "P32",
-          "type": "tv",
-          "versionName": "55 2026",
           "alias": "P32"
         },
         {
@@ -35215,33 +31552,6 @@
           "alias": "P32"
         },
         {
-          "model": "L55MB-STWN",
-          "name": "Xiaomi TV S Pro Mini LED (East Asia)",
-          "device": "O32",
-          "code": "O32",
-          "type": "tv",
-          "versionName": "55 2026",
-          "alias": "O32"
-        },
-        {
-          "model": "L65MB-STWN",
-          "name": "Xiaomi TV S Pro Mini LED (East Asia)",
-          "device": "O32",
-          "code": "O32",
-          "type": "tv",
-          "versionName": "65 2026",
-          "alias": "O32"
-        },
-        {
-          "model": "L75MB-STWN",
-          "name": "Xiaomi TV S Pro Mini LED (East Asia)",
-          "device": "O32",
-          "code": "O32",
-          "type": "tv",
-          "versionName": "75 2026",
-          "alias": "O32"
-        },
-        {
           "model": "L55MB-SEU",
           "name": "Xiaomi TV S Pro Mini LED (Europe)",
           "device": "O32",
@@ -35262,60 +31572,6 @@
         {
           "model": "L75MB-SEU",
           "name": "Xiaomi TV S Pro Mini LED (Europe)",
-          "device": "O32",
-          "code": "O32",
-          "type": "tv",
-          "versionName": "75 2026",
-          "alias": "O32"
-        },
-        {
-          "model": "L55MB-SMX",
-          "name": "Xiaomi TV S Pro Mini LED (Mexico)",
-          "device": "O32",
-          "code": "O32",
-          "type": "tv",
-          "versionName": "55 2026",
-          "alias": "O32"
-        },
-        {
-          "model": "L65MB-SMX",
-          "name": "Xiaomi TV S Pro Mini LED (Mexico)",
-          "device": "O32",
-          "code": "O32",
-          "type": "tv",
-          "versionName": "65 2026",
-          "alias": "O32"
-        },
-        {
-          "model": "L75MB-SMX",
-          "name": "Xiaomi TV S Pro Mini LED (Mexico)",
-          "device": "O32",
-          "code": "O32",
-          "type": "tv",
-          "versionName": "75 2026",
-          "alias": "O32"
-        },
-        {
-          "model": "L55MB-SPH",
-          "name": "Xiaomi TV S Pro Mini LED (Philippines/Chile/Peru)",
-          "device": "O32",
-          "code": "O32",
-          "type": "tv",
-          "versionName": "55 2026",
-          "alias": "O32"
-        },
-        {
-          "model": "L65MB-SPH",
-          "name": "Xiaomi TV S Pro Mini LED (Philippines/Chile/Peru)",
-          "device": "O32",
-          "code": "O32",
-          "type": "tv",
-          "versionName": "65 2026",
-          "alias": "O32"
-        },
-        {
-          "model": "L75MB-SPH",
-          "name": "Xiaomi TV S Pro Mini LED (Philippines/Chile/Peru)",
           "device": "O32",
           "code": "O32",
           "type": "tv",
@@ -35423,191 +31679,11 @@
         },
         {
           "model": "MDZ-34-AA",
-          "name": "Xiaomi TV Stick",
+          "name": "Xiaomi TV Stick HD",
           "device": "",
           "code": null,
           "type": "tv",
-          "versionName": "4K (2nd Gen)",
-          "alias": null
-        },
-        {
-          "model": "L43M7-EATWN",
-          "name": "Xiaomi 智慧顯示器 A2 (Taiwan)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 型",
-          "alias": null
-        },
-        {
-          "model": "L55M7-EATWN",
-          "name": "Xiaomi 智慧顯示器 A2 (Taiwan)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 型",
-          "alias": null
-        },
-        {
-          "model": "L65M7-Q2TWN",
-          "name": "Xiaomi 智慧顯示器 Q2 (Taiwan)",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 型",
-          "alias": null
-        },
-        {
-          "model": "L32M5-EC",
-          "name": "小米全面屏电视",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "E32C",
-          "alias": null
-        },
-        {
-          "model": "L40M5-FA",
-          "name": "小米全面屏电视",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "E40A",
-          "alias": null
-        },
-        {
-          "model": "L43M5-EC",
-          "name": "小米全面屏电视",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "E43C",
-          "alias": null
-        },
-        {
-          "model": "L43M5-EK",
-          "name": "小米全面屏电视",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "E43K",
-          "alias": null
-        },
-        {
-          "model": "L43M5-EX",
-          "name": "小米全面屏电视",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "E43X",
-          "alias": null
-        },
-        {
-          "model": "L43M5-FA",
-          "name": "小米全面屏电视",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "E43A",
-          "alias": null
-        },
-        {
-          "model": "L55M5-EC",
-          "name": "小米全面屏电视",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "E55C",
-          "alias": null
-        },
-        {
-          "model": "L55M5-EX",
-          "name": "小米全面屏电视",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "E55X",
-          "alias": null
-        },
-        {
-          "model": "L65M5-EA",
-          "name": "小米全面屏电视",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "E65A",
-          "alias": null
-        },
-        {
-          "model": "L65M5-EC",
-          "name": "小米全面屏电视",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "E65C",
-          "alias": null
-        },
-        {
-          "model": "L32M6-ES",
-          "name": "小米全面屏电视 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "E32S",
-          "alias": null
-        },
-        {
-          "model": "L43M5-ES",
-          "name": "小米全面屏电视 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "E43S",
-          "alias": null
-        },
-        {
-          "model": "L55M5-ES",
-          "name": "小米全面屏电视 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "E55S",
-          "alias": null
-        },
-        {
-          "model": "L65M5-ES",
-          "name": "小米全面屏电视 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "E65S",
-          "alias": null
-        },
-        {
-          "model": "L75M5-ES",
-          "name": "小米全面屏电视 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "E75S",
-          "alias": null
-        },
-        {
-          "model": "L65M5-BH",
-          "name": "小米壁画电视",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸",
-          "alias": null
-        },
-        {
-          "model": "L75M5-BH",
-          "name": "小米壁画电视",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 英寸",
+          "versionName": "2nd Gen",
           "alias": null
         },
         {
@@ -35620,30 +31696,12 @@
           "alias": null
         },
         {
-          "model": "L55M8-SP",
-          "name": "小米电子水牌",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸",
-          "alias": null
-        },
-        {
           "model": "L47M1-AA",
           "name": "小米电视",
           "device": "",
           "code": null,
           "type": "tv",
           "versionName": "47 英寸",
-          "alias": null
-        },
-        {
-          "model": "L40M2-AA",
-          "name": "小米电视 2",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "40 英寸",
           "alias": null
         },
         {
@@ -35665,237 +31723,12 @@
           "alias": null
         },
         {
-          "model": "L48M3-AA",
-          "name": "小米电视 2S",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "48 英寸",
-          "alias": null
-        },
-        {
-          "model": "L48M3-AR",
-          "name": "小米电视 2S",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "48 英寸",
-          "alias": null
-        },
-        {
-          "model": "L55M4-AA",
-          "name": "小米电视 3",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸",
-          "alias": null
-        },
-        {
-          "model": "L55M4-AR",
-          "name": "小米电视 3",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸",
-          "alias": null
-        },
-        {
           "model": "L60M4-AA",
           "name": "小米电视 3",
           "device": "",
           "code": null,
           "type": "tv",
           "versionName": "60 英寸",
-          "alias": null
-        },
-        {
-          "model": "L60M4-AR",
-          "name": "小米电视 3",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "60 英寸",
-          "alias": null
-        },
-        {
-          "model": "L70M4-AA",
-          "name": "小米电视 3",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "70 英寸",
-          "alias": null
-        },
-        {
-          "model": "L43M3-AA",
-          "name": "小米电视 3s",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 英寸",
-          "alias": null
-        },
-        {
-          "model": "L43M3-AR",
-          "name": "小米电视 3s",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 英寸",
-          "alias": null
-        },
-        {
-          "model": "L48M3-AF",
-          "name": "小米电视 3s",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "48 英寸",
-          "alias": null
-        },
-        {
-          "model": "L55M5-AA",
-          "name": "小米电视 3s",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸",
-          "alias": null
-        },
-        {
-          "model": "L60M5-AA",
-          "name": "小米电视 3s",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "60 英寸",
-          "alias": null
-        },
-        {
-          "model": "L65M4-AQ",
-          "name": "小米电视 3s",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸 曲面",
-          "alias": null
-        },
-        {
-          "model": "L65M5-AA",
-          "name": "小米电视 3s",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸",
-          "alias": null
-        },
-        {
-          "model": "L49M5-AB",
-          "name": "小米电视 4",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "49 英寸",
-          "alias": null
-        },
-        {
-          "model": "L55M5-AB",
-          "name": "小米电视 4",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸",
-          "alias": null
-        },
-        {
-          "model": "L65M5-4",
-          "name": "小米电视 4",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸 全面屏旗舰版",
-          "alias": null
-        },
-        {
-          "model": "L65M5-AB",
-          "name": "小米电视 4",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸",
-          "alias": null
-        },
-        {
-          "model": "L75M5-AB",
-          "name": "小米电视 4",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 英寸",
-          "alias": null
-        },
-        {
-          "model": "L32M5-AZ",
-          "name": "小米电视 4A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "32 英寸",
-          "alias": null
-        },
-        {
-          "model": "L40M5-AD",
-          "name": "小米电视 4A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "40 英寸",
-          "alias": null
-        },
-        {
-          "model": "L43M5-5A",
-          "name": "小米电视 4A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 英寸 青春版 (2019)",
-          "alias": null
-        },
-        {
-          "model": "L43M5-AD",
-          "name": "小米电视 4A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 英寸 青春版 (2018)",
-          "alias": null
-        },
-        {
-          "model": "L43M5-AZ",
-          "name": "小米电视 4A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 英寸",
-          "alias": null
-        },
-        {
-          "model": "L49M5-AZ",
-          "name": "小米电视 4A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "49 英寸",
-          "alias": null
-        },
-        {
-          "model": "L50M5-5A",
-          "name": "小米电视 4A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 英寸 (2019)",
           "alias": null
         },
         {
@@ -35908,66 +31741,12 @@
           "alias": null
         },
         {
-          "model": "L55M5-5A",
-          "name": "小米电视 4A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸 (2019)",
-          "alias": null
-        },
-        {
-          "model": "L55M5-AD",
-          "name": "小米电视 4A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸 (2018)",
-          "alias": null
-        },
-        {
           "model": "L55M5-AZ",
           "name": "小米电视 4A",
           "device": "",
           "code": null,
           "type": "tv",
           "versionName": "55 英寸 (2017)",
-          "alias": null
-        },
-        {
-          "model": "L58M5-4A",
-          "name": "小米电视 4A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "58 英寸",
-          "alias": null
-        },
-        {
-          "model": "L60M5-4A",
-          "name": "小米电视 4A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "60 英寸",
-          "alias": null
-        },
-        {
-          "model": "L65M5-5A",
-          "name": "小米电视 4A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸 (2019)",
-          "alias": null
-        },
-        {
-          "model": "L65M5-AD",
-          "name": "小米电视 4A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸 (2018)",
           "alias": null
         },
         {
@@ -35980,15 +31759,6 @@
           "alias": null
         },
         {
-          "model": "L70M5-4A",
-          "name": "小米电视 4A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "70 英寸",
-          "alias": null
-        },
-        {
           "model": "L32M5-AD",
           "name": "小米电视 4C",
           "device": "",
@@ -35998,152 +31768,8 @@
           "alias": null
         },
         {
-          "model": "L40M5-4C",
-          "name": "小米电视 4C",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "40 英寸",
-          "alias": null
-        },
-        {
-          "model": "L43M5-AX",
-          "name": "小米电视 4C",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 英寸",
-          "alias": null
-        },
-        {
-          "model": "L65M5-4C",
-          "name": "小米电视 4C",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸",
-          "alias": null
-        },
-        {
-          "model": "L43M5-5S",
-          "name": "小米电视 4S",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 英寸 (2019)",
-          "alias": null
-        },
-        {
-          "model": "L43M5-AU",
-          "name": "小米电视 4S",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 英寸 (2018)",
-          "alias": null
-        },
-        {
-          "model": "L50M5-5S",
-          "name": "小米电视 4S",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 英寸 (2019)",
-          "alias": null
-        },
-        {
-          "model": "L55M5-5S",
-          "name": "小米电视 4S",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸 (2019)",
-          "alias": null
-        },
-        {
-          "model": "L55M5-AQ",
-          "name": "小米电视 4S",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸 曲面",
-          "alias": null
-        },
-        {
-          "model": "L58M5-4C",
-          "name": "小米电视 4S",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "58 英寸",
-          "alias": null
-        },
-        {
-          "model": "L65M5-5S",
-          "name": "小米电视 4S",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸 (2019)",
-          "alias": null
-        },
-        {
-          "model": "L70M5-4S",
-          "name": "小米电视 4S",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "70 英寸",
-          "alias": null
-        },
-        {
           "model": "L75M5-4S",
           "name": "小米电视 4S",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 英寸",
-          "alias": null
-        },
-        {
-          "model": "L43M5-4X",
-          "name": "小米电视 4X",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 英寸",
-          "alias": null
-        },
-        {
-          "model": "L65M5-4X",
-          "name": "小米电视 4X",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸",
-          "alias": null
-        },
-        {
-          "model": "L55M6-5",
-          "name": "小米电视 5",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸",
-          "alias": null
-        },
-        {
-          "model": "L65M6-5",
-          "name": "小米电视 5",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸",
-          "alias": null
-        },
-        {
-          "model": "L75M6-5",
-          "name": "小米电视 5",
           "device": "",
           "code": null,
           "type": "tv",
@@ -36169,138 +31795,12 @@
           "alias": null
         },
         {
-          "model": "L75M6-5P",
-          "name": "小米电视 5 Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 英寸",
-          "alias": null
-        },
-        {
-          "model": "L55M7-Z2",
-          "name": "小米电视 6 OLED",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸",
-          "alias": null
-        },
-        {
-          "model": "L65M7-Z2",
-          "name": "小米电视 6 OLED",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸",
-          "alias": null
-        },
-        {
-          "model": "L55M7-Z1",
-          "name": "小米电视 6 至尊版",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸",
-          "alias": null
-        },
-        {
           "model": "L65M7-Z1",
           "name": "小米电视 6 至尊版",
           "device": "",
           "code": null,
           "type": "tv",
           "versionName": "65 英寸",
-          "alias": null
-        },
-        {
-          "model": "L75M7-Z1",
-          "name": "小米电视 6 至尊版",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 英寸",
-          "alias": null
-        },
-        {
-          "model": "L32MA-A",
-          "name": "小米电视 A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "32",
-          "alias": null
-        },
-        {
-          "model": "L43MA-A",
-          "name": "小米电视 A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43",
-          "alias": null
-        },
-        {
-          "model": "L50MA-A",
-          "name": "小米电视 A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50",
-          "alias": null
-        },
-        {
-          "model": "L55MA-A",
-          "name": "小米电视 A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "L55MA-AC",
-          "name": "小米电视 A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 竞技版",
-          "alias": null
-        },
-        {
-          "model": "L65MA-A",
-          "name": "小米电视 A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "L65MA-AC",
-          "name": "小米电视 A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 竞技版",
-          "alias": null
-        },
-        {
-          "model": "L70MA-A",
-          "name": "小米电视 A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "70",
-          "alias": null
-        },
-        {
-          "model": "L75MA-A",
-          "name": "小米电视 A",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
           "alias": null
         },
         {
@@ -36313,210 +31813,12 @@
           "alias": null
         },
         {
-          "model": "L43MA-AP",
-          "name": "小米电视 A Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43",
-          "alias": null
-        },
-        {
-          "model": "L55MA-AP",
-          "name": "小米电视 A Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "L65MA-AP",
-          "name": "小米电视 A Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "L75MA-AP",
-          "name": "小米电视 A Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "L85RA-EP",
-          "name": "小米电视 A Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "L32M7-EA",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "32 2022",
-          "alias": null
-        },
-        {
-          "model": "L32MA-E",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "32 (2023)",
-          "alias": null
-        },
-        {
-          "model": "L40M7-EA",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "40 2022",
-          "alias": null
-        },
-        {
-          "model": "L43M7-EA",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 2022",
-          "alias": null
-        },
-        {
-          "model": "L43MA-E",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 (2023)",
-          "alias": null
-        },
-        {
-          "model": "L50M7-EA",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 2022",
-          "alias": null
-        },
-        {
-          "model": "L50MA-EA",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "50 (2023)",
-          "alias": null
-        },
-        {
           "model": "L55M7-EA",
           "name": "小米电视 EA",
           "device": "",
           "code": null,
           "type": "tv",
           "versionName": "55 2022",
-          "alias": null
-        },
-        {
-          "model": "L55MA-EA",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 (2023)",
-          "alias": null
-        },
-        {
-          "model": "L58M7-EA",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "58 2022",
-          "alias": null
-        },
-        {
-          "model": "L60M7-EA",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "60 2022",
-          "alias": null
-        },
-        {
-          "model": "L65M7-EA",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 2022",
-          "alias": null
-        },
-        {
-          "model": "L65MA-EA",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 (2023)",
-          "alias": null
-        },
-        {
-          "model": "L70M7-EA",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "70 2022",
-          "alias": null
-        },
-        {
-          "model": "L70MA-EA",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "70 (2023)",
-          "alias": null
-        },
-        {
-          "model": "L75M7-EA",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 2022",
-          "alias": null
-        },
-        {
-          "model": "L75MA-EA",
-          "name": "小米电视 EA",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 (2023)",
-          "alias": null
-        },
-        {
-          "model": "L55M9-EP",
-          "name": "小米电视 EA Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
           "alias": null
         },
         {
@@ -36529,60 +31831,6 @@
           "alias": null
         },
         {
-          "model": "L65M9-EP",
-          "name": "小米电视 EA Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "L65MA-EP",
-          "name": "小米电视 EA Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 高刷版",
-          "alias": null
-        },
-        {
-          "model": "L75M9-EP",
-          "name": "小米电视 EA Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "L75MA-EP",
-          "name": "小米电视 EA Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 高刷版",
-          "alias": null
-        },
-        {
-          "model": "L86M9-EP",
-          "name": "小米电视 EA Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "86",
-          "alias": null
-        },
-        {
-          "model": "L43M7-ES",
-          "name": "小米电视 ES",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "43 2022",
-          "alias": null
-        },
-        {
           "model": "L50M7-ES",
           "name": "小米电视 ES",
           "device": "",
@@ -36590,132 +31838,6 @@
           "type": "tv",
           "versionName": "50 2022",
           "alias": null
-        },
-        {
-          "model": "L55M7-ES",
-          "name": "小米电视 ES",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 2022",
-          "alias": null
-        },
-        {
-          "model": "L65M7-ES",
-          "name": "小米电视 ES",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 2022",
-          "alias": null
-        },
-        {
-          "model": "L70M7-ES",
-          "name": "小米电视 ES",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "70 2022",
-          "alias": null
-        },
-        {
-          "model": "L75M7-ES",
-          "name": "小米电视 ES",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 2022",
-          "alias": null
-        },
-        {
-          "model": "L55M9-SP",
-          "name": "小米电视 ES Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "L65M9-SP",
-          "name": "小米电视 ES Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "L75M9-SP",
-          "name": "小米电视 ES Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "L86M8-ES",
-          "name": "小米电视 ES Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "86",
-          "alias": null
-        },
-        {
-          "model": "L90M9-EP",
-          "name": "小米电视 ES Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "90",
-          "alias": null
-        },
-        {
-          "model": "L55M9-S",
-          "name": "小米电视 S",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55",
-          "alias": null
-        },
-        {
-          "model": "L65M9-S",
-          "name": "小米电视 S",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65",
-          "alias": null
-        },
-        {
-          "model": "L75M9-S",
-          "name": "小米电视 S",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75",
-          "alias": null
-        },
-        {
-          "model": "L85MA-S",
-          "name": "小米电视 S",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85",
-          "alias": null
-        },
-        {
-          "model": "L55MA-SPL",
-          "name": "小米电视 S Mini LED",
-          "device": "N32",
-          "code": "N32",
-          "type": "tv",
-          "versionName": "55 Mini LED",
-          "alias": "N32"
         },
         {
           "model": "L65MA-SPL",
@@ -36727,258 +31849,6 @@
           "alias": "N32"
         },
         {
-          "model": "L75MA-SPL",
-          "name": "小米电视 S Mini LED",
-          "device": "N32",
-          "code": "N32",
-          "type": "tv",
-          "versionName": "75 Mini LED",
-          "alias": "N32"
-        },
-        {
-          "model": "L85MA-SPL",
-          "name": "小米电视 S Mini LED",
-          "device": "N32",
-          "code": "N32",
-          "type": "tv",
-          "versionName": "85 Mini LED",
-          "alias": "N32"
-        },
-        {
-          "model": "L55MB-S",
-          "name": "小米电视 S Mini LED 2025",
-          "device": "O32",
-          "code": "O32",
-          "type": "tv",
-          "versionName": "55 Mini LED 2025",
-          "alias": "O32"
-        },
-        {
-          "model": "L65MB-S",
-          "name": "小米电视 S Mini LED 2025",
-          "device": "O32",
-          "code": "O32",
-          "type": "tv",
-          "versionName": "65 Mini LED 2025",
-          "alias": "O32"
-        },
-        {
-          "model": "L75MB-S",
-          "name": "小米电视 S Mini LED 2025",
-          "device": "O32",
-          "code": "O32",
-          "type": "tv",
-          "versionName": "75 Mini LED 2025",
-          "alias": "O32"
-        },
-        {
-          "model": "L85MB-S",
-          "name": "小米电视 S Mini LED 2025",
-          "device": "O32",
-          "code": "O32",
-          "type": "tv",
-          "versionName": "85 Mini LED 2025",
-          "alias": "O32"
-        },
-        {
-          "model": "L98MB-S",
-          "name": "小米电视 S Mini LED 2025",
-          "device": "O32",
-          "code": "O32",
-          "type": "tv",
-          "versionName": "98 Mini LED 2025",
-          "alias": "O32"
-        },
-        {
-          "model": "L100MC-S",
-          "name": "小米电视 S Mini LED 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "100 Mini LED 2026",
-          "alias": null
-        },
-        {
-          "model": "L100MC-SD",
-          "name": "小米电视 S Mini LED 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "100 Mini LED 2026 至尊版",
-          "alias": null
-        },
-        {
-          "model": "L55MC-S",
-          "name": "小米电视 S Mini LED 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 Mini LED 2026",
-          "alias": null
-        },
-        {
-          "model": "L55MC-SD",
-          "name": "小米电视 S Mini LED 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 Mini LED 2026 至尊版",
-          "alias": null
-        },
-        {
-          "model": "L65MC-S",
-          "name": "小米电视 S Mini LED 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 Mini LED 2026",
-          "alias": null
-        },
-        {
-          "model": "L65MC-SD",
-          "name": "小米电视 S Mini LED 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 Mini LED 2026 至尊版",
-          "alias": null
-        },
-        {
-          "model": "L75MC-S",
-          "name": "小米电视 S Mini LED 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 Mini LED 2026",
-          "alias": null
-        },
-        {
-          "model": "L75MC-SD",
-          "name": "小米电视 S Mini LED 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 Mini LED 2026 至尊版",
-          "alias": null
-        },
-        {
-          "model": "L85MC-S",
-          "name": "小米电视 S Mini LED 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85 Mini LED 2026",
-          "alias": null
-        },
-        {
-          "model": "L85MC-SD",
-          "name": "小米电视 S Mini LED 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85 Mini LED 2026 至尊版",
-          "alias": null
-        },
-        {
-          "model": "L100MA-SP",
-          "name": "小米电视 S Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "100",
-          "alias": null
-        },
-        {
-          "model": "L65MA-SM",
-          "name": "小米电视 S Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 Mini LED",
-          "alias": null
-        },
-        {
-          "model": "L75MA-SM",
-          "name": "小米电视 S Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 Mini LED",
-          "alias": null
-        },
-        {
-          "model": "L85MA-SM",
-          "name": "小米电视 S Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85 Mini LED",
-          "alias": null
-        },
-        {
-          "model": "L100MB-SP",
-          "name": "小米电视 S Pro Mini LED 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "100 Mini LED 2025",
-          "alias": null
-        },
-        {
-          "model": "L65MB-SP",
-          "name": "小米电视 S Pro Mini LED 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 Mini LED 2025",
-          "alias": null
-        },
-        {
-          "model": "L75MB-SP",
-          "name": "小米电视 S Pro Mini LED 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 Mini LED 2025",
-          "alias": null
-        },
-        {
-          "model": "L85MB-SP",
-          "name": "小米电视 S Pro Mini LED 2025",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85 Mini LED 2025",
-          "alias": null
-        },
-        {
-          "model": "L65MC-SP",
-          "name": "小米电视 S Pro Mini LED 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 Mini LED 2026",
-          "alias": null
-        },
-        {
-          "model": "L75MC-SP",
-          "name": "小米电视 S Pro Mini LED 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 Mini LED 2026",
-          "alias": null
-        },
-        {
-          "model": "L85MC-SP",
-          "name": "小米电视 S Pro Mini LED 2026",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85 Mini LED 2026",
-          "alias": null
-        },
-        {
           "model": "L98MC-SP",
           "name": "小米电视 S Pro Mini LED 2026",
           "device": "",
@@ -36988,79 +31858,7 @@
           "alias": null
         },
         {
-          "model": "L65M5-OD",
-          "name": "小米电视 大师系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸 OLED",
-          "alias": null
-        },
-        {
-          "model": "L82M6-4K",
-          "name": "小米电视 大师系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "82 英寸",
-          "alias": null
-        },
-        {
-          "model": "L82M6-8KP",
-          "name": "小米电视 大师系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "82 英寸 至尊纪念版",
-          "alias": null
-        },
-        {
-          "model": "L86M9-MAS",
-          "name": "小米电视 大师系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "86 英寸 Mini LED",
-          "alias": null
-        },
-        {
-          "model": "O77M8-MAS",
-          "name": "小米电视 大师系列",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "77 英寸 OLED",
-          "alias": null
-        },
-        {
-          "model": "MDZ-18-DA",
-          "name": "小米电视主机",
-          "device": "",
-          "code": null,
-          "type": "tv_hub",
-          "versionName": null,
-          "alias": null
-        },
-        {
           "model": "MDZ-05-AA",
-          "name": "小米盒子",
-          "device": "",
-          "code": null,
-          "type": "tv_hub",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "MDZ-06-AA",
-          "name": "小米盒子",
-          "device": "",
-          "code": null,
-          "type": "tv_hub",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "MDZ-06-AB",
           "name": "小米盒子",
           "device": "",
           "code": null,
@@ -37075,51 +31873,6 @@
           "code": null,
           "type": "tv_hub",
           "versionName": "增强版 (iCNTV)",
-          "alias": null
-        },
-        {
-          "model": "MDZ-09-AK",
-          "name": "小米盒子",
-          "device": "",
-          "code": null,
-          "type": "tv_hub",
-          "versionName": "增强版 (GITV)",
-          "alias": null
-        },
-        {
-          "model": "MDZ-15-AA",
-          "name": "小米盒子",
-          "device": "",
-          "code": null,
-          "type": "tv_hub",
-          "versionName": "mini",
-          "alias": null
-        },
-        {
-          "model": "MDZ-16-AA",
-          "name": "小米盒子",
-          "device": "",
-          "code": null,
-          "type": "tv_hub",
-          "versionName": "3",
-          "alias": null
-        },
-        {
-          "model": "MDZ-18-AA",
-          "name": "小米盒子",
-          "device": "",
-          "code": null,
-          "type": "tv_hub",
-          "versionName": "3 增强版",
-          "alias": null
-        },
-        {
-          "model": "MDZ-19-AA",
-          "name": "小米盒子",
-          "device": "",
-          "code": null,
-          "type": "tv_hub",
-          "versionName": "3s",
           "alias": null
         },
         {
@@ -37138,15 +31891,6 @@
           "code": null,
           "type": "tv_hub",
           "versionName": "4",
-          "alias": null
-        },
-        {
-          "model": "MDZ-23-AA",
-          "name": "小米盒子",
-          "device": "",
-          "code": null,
-          "type": "tv_hub",
-          "versionName": "4 SE",
           "alias": null
         },
         {
@@ -37192,15 +31936,6 @@
           "code": null,
           "type": "tv_hub",
           "versionName": "5",
-          "alias": null
-        },
-        {
-          "model": "L55M6-TM",
-          "name": "小米透明电视",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "55 英寸",
           "alias": null
         }
       ]
@@ -40914,15 +35649,6 @@
           "type": "mob",
           "versionName": "北美版",
           "alias": "onyx"
-        },
-        {
-          "model": "OPWW234",
-          "name": "一加手表 2",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "国行版",
-          "alias": "bagel"
         },
         {
           "model": "OPWWE231",
@@ -45469,24 +40195,6 @@
           "alias": null
         },
         {
-          "model": "OW19W2",
-          "name": "OPPO Watch",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "41mm",
-          "alias": null
-        },
-        {
-          "model": "OW19W3",
-          "name": "OPPO Watch",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "ECG / 精钢版",
-          "alias": null
-        },
-        {
           "model": "OW19W12",
           "name": "OPPO Watch (LTE)",
           "device": "",
@@ -45523,24 +40231,6 @@
           "alias": "maxwell"
         },
         {
-          "model": "OW20W2",
-          "name": "OPPO Watch 2",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "42mm eSIM 版 / 名侦探柯南限定版",
-          "alias": "maxwell"
-        },
-        {
-          "model": "OW20W3",
-          "name": "OPPO Watch 2",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "46mm ECG",
-          "alias": "maxwell"
-        },
-        {
           "model": "OWW202",
           "name": "OPPO Watch 2",
           "device": "",
@@ -45548,15 +40238,6 @@
           "type": "watch",
           "versionName": "42mm 蓝牙版",
           "alias": "maxwell"
-        },
-        {
-          "model": "OWW211",
-          "name": "OPPO Watch 3",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "Pro",
-          "alias": "oersted"
         },
         {
           "model": "OWW212",
@@ -45575,33 +40256,6 @@
           "type": "watch",
           "versionName": null,
           "alias": "comet"
-        },
-        {
-          "model": "OR19R1",
-          "name": "OPPO Watch RX",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "英雄联盟限定版",
-          "alias": null
-        },
-        {
-          "model": "OWW213",
-          "name": "OPPO Watch SE",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "oersted"
-        },
-        {
-          "model": "OWW235",
-          "name": "OPPO Watch Sport",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "sport"
         },
         {
           "model": "OWW231",
@@ -45638,15 +40292,6 @@
           "type": "watch",
           "versionName": null,
           "alias": "starriver"
-        },
-        {
-          "model": "OWW242",
-          "name": "OPPO Watch X2 Mini",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "xingchen"
         },
         {
           "model": "OWWE242",

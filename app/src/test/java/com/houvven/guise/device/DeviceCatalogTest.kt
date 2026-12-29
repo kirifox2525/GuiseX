@@ -17,11 +17,18 @@ class DeviceCatalogTest {
     }
 
     @Test
+    fun reviewedModelsStayFiltered() {
+        val models = catalog.brands.flatMap { it.models }.map { it.model }.toSet()
+        assertTrue(models.containsAll(listOf("OWW261", "MDZ-30-AA", "L98MC-SMX")))
+        assertTrue(models.intersect(setOf("OSCA-550A", "ASN-AL10", "OWW211")).isEmpty())
+    }
+
+    @Test
     fun catalogHasExpectedCompleteShape() {
         assertEquals(1, catalog.schemaVersion)
         assertEquals("e950666a1e7a485f9853b7877791080c452ad72f", catalog.sourceRevision)
         assertEquals(25, catalog.brands.size)
-        assertEquals(7_729, catalog.brands.sumOf { it.models.size })
+        assertEquals(7_134, catalog.brands.sumOf { it.models.size })
         assertEquals(catalog.brands.size, catalog.brands.map { it.key }.distinct().size)
 
         assertTrue(catalog.brands.none { it.key.equals("apple", ignoreCase = true) })
@@ -49,6 +56,15 @@ class DeviceCatalogTest {
         val meizu = requireNotNull(catalog.brandByKey("meizu"))
         assertTrue(meizu.models.none { it.model in setOf("M8", "M8SE", "M460A") })
         assertTrue(meizu.models.any { it.model == "M810H" })
+    }
+
+    @Test
+    fun secondGenerationTvSticksHaveDistinctLabels() {
+        val sticks = requireNotNull(catalog.brandByKey("mitv")).models.associateBy { it.model }
+        val hd = sticks.getValue("MDZ-34-AA")
+        assertEquals("Xiaomi TV Stick HD", hd.name)
+        assertEquals("2nd Gen", hd.versionName)
+        assertEquals("4K (2nd Gen)", sticks.getValue("MDZ-33-AA").versionName)
     }
 
     @Test
