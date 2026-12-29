@@ -24,8 +24,10 @@ import com.houvven.guise.ui.components.miuix.GuiseTopBar
 import com.houvven.guise.ui.components.miuix.LocalTopBarRail
 import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
 import com.houvven.guise.ui.routing.GuiseRoute
+import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.ui.routing.LocalNavigator
 import com.houvven.guise.ui.routing.open
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.*
 import top.yukonga.miuix.kmp.blur.layerBackdrop
@@ -223,6 +225,17 @@ internal fun LauncherShell(
 @Composable
 internal fun LauncherRoute(pager: PagerState, deploySearchExpanded: MutableState<Boolean>) {
     val navigator = LocalNavigator.current
+    // Keep group membership across detail navigation and pager item disposal.
+    // A completed switch to another launcher tab ends this visit.
+    var enabledSnapshot by rememberSaveable { mutableStateOf<List<String>?>(null) }
+    LaunchedEffect(pager.settledPage) {
+        if (pager.settledPage != LauncherScreenType.DEPLOY.ordinal) {
+            enabledSnapshot = null
+        } else if (enabledSnapshot == null) {
+            val apps = snapshotFlow { LauncherState.apps.value }.first { it.isNotEmpty() }
+            enabledSnapshot = apps.filter { it.isEnable }.map { it.packageName }
+        }
+    }
     HorizontalPager(
         state = pager,
         modifier = Modifier.fillMaxSize(),
@@ -236,6 +249,10 @@ internal fun LauncherRoute(pager: PagerState, deploySearchExpanded: MutableState
                     onAbout = { navigator.open(GuiseRoute.About) },
                 )
                 LauncherScreenType.DEPLOY -> DeployScreen(
+                    enabledSnapshot = enabledSnapshot,
+                    onSortChanged = {
+                        enabledSnapshot = LauncherState.apps.value.filter { it.isEnable }.map { it.packageName }
+                    },
                     searching = deploySearchExpanded.value,
                     onSearchingChange = { deploySearchExpanded.value = it },
                     onOpenConfig = { navigator.open(GuiseRoute.AppDetails(it.packageName, it.label)) },

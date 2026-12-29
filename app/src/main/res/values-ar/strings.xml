@@ -8,6 +8,8 @@
     <string name="home_system_version">إصدار النظام</string>
     <string name="home_architecture">معمارية النظام</string>
     <string name="home_unavailable">غير متاح</string>
+    <string name="apps_enabled">مفعّلة</string>
+    <string name="apps_disabled">غير مفعّلة</string>
     <string name="action_deploy">التهيئة</string>
     <string name="action_template">القوالب</string>
     <string name="action_log">سجل</string>

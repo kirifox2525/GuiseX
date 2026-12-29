@@ -2,7 +2,6 @@ package com.houvven.guise.ui.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -14,11 +13,12 @@ import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyItemScope
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.platform.LocalLayoutDirection
@@ -44,6 +44,7 @@ import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.theme.centeredLabel
 import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.SmallTitle
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.icon.MiuixIcons
 import top.yukonga.miuix.kmp.icon.symbol.Next
@@ -51,26 +52,46 @@ import top.yukonga.miuix.kmp.symbol.SymbolWeights
 import top.yukonga.miuix.kmp.symbol.rememberSymbolPainter
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
+internal data class AppGroups(val enabled: List<AppInfo>, val disabled: List<AppInfo>)
+
 @Composable
 internal fun InstalledAppList(
-    apps: List<AppInfo>,
+    apps: AppGroups,
     state: LazyListState,
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
-    itemContent: @Composable LazyItemScope.(AppInfo) -> Unit,
+    itemContent: @Composable LazyItemScope.(AppInfo, RoundedCornerShape) -> Unit,
 ) {
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = contentPadding,
         state = state,
-        verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
     ) {
-        items(apps, key = AppInfo::packageName, itemContent = itemContent)
+        fun section(title: Int, rows: List<AppInfo>) {
+            if (rows.isEmpty()) return
+            // Keep the top anchor when the first non-empty section changes.
+            val first = title == R.string.apps_enabled || apps.enabled.isEmpty()
+            item(key = if (first) "heading:first" else "heading:second", contentType = "heading") {
+                SmallTitle(
+                    text = stringResource(title),
+                    insideMargin = PaddingValues(horizontal = UiSpacing.Label, vertical = 8.dp),
+                )
+            }
+            // Preserve per-app lazy composition even for large system app groups.
+            itemsIndexed(rows, key = { _, app -> app.packageName }) { index, app ->
+                val top = if (index == 0) 16.dp else 0.dp
+                val bottom = if (index == rows.lastIndex) 16.dp else 0.dp
+                itemContent(app, RoundedCornerShape(top, top, bottom, bottom))
+            }
+        }
+        section(R.string.apps_enabled, apps.enabled)
+        section(R.string.apps_disabled, apps.disabled)
     }
 }
 
 @Composable
 internal fun InstalledAppCard(
+    shape: RoundedCornerShape,
     appInfo: AppInfo,
     checked: Boolean,
     onClick: () -> Unit,
@@ -81,7 +102,8 @@ internal fun InstalledAppCard(
     val colors = MiuixTheme.colorScheme
     val typography = MiuixTheme.textStyles
     Card(
-        modifier = modifier.padding(horizontal = UiSpacing.Page).fillMaxWidth(),
+        modifier = modifier.padding(horizontal = UiSpacing.Page).fillMaxWidth().clip(shape),
+        cornerRadius = 0.dp,
         showIndication = true,
         onClick = onClick,
     ) {
@@ -170,10 +192,11 @@ internal enum class AppListSettings(prefix: String) {
     private val reverseOrder = mutableStateOf(AppConfigKey.mmkv.decodeBool(reverseKey, false))
 
     @Composable
-    fun OptionsMenu(description: String) {
+    fun OptionsMenu(description: String, onSortChanged: () -> Unit) {
         fun toggle(label: String, key: String, state: MutableState<Boolean>) =
             DropdownItem(text = label, selected = state.value, onClick = {
                 state.value = !state.value
+                if (key == systemKey || key == reverseKey) onSortChanged()
                 AppConfigKey.mmkv.encode(key, state.value)
             })
 
@@ -183,6 +206,7 @@ internal enum class AppListSettings(prefix: String) {
             collapseOnSelection = false,
             items = AppSortTypes.entries.map { sort ->
                 DropdownItem(text = stringResource(sort.labelRes), selected = appSortType.value == sort, onClick = {
+                    if (appSortType.value != sort) onSortChanged()
                     appSortType.value = sort
                     AppConfigKey.mmkv.encode(sortKey, sort.name)
                 })
@@ -197,9 +221,9 @@ internal enum class AppListSettings(prefix: String) {
 
     fun orderedApps(
         apps: List<AppInfo>,
-        prioritizedPackages: Collection<String>,
+        prioritizedPackages: Set<String>,
         query: String,
-    ): List<AppInfo> {
+    ): AppGroups {
         val filtered = apps.filter {
             (displaySystemApp.value || !it.isSystemApp) &&
                 (query.isBlank() || it.label.contains(query, true) ||
@@ -216,6 +240,6 @@ internal enum class AppListSettings(prefix: String) {
         }
         val ordered = if (reverseOrder.value) sorted.asReversed() else sorted
         val (prioritized, remaining) = ordered.partition { it.packageName in prioritizedPackages }
-        return prioritized + remaining
+        return AppGroups(prioritized, remaining)
     }
 }

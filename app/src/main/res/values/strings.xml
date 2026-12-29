@@ -10,6 +10,8 @@
     <string name="home_system_version">System version</string>
     <string name="home_architecture">System architecture</string>
     <string name="home_unavailable">Unavailable</string>
+    <string name="apps_enabled">Enabled</string>
+    <string name="apps_disabled">Disabled</string>
     <string name="action_deploy">Deploy</string>
     <string name="action_template">Template</string>
     <string name="action_log">Log</string>

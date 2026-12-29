@@ -103,7 +103,6 @@ fun EnableTemplateScreen(template: Template) {
             try {
                 apps = loadInstalledApps()
                 LauncherState.apps.value = apps
-                prioritizedPackages = selects.keys.toSet()
             } finally {
                 refreshing = false
             }
@@ -188,8 +187,9 @@ fun EnableTemplateScreen(template: Template) {
             state = state,
             contentPadding = contentPadding,
             modifier = modifier,
-        ) { appInfo ->
+        ) { appInfo, shape ->
             InstalledAppCard(
+                shape = shape,
                 appInfo = appInfo,
                 checked = selects.containsKey(appInfo.packageName),
                 onClick = { toggleSelection(appInfo) },
@@ -222,7 +222,10 @@ fun EnableTemplateScreen(template: Template) {
                             onClick = { searching = true },
                             description = stringResource(android.R.string.search_go),
                         )
-                        AppListSettings.TEMPLATE.OptionsMenu(stringResource(R.string.action_template))
+                        AppListSettings.TEMPLATE.OptionsMenu(stringResource(R.string.action_template)) {
+                            prioritizedPackages = selects.keys.toSet()
+                            listState.requestScrollToItem(0)
+                        }
                     },
                 )
             },

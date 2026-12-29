@@ -49,6 +49,8 @@ import top.yukonga.miuix.kmp.glass.rememberGlassSearchBarAlpha
 
 @Composable
 fun DeployScreen(
+    enabledSnapshot: List<String>?,
+    onSortChanged: () -> Unit,
     searching: Boolean,
     onSearchingChange: (Boolean) -> Unit,
     onOpenConfig: (AppInfo) -> Unit,
@@ -56,11 +58,7 @@ fun DeployScreen(
 
     val context = LocalContext.current
     var refreshing by rememberSaveable { mutableStateOf(false) }
-    var prioritizedPackages by rememberSaveable {
-        mutableStateOf(
-            LauncherState.apps.value.filter { it.isEnable }.map { it.packageName }
-        )
-    }
+    val prioritizedPackages = remember(enabledSnapshot) { enabledSnapshot?.toSet() }
     val listState = rememberLazyListState()
     val resultsState = rememberLazyListState()
     val coroutineScope = rememberCoroutineScope()
@@ -73,7 +71,6 @@ fun DeployScreen(
                 com.houvven.guise.module.apps.AppInfoProvider.getList()
             }
             LauncherState.apps.value = apps
-            prioritizedPackages = apps.filter { it.isEnable }.map { it.packageName }
             refreshing = false
         }
     }
@@ -87,7 +84,10 @@ fun DeployScreen(
                 description = stringResource(android.R.string.search_go),
                 onClick = { onSearchingChange(true) },
             )
-            AppListSettings.DEPLOY.OptionsMenu(stringResource(R.string.action_deploy))
+            AppListSettings.DEPLOY.OptionsMenu(stringResource(R.string.action_deploy)) {
+                onSortChanged()
+                listState.requestScrollToItem(0)
+            }
         }
 
         LauncherTopBar(
@@ -107,19 +107,24 @@ fun DeployScreen(
         open: (AppInfo) -> Unit = onOpenConfig,
     ) {
         val apps by remember(query, prioritizedPackages) {
-            derivedStateOf { AppListSettings.DEPLOY.orderedApps(LauncherState.apps.value, prioritizedPackages, query) }
+            derivedStateOf {
+                val installed = LauncherState.apps.value
+                val enabled = prioritizedPackages ?: installed.filter { it.isEnable }.mapTo(hashSetOf()) { it.packageName }
+                AppListSettings.DEPLOY.orderedApps(installed, enabled, query)
+            }
         }
         InstalledAppList(
             apps = apps,
             modifier = modifier,
             contentPadding = padding,
             state = state,
-        ) { appInfo ->
+        ) { appInfo, shape ->
             val restartToApplyMessage = stringResource(
                 R.string.restart_app_to_apply_configuration,
                 appInfo.label,
             )
             InstalledAppCard(
+                shape = shape,
                 modifier = Modifier.animateItem(),
                 appInfo = appInfo,
                 checked = appInfo.isEnable,

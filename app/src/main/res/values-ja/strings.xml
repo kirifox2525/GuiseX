@@ -9,6 +9,8 @@
     <string name="home_system_version">システムバージョン</string>
     <string name="home_architecture">システムアーキテクチャ</string>
     <string name="home_unavailable">取得不可</string>
+    <string name="apps_enabled">有効</string>
+    <string name="apps_disabled">無効</string>
     <string name="action_deploy">配備</string>
     <string name="action_template">テンプレート</string>
     <string name="action_log">ログ</string>
