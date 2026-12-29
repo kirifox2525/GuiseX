@@ -169,9 +169,15 @@
     <string name="update_ignore_version">Ignore this version</string>
     <string name="update_later">Later</string>
     <string name="settings_donation_channels">Donation</string>
-    <string name="maintainer_donation_notice">大侠阿木 does not accept donations. If this app is useful to you, please consider donating to the original author below.</string>
     <string name="original_author_with_name">Original author: Houvven</string>
-    <string name="original_author_donation_description">Thanks to Houvven for creating and open-sourcing Guise. If this app is useful to you, you can support the original author below.</string>
+    <string name="guisex_maintainer_intro">This project is maintained by Kirifox.\nVisit his GitHub profile to explore more of his projects.</string>
+    <string name="guisex_maintainer_support">If you find this app useful, you can support me with a donation</string>
+    <string name="donate_afdian">Afdian</string>
+    <string name="maintainer_intro">Thanks to 大侠阿木 for maintaining Guise Reborn. Visit his GitHub profile to explore more of his projects</string>
+    <string name="maintainer_no_donations">大侠阿木 does not accept donations</string>
+    <string name="maintainer_support_original_author">If you find this app useful, you can support the original author with a donation</string>
+    <string name="original_author_intro">Thanks to Houvven for creating and open-sourcing Guise.\nVisit his GitHub profile to explore more of his projects</string>
+    <string name="original_author_donation_description">If this app is useful to you, you can support the original author below</string>
     <string name="donate_alipay">Alipay</string>
     <string name="donate_wechat">WeChat Pay</string>
     <string name="donation_minors_warning">Minors should not donate</string>

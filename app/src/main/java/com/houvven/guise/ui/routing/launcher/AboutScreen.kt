@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -59,6 +60,7 @@ import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuisePageScaffold
 import com.houvven.guise.ui.components.miuix.LocalPageBackdrop
+import com.houvven.guise.ui.components.miuix.LocalSceneBackdrop
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.miuix.effect.Os3Background
@@ -66,10 +68,12 @@ import com.houvven.guise.ui.components.miuix.rememberCombinedBackdrop
 import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
 import com.houvven.guise.update.AppUpdateManager
 import com.houvven.guise.util.android.IntentUtils
-import top.yukonga.miuix.kmp.basic.BasicComponent
 import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.HorizontalDivider
+import top.yukonga.miuix.kmp.glass.GlassBottomSheet
+import top.yukonga.miuix.kmp.glass.GlassDialogButton
+import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 import top.yukonga.miuix.kmp.basic.CircularProgressIndicator
-import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.blur.Backdrop
 import top.yukonga.miuix.kmp.blur.BlendColorEntry
@@ -117,7 +121,9 @@ private fun AboutContent(
     progress: () -> Float,
 ) {
     val receiptCode = remember { mutableStateOf<DonatePays?>(null) }
-    val showDonationDialog = remember { mutableStateOf(false) }
+    val showKirifoxSheet = remember { mutableStateOf(false) }
+    val showMaintainerSheet = remember { mutableStateOf(false) }
+    val showDonationSheet = remember { mutableStateOf(false) }
     val showOpenSourceLicenses = remember { mutableStateOf(false) }
 
     val showTitle by remember(progress) { derivedStateOf { progress() >= 0.45f } }
@@ -176,7 +182,9 @@ private fun AboutContent(
                         })
                         Box(Modifier.fillMaxWidth().heightIn(min = viewport)) {
                             AboutInfoCard(
-                                onDonate = { showDonationDialog.value = true },
+                                onKirifox = { showKirifoxSheet.value = true },
+                                onMaintainer = { showMaintainerSheet.value = true },
+                                onDonate = { showDonationSheet.value = true },
                                 onLicenses = { showOpenSourceLicenses.value = true },
                             )
                         }
@@ -230,56 +238,143 @@ private fun AboutContent(
             },
         )
     }
-    GuiseDialog(
-        show = showDonationDialog.value,
-        onDismissRequest = { showDonationDialog.value = false },
-        icon = { Icon(GuiseIcons.Donation, contentDescription = null) },
+    val pendingPayment = remember { mutableStateOf<DonatePays?>(null) }
+    ContributorSheet(
+        show = showKirifoxSheet.value,
+        title = stringResource(R.string.guisex_maintainer_name),
+        intro = stringResource(R.string.guisex_maintainer_intro),
+        profileUrl = "https://github.com/kirifox2525",
+        onDismiss = { showKirifoxSheet.value = false },
+    ) {
+        Text(stringResource(R.string.guisex_maintainer_support))
+        DonationNotes()
+        Button(
+            onClick = { IntentUtils.openBrowser("https://afdian.com/a/kirifox2525") },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.donate_afdian))
+        }
+    }
+    ContributorSheet(
+        show = showMaintainerSheet.value,
+        title = stringResource(R.string.maintainer_name),
+        intro = stringResource(R.string.maintainer_intro),
+        profileUrl = "https://github.com/daxiaamu",
+        onDismiss = { showMaintainerSheet.value = false },
+    ) {
+        Text(stringResource(R.string.maintainer_no_donations))
+        Text(stringResource(R.string.maintainer_support_original_author))
+        DonationMinorsWarning()
+    }
+    ContributorSheet(
+        show = showDonationSheet.value,
         title = stringResource(R.string.original_author_name),
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
-                Text(stringResource(R.string.maintainer_donation_notice))
-                Text(stringResource(R.string.original_author_donation_description))
-                Text(
-                    text = stringResource(R.string.donation_minors_warning),
-                    style = MiuixTheme.textStyles.button,
-                    color = MiuixTheme.colorScheme.error,
-                    fontWeight = FontWeight.Bold,
-                )
-                Text(
-                    text = stringResource(R.string.donation_nickname_note),
-                    style = MiuixTheme.textStyles.footnote1,
-                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
-                )
-                Button(
-                    onClick = {
-                        showDonationDialog.value = false
-                        receiptCode.value = DonatePays.ALIPAY
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(stringResource(R.string.donate_alipay))
-                }
-                Button(
-                    onClick = {
-                        showDonationDialog.value = false
-                        receiptCode.value = DonatePays.WECHAT
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text(stringResource(R.string.donate_wechat))
-                }
-            }
+        intro = stringResource(R.string.original_author_intro),
+        profileUrl = "https://github.com/Houvven",
+        onDismiss = { showDonationSheet.value = false },
+        onDismissFinished = {
+            pendingPayment.value?.let { receiptCode.value = it }
+            pendingPayment.value = null
         },
-        confirmButton = {
-            ActionButton(onClick = { showDonationDialog.value = false }) {
-                Text(stringResource(android.R.string.cancel))
-            }
-        },
-    )
+    ) {
+        Text(stringResource(R.string.original_author_donation_description))
+        DonationNotes()
+        Button(
+            onClick = {
+                pendingPayment.value = DonatePays.ALIPAY
+                showDonationSheet.value = false
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.donate_alipay))
+        }
+        Button(
+            onClick = {
+                pendingPayment.value = DonatePays.WECHAT
+                showDonationSheet.value = false
+            },
+            modifier = Modifier.fillMaxWidth(),
+        ) {
+            Text(stringResource(R.string.donate_wechat))
+        }
+    }
     OpenSourceLicensesSheet(
         show = showOpenSourceLicenses.value,
         onDismiss = { showOpenSourceLicenses.value = false },
     )
+}
+
+@Composable
+private fun DonationMinorsWarning() {
+    Text(
+        text = stringResource(R.string.donation_minors_warning),
+        style = MiuixTheme.textStyles.button,
+        color = MiuixTheme.colorScheme.error,
+        fontWeight = FontWeight.Bold,
+    )
+}
+
+@Composable
+private fun DonationNotes() {
+    DonationMinorsWarning()
+    Text(
+        text = stringResource(R.string.donation_nickname_note),
+        style = MiuixTheme.textStyles.footnote1,
+        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+    )
+}
+
+@Composable
+private fun ContributorSheet(
+    show: Boolean,
+    title: String,
+    intro: String,
+    profileUrl: String,
+    onDismiss: () -> Unit,
+    onDismissFinished: () -> Unit = {},
+    content: @Composable () -> Unit,
+) {
+    GlassBottomSheet(
+        show = show,
+        backdrop = LocalSceneBackdrop.current,
+        title = title,
+        onDismissRequest = onDismiss,
+        onDismissFinished = onDismissFinished,
+    ) { insets ->
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(insets)
+                .navigationBarsPadding()
+                .verticalScroll(rememberScrollState())
+                .padding(bottom = UiSpacing.Content),
+            verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
+        ) {
+            GlassCard(Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(UiSpacing.Content),
+                    verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
+                ) {
+                    Text(intro)
+                    Button(
+                        onClick = { IntentUtils.openBrowser(profileUrl) },
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text("GitHub")
+                    }
+                    HorizontalDivider()
+                    content()
+                }
+            }
+            GlassDialogButton(
+                role = GlassDialogButtonRole.Primary,
+                onClick = onDismiss,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text(stringResource(R.string.close))
+            }
+        }
+    }
 }
 
 @Composable
@@ -345,7 +440,12 @@ private fun AboutHero(modifier: Modifier, progress: () -> Float, background: Bac
 }
 
 @Composable
-private fun AboutInfoCard(onDonate: () -> Unit, onLicenses: () -> Unit) {
+private fun AboutInfoCard(
+    onKirifox: () -> Unit,
+    onMaintainer: () -> Unit,
+    onDonate: () -> Unit,
+    onLicenses: () -> Unit,
+) {
     Column(verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
         GlassCard(Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
             val checking = AppUpdateManager.checking
@@ -370,12 +470,14 @@ private fun AboutInfoCard(onDonate: () -> Unit, onLicenses: () -> Unit) {
             )
         }
         GlassCard(Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
-            BasicComponent(
+            ArrowPreference(
                 title = stringResource(R.string.guisex_maintainer_name),
+                onClick = onKirifox,
                 summary = stringResource(R.string.guisex_maintainer_description, stringResource(R.string.app_name)),
             )
-            BasicComponent(
+            ArrowPreference(
                 title = stringResource(R.string.maintainer_name),
+                onClick = onMaintainer,
                 summary = stringResource(R.string.maintainer_description),
             )
             ArrowPreference(

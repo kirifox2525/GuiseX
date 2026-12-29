@@ -38,7 +38,6 @@ import top.yukonga.miuix.kmp.icon.symbol.Sleep
 import top.yukonga.miuix.kmp.icon.symbol.SystemPersonalization
 import top.yukonga.miuix.kmp.icon.symbol.SystemUpdate
 import top.yukonga.miuix.kmp.icon.symbol.Tune
-import top.yukonga.miuix.kmp.icon.symbol.Wallet
 import top.yukonga.miuix.kmp.symbol.SymbolWeights
 import top.yukonga.miuix.kmp.symbol.toImageVector
 
@@ -78,7 +77,6 @@ internal object GuiseIcons {
     val Palette by lazy { MiuixIcons.Symbol.SystemPersonalization.toImageVector() }
     val Update by lazy { MiuixIcons.Symbol.SystemUpdate.toImageVector() }
     val Options by lazy { MiuixIcons.Symbol.Tune.toImageVector() }
-    val Donation by lazy { MiuixIcons.Symbol.Wallet.toImageVector() }
 
     // Symbol vectors are not auto-mirrored.
     val Back: ImageVector

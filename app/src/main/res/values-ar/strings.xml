@@ -157,9 +157,15 @@
     <string name="update_ignore_version">تجاهل هذا الإصدار</string>
     <string name="update_later">لاحقًا</string>
     <string name="settings_donation_channels">التبرع</string>
-    <string name="maintainer_donation_notice">لا يقبل 大侠阿木 التبرعات. إذا كان هذا التطبيق مفيدًا لك، فيُرجى التفكير في التبرع للمؤلف الأصلي أدناه.</string>
     <string name="original_author_with_name">المؤلف الأصلي: Houvven</string>
-    <string name="original_author_donation_description">شكرًا لـ Houvven على إنشاء Guise وإتاحته كمشروع مفتوح المصدر. إذا كان هذا التطبيق مفيدًا لك، فيمكنك دعم المؤلف الأصلي عبر الخيارات التالية.</string>
+    <string name="guisex_maintainer_intro">يتولى Kirifox صيانة هذا المشروع.\nيمكنك زيارة صفحته على GitHub للاطّلاع على المزيد من مشاريعه.</string>
+    <string name="guisex_maintainer_support">إذا كان هذا التطبيق مفيدًا لك، يمكنك دعمي بالتبرع</string>
+    <string name="donate_afdian">Afdian</string>
+    <string name="maintainer_intro">شكرًا لـ 大侠阿木 على صيانة Guise Reborn. يمكنك زيارة صفحته على GitHub للاطّلاع على المزيد من مشاريعه</string>
+    <string name="maintainer_no_donations">لا يقبل 大侠阿木 التبرعات</string>
+    <string name="maintainer_support_original_author">إذا كان هذا التطبيق مفيدًا لك، يمكنك دعم المؤلف الأصلي بالتبرع له</string>
+    <string name="original_author_intro">شكرًا لـ Houvven على إنشاء Guise وإتاحته كمشروع مفتوح المصدر.\nيمكنك زيارة صفحته على GitHub للاطّلاع على المزيد من مشاريعه</string>
+    <string name="original_author_donation_description">إذا كان هذا التطبيق مفيدًا لك، فيمكنك دعم المؤلف الأصلي عبر الخيارات التالية</string>
     <string name="donate_alipay">Alipay</string>
     <string name="donate_wechat">WeChat Pay</string>
     <string name="donation_minors_warning">يجب على القاصرين عدم التبرع</string>
