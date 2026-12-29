@@ -68,6 +68,7 @@ import com.houvven.guise.ui.utils.encodeTemplateQrBitmaps
 import com.houvven.guise.ui.utils.saveBitmapToDownloadDir
 import com.houvven.guise.xposed.PackageConfig
 import com.houvven.guise.xposed.config.ModuleConfig
+import com.houvven.guise.xposed.config.ModuleConfigManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -78,6 +79,7 @@ import top.yukonga.miuix.kmp.basic.HorizontalDivider
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
+import top.yukonga.miuix.kmp.basic.Switch
 import top.yukonga.miuix.kmp.basic.Text
 import com.houvven.guise.ui.components.TemplateTypeTabs
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -91,7 +93,8 @@ private object TemplateTypeFilter {
 @Composable
 private fun TemplateCard(
     template: Template,
-    appliedAppCount: Int,
+    appliedAppCount: Int?,
+    resumeGeneration: Int,
     modifier: Modifier,
     onRequestEnable: (Template) -> Unit,
 ) {
@@ -101,7 +104,7 @@ private fun TemplateCard(
     val scope = rememberCoroutineScope()
     val isExclusive = template.type == Template.Type.EXCLUSIVE
     val packageName = template.packageName.orEmpty()
-    val installed = remember(isExclusive, packageName) {
+    val installed = remember(isExclusive, packageName, resumeGeneration) {
         !isExclusive || (packageName.isNotBlank() && runCatching {
             context.packageManager.getApplicationInfo(packageName, 0)
         }.isSuccess)
@@ -137,6 +140,23 @@ private fun TemplateCard(
                 GlobalSnackbarHost.showOnErrorByDismissPrevious(
                     resources.getString(R.string.export_failed, it.message.orEmpty())
                 )
+            }
+        }
+    }
+
+    val exclusiveEnabled = installed && appliedAppCount == 1
+
+    fun toggleExclusive(enable: Boolean) {
+        if (!installed) {
+            GlobalSnackbarHost.showOnErrorByDismissPrevious(
+                resources.getString(R.string.exclusive_template_app_not_installed)
+            )
+        } else if (enable) {
+            onRequestEnable(template)
+        } else {
+            val current = ModuleConfig.get(packageName)
+            if (current.enabled && current.hasSameParameters(ModuleConfig.fromJson(template.configuration))) {
+                ModuleConfigManager.of(current).setEnabled(false)
             }
         }
     }
@@ -183,22 +203,32 @@ private fun TemplateCard(
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            Text(
-                modifier = Modifier.padding(start = 8.dp),
-                text = pluralStringResource(
-                    R.plurals.template_applied_app_count,
-                    appliedAppCount,
-                    appliedAppCount,
-                ),
-                style = MiuixTheme.textStyles.footnote1.centeredLabel(),
-                color = if (appliedAppCount > 0) {
-                    MiuixTheme.colorScheme.primary
-                } else {
-                    MiuixTheme.colorScheme.onSurfaceVariantSummary
-                },
-                maxLines = 1,
-            )
-            if (installed) ListNavigationArrow()
+            if (isExclusive) {
+                Switch(
+                    modifier = Modifier.padding(start = 8.dp),
+                    checked = exclusiveEnabled,
+                    enabled = installed && appliedAppCount != null,
+                    onCheckedChange = ::toggleExclusive,
+                )
+            } else {
+                val count = appliedAppCount ?: 0
+                Text(
+                    modifier = Modifier.padding(start = 8.dp),
+                    text = pluralStringResource(
+                        R.plurals.template_applied_app_count,
+                        count,
+                        count,
+                    ),
+                    style = MiuixTheme.textStyles.footnote1.centeredLabel(),
+                    color = if (count > 0) {
+                        MiuixTheme.colorScheme.primary
+                    } else {
+                        MiuixTheme.colorScheme.onSurfaceVariantSummary
+                    },
+                    maxLines = 1,
+                )
+                ListNavigationArrow()
+            }
         }
     }
 
@@ -206,12 +236,8 @@ private fun TemplateCard(
         modifier = modifier.fillMaxWidth(),
         showIndication = true,
         onClick = {
-            if (isExclusive && !installed) {
-                GlobalSnackbarHost.showOnErrorByDismissPrevious(
-                    resources.getString(R.string.exclusive_template_app_not_installed)
-                )
-            } else if (isExclusive) {
-                onRequestEnable(template)
+            if (isExclusive) {
+                if (appliedAppCount != null) toggleExclusive(!exclusiveEnabled)
             } else {
                 navigator.open(GuiseRoute.EnableTemplate(template.copy()))
             }
@@ -233,7 +259,7 @@ private fun TemplateCard(
                     TemplateAction(GuiseIcons.OriginalAuthor, stringResource(R.string.edit)) {
                         navigator.open(GuiseRoute.EditTemplate(template.copy()))
                     }
-                    TemplateAction(GuiseIcons.Image, stringResource(R.string.export_data), ::exportQr)
+                    TemplateAction(GuiseIcons.Share, stringResource(R.string.export_data), ::exportQr)
                 }
                 TemplateAction(GuiseIcons.Delete, stringResource(R.string.delete)) {
                     confirmDelete = true
@@ -287,12 +313,9 @@ internal fun TemplateScreen() {
     val scope = rememberCoroutineScope()
     val templates = LauncherState.templates.value
     val configurationRevision by PackageConfig.configurationRevision.collectAsStateWithLifecycle()
-    val templateSignatures = remember(templates) {
-        templates.map { it.id to it.configuration }
-    }
     val lifecycleOwner = LocalLifecycleOwner.current
     var resumeGeneration by remember { mutableIntStateOf(0) }
-    var appliedCounts by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
+    var appliedCounts by remember(templates) { mutableStateOf<Map<String, Int>>(emptyMap()) }
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) resumeGeneration++
@@ -300,16 +323,20 @@ internal fun TemplateScreen() {
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
     }
-    LaunchedEffect(templateSignatures, configurationRevision, resumeGeneration) {
+    LaunchedEffect(templates, configurationRevision, resumeGeneration) {
         appliedCounts = withContext(Dispatchers.IO) {
-            val usageBySignature = ModuleConfig.getAllSaved()
-                .asSequence()
-                .filter { it.enabled }
-                .groupingBy(ModuleConfig::parameterSignature)
-                .eachCount()
-            templateSignatures.associate { (templateId, configuration) ->
-                val signature = ModuleConfig.fromJson(configuration).parameterSignature()
-                templateId to (usageBySignature[signature] ?: 0)
+            val enabled = ModuleConfig.getAllSaved().filter { it.enabled }
+            val byPackage = enabled.associateBy { it.packageName }
+            val usageBySignature = enabled.groupingBy(ModuleConfig::parameterSignature).eachCount()
+            templates.associate { template ->
+                val config = ModuleConfig.fromJson(template.configuration)
+                val count = if (template.type == Template.Type.EXCLUSIVE) {
+                    val current = byPackage[template.packageName.orEmpty()]
+                    if (current?.hasSameParameters(config) == true) 1 else 0
+                } else {
+                    usageBySignature[config.parameterSignature()] ?: 0
+                }
+                template.id to count
             }
         }
     }
@@ -403,7 +430,8 @@ internal fun TemplateScreen() {
                 TemplateCard(
                     modifier = Modifier.animateItem(),
                     template = template,
-                    appliedAppCount = appliedCounts[template.id] ?: 0,
+                    appliedAppCount = appliedCounts[template.id],
+                    resumeGeneration = resumeGeneration,
                     onRequestEnable = {
                         requestEnableTemplate.value = it
                         requestEnable.value = true

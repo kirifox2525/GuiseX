@@ -30,6 +30,7 @@ import top.yukonga.miuix.kmp.icon.symbol.Prohibit
 import top.yukonga.miuix.kmp.icon.symbol.Refresh
 import top.yukonga.miuix.kmp.icon.symbol.Save
 import top.yukonga.miuix.kmp.icon.symbol.Search
+import top.yukonga.miuix.kmp.icon.symbol.Share
 import top.yukonga.miuix.kmp.icon.symbol.Sleep
 import top.yukonga.miuix.kmp.icon.symbol.SystemPersonalization
 import top.yukonga.miuix.kmp.icon.symbol.SystemUpdate
@@ -65,6 +66,7 @@ internal object GuiseIcons {
     val Randomize by lazy { MiuixIcons.Symbol.Refresh.toImageVector() }
     val Save by lazy { MiuixIcons.Symbol.Save.toImageVector() }
     val Search by lazy { MiuixIcons.Symbol.Search.toImageVector() }
+    val Share by lazy { MiuixIcons.Symbol.Share.toImageVector() }
     val DarkMode by lazy { MiuixIcons.Symbol.Sleep.toImageVector() }
     val Palette by lazy { MiuixIcons.Symbol.SystemPersonalization.toImageVector() }
     val Update by lazy { MiuixIcons.Symbol.SystemUpdate.toImageVector() }
