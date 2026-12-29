@@ -137,7 +137,7 @@
     <string name="guisex_maintainer_description">القائم على صيانة مشروع %1$s</string>
     <string name="maintainer_description">القائم على صيانة مشروع المنبع Guise Reborn</string>
     <string name="settings_original_author">المؤلف الأصلي:</string>
-    <string name="original_author_entry_description">المؤلف الأصلي لـ Guise · اضغط للتبرع له</string>
+    <string name="original_author_entry_description">المؤلف الأصلي لـ Guise</string>
     <string name="update_checking">جارٍ التحقق من التحديثات…</string>
     <string name="update_check_action">تحقق</string>
     <string name="update_already_latest">لديك أحدث إصدار (%1$s)</string>

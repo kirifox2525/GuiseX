@@ -149,7 +149,7 @@
     <string name="maintainer_description">Maintainer of the upstream Guise Reborn project</string>
     <string name="settings_original_author">Original author:</string>
     <string name="original_author_name" translatable="false">Houvven</string>
-    <string name="original_author_entry_description">Original author of Guise · Tap to donate</string>
+    <string name="original_author_entry_description">Original author of Guise</string>
     <string name="update_checking">Checking for updates…</string>
     <string name="update_check_action">Check</string>
     <string name="update_already_latest">You’re up to date (%1$s)</string>

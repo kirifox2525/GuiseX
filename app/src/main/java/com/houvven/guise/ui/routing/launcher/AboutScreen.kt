@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +17,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -470,21 +473,31 @@ private fun AboutInfoCard(
             )
         }
         GlassCard(Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
-            ArrowPreference(
-                title = stringResource(R.string.guisex_maintainer_name),
-                onClick = onKirifox,
-                summary = stringResource(R.string.guisex_maintainer_description, stringResource(R.string.app_name)),
-            )
-            ArrowPreference(
-                title = stringResource(R.string.maintainer_name),
-                onClick = onMaintainer,
-                summary = stringResource(R.string.maintainer_description),
-            )
-            ArrowPreference(
-                title = stringResource(R.string.original_author_name),
-                summary = stringResource(R.string.original_author_entry_description),
-                onClick = onDonate,
-            )
+            val rowPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
+            // Equal weights let the tallest contributor determine the height of all three rows.
+            Column(Modifier.fillMaxWidth().height(IntrinsicSize.Min)) {
+                ArrowPreference(
+                    insideMargin = rowPadding,
+                    modifier = Modifier.weight(1f),
+                    title = stringResource(R.string.guisex_maintainer_name),
+                    onClick = onKirifox,
+                    summary = stringResource(R.string.guisex_maintainer_description, stringResource(R.string.app_name)),
+                )
+                ArrowPreference(
+                    insideMargin = rowPadding,
+                    modifier = Modifier.weight(1f),
+                    title = stringResource(R.string.maintainer_name),
+                    onClick = onMaintainer,
+                    summary = stringResource(R.string.maintainer_description),
+                )
+                ArrowPreference(
+                    insideMargin = rowPadding,
+                    modifier = Modifier.weight(1f),
+                    title = stringResource(R.string.original_author_name),
+                    summary = stringResource(R.string.original_author_entry_description),
+                    onClick = onDonate,
+                )
+            }
         }
         GlassCard(Modifier.fillMaxWidth(), cornerRadius = 16.dp) {
             ArrowPreference(
