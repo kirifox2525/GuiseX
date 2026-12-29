@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.heightIn
@@ -82,7 +81,6 @@ import top.yukonga.miuix.kmp.glass.GlassCard
 import top.yukonga.miuix.kmp.glass.GlassTopAppBar
 import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
-import top.yukonga.miuix.kmp.window.WindowBottomSheet
 
 @Composable
 internal fun AboutScreen(onBack: () -> Unit) {
@@ -201,33 +199,36 @@ private fun AboutContent(
         val windowHeight = LocalWindowInfo.current.containerSize.height
         val maxHeight = with(LocalDensity.current) { windowHeight.toDp() * 0.65f }
         val ratio = bitmap.width.toFloat() / bitmap.height
-        WindowBottomSheet(show = true, onDismissRequest = { receiptCode.value = null }) {
-            Column(
-                modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(vertical = 12.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
-            ) {
-                Text(
-                    text = stringResource(
-                        when (payment) {
-                            DonatePays.ALIPAY -> R.string.donate_alipay
-                            DonatePays.WECHAT -> R.string.donate_wechat
-                        }
-                    ),
-                    style = MiuixTheme.textStyles.button,
-                )
-                Image(
-                    bitmap = bitmap,
-                    contentDescription = null,
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier
-                        .widthIn(max = minOf(320.dp, maxHeight * ratio))
-                        .fillMaxWidth()
-                        .aspectRatio(ratio)
-                        .clip(RoundedCornerShape(16.dp)),
-                )
-            }
-        }
+        val close = { receiptCode.value = null }
+        GuiseDialog(
+            onDismissRequest = close,
+            largeScreen = true,
+            title = stringResource(
+                when (payment) {
+                    DonatePays.ALIPAY -> R.string.donate_alipay
+                    DonatePays.WECHAT -> R.string.donate_wechat
+                },
+            ),
+            text = {
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Image(
+                        bitmap = bitmap,
+                        contentDescription = null,
+                        contentScale = ContentScale.Fit,
+                        modifier = Modifier
+                            .widthIn(max = minOf(320.dp, maxHeight * ratio))
+                            .fillMaxWidth()
+                            .aspectRatio(ratio)
+                            .clip(RoundedCornerShape(16.dp)),
+                    )
+                }
+            },
+            confirmButton = {
+                ActionButton(onClick = close) {
+                    Text(stringResource(R.string.close))
+                }
+            },
+        )
     }
     GuiseDialog(
         show = showDonationDialog.value,

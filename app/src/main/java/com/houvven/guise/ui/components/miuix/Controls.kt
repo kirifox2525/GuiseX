@@ -167,9 +167,11 @@ internal fun GuiseDialog(
     dismissButton: (@Composable () -> Unit)? = null,
     confirmButton: (@Composable () -> Unit)? = null,
     show: Boolean = true,
+    largeScreen: Boolean? = null,
 ) {
     GlassDialog(
         show = show,
+        largeScreen = largeScreen,
         backdrop = LocalSceneBackdrop.current,
         modifier = modifier,
         title = title,
