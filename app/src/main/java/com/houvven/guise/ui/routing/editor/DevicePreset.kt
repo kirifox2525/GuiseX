@@ -1,6 +1,20 @@
 package com.houvven.guise.ui.routing.editor
 
+import com.houvven.guise.module.PresetAdapter
 import com.houvven.guise.xposed.config.ModuleConfigState
+import java.text.Collator
+import java.util.Locale
+
+internal fun brandPresetComparator(locale: Locale): Comparator<PresetAdapter> {
+    val collator = Collator.getInstance(locale).apply { strength = Collator.PRIMARY }
+    return compareBy<PresetAdapter> {
+        when (it.label.firstOrNull() ?: ' ') {
+            in '0'..'9' -> 0
+            in 'A'..'Z', in 'a'..'z' -> 1
+            else -> 2
+        }
+    }.thenBy(collator) { it.label }.thenBy { it.value }
+}
 
 internal fun applyDevicePreset(state: ModuleConfigState, value: String) {
     state.model.value = value.substringBefore(":")

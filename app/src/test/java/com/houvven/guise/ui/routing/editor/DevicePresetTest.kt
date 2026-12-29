@@ -1,10 +1,27 @@
 package com.houvven.guise.ui.routing.editor
 
+import com.houvven.guise.module.PresetAdapter
 import com.houvven.guise.xposed.config.ModuleConfig
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class DevicePresetTest {
+    @Test
+    fun brandPickerOrdersNumbersBeforeEnglishThenChinese() {
+        val brands = listOf("小米", "vivo", "OPPO", "华为", "realme", "Google", "360", "Nothing")
+        val presets = brands.map { name ->
+            object : PresetAdapter {
+                override val label = name
+                override val value = name
+            }
+        }
+        assertEquals(
+            listOf("360", "Google", "Nothing", "OPPO", "realme", "vivo", "华为", "小米"),
+            presets.sortedWith(brandPresetComparator(Locale.CHINA)).map { it.label },
+        )
+    }
+
     @Test
     fun selectingBrandUsesCanonicalBrandAndManufacturer() {
         val state = ModuleConfig(brand = "oppo", manufacturer = "oppo").toModuleConfigState()
