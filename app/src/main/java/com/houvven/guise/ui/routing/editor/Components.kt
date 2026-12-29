@@ -24,6 +24,7 @@ import com.houvven.guise.R
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.miuix.configTextFieldColors
+import com.houvven.guise.ui.theme.itemSummary
 import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Icon
@@ -89,7 +90,7 @@ internal fun SwitchRow(state: MutableState<Boolean>, label: String, summary: Str
                 Text(
                     text = summary,
                     modifier = Modifier.padding(top = 2.dp),
-                    style = MiuixTheme.textStyles.body2,
+                    style = MiuixTheme.textStyles.itemSummary,
                     color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                 )
             }

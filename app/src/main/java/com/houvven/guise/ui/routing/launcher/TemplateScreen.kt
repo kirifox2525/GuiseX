@@ -66,6 +66,7 @@ import com.houvven.guise.xposed.config.ModuleConfigManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import com.houvven.guise.ui.theme.centeredLabel
+import com.houvven.guise.ui.theme.itemSummary
 import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.Button
 import top.yukonga.miuix.kmp.basic.HorizontalDivider
@@ -157,7 +158,7 @@ private fun TemplateCard(
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = template.description.orEmpty().ifBlank { "" },
-                    style = MiuixTheme.textStyles.body2,
+                    style = MiuixTheme.textStyles.itemSummary,
                     color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                     minLines = 1,
                     maxLines = 2,

@@ -156,7 +156,7 @@ internal fun SettingScreen(onLog: () -> Unit, onAbout: () -> Unit) {
             )
         }
 
-        Spacer(Modifier.height(UiSpacing.Gap))
+        SmallTitle(text = stringResource(R.string.settings_about))
         Card(Modifier.padding(horizontal = UiSpacing.Page).fillMaxWidth()) {
             ArrowPreference(
                 title = stringResource(R.string.action_log),

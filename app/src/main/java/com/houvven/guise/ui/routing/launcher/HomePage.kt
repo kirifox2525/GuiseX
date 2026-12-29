@@ -38,6 +38,7 @@ import com.houvven.guise.R
 import com.houvven.guise.ui.appVersionLabel
 import com.houvven.guise.ui.components.miuix.GuisePageScaffold
 import com.houvven.guise.ui.components.miuix.UiSpacing
+import com.houvven.guise.ui.theme.itemSummary
 import com.houvven.guise.ui.theme.itemTitle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -201,7 +202,7 @@ private fun HomeInfo(icon: ImageVector, title: String, value: String) {
         HomeIcon(icon)
         Column {
             Text(title, style = MiuixTheme.textStyles.itemTitle)
-            Text(value, style = MiuixTheme.textStyles.body2, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
+            Text(value, style = MiuixTheme.textStyles.itemSummary, color = MiuixTheme.colorScheme.onSurfaceVariantSummary)
         }
     }
 }

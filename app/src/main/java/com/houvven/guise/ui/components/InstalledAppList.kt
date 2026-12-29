@@ -42,6 +42,7 @@ import com.houvven.guise.module.apps.AppInfo
 import com.houvven.guise.ui.components.miuix.CheckOption
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.theme.centeredLabel
+import com.houvven.guise.ui.theme.itemSummary
 import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.SmallTitle
@@ -124,7 +125,7 @@ internal fun InstalledAppCard(
                 )
                 Text(
                     text = appInfo.packageName,
-                    style = typography.body2,
+                    style = typography.itemSummary,
                     color = colors.onSurfaceVariantSummary.copy(alpha = 0.68f),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,

@@ -10,6 +10,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.BaselineShift
+import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.text.font.FontWeight
 import androidx.core.view.WindowCompat
 import top.yukonga.miuix.kmp.theme.ColorSchemeMode
@@ -24,9 +26,17 @@ internal fun TextStyle.centeredLabel(lift: Float = 0.05f): TextStyle =
         copy(baselineShift = BaselineShift(lift))
     } else this
 
-// Match the title of Miuix BasicComponent in app-specific list and card rows.
+// Keep Latin and CJK fallback fonts in the same line box, including single-line labels.
+private val rowLineStyle = LineHeightStyle(
+    alignment = LineHeightStyle.Alignment.Center,
+    trim = LineHeightStyle.Trim.None,
+)
+
+internal val TextStyles.itemSummary: TextStyle
+    get() = body2.copy(lineHeight = 1.42.em, lineHeightStyle = rowLineStyle)
+
 internal val TextStyles.itemTitle: TextStyle
-    get() = headline1.copy(fontWeight = FontWeight.Medium)
+    get() = headline1.copy(fontWeight = FontWeight.Medium, lineHeight = 1.42.em, lineHeightStyle = rowLineStyle)
 
 @Composable
 fun GuiseTheme(
