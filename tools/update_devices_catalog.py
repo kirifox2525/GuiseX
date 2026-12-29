@@ -13,6 +13,42 @@ EXCLUDED_MODEL_KEYWORDS = {
     "zhixuan": ("hi matebook",),
     "xiaomi": ("buds", "airdots", "耳机", "cyberdog"),
 }
+# Match exact regional SKUs, not product families shared with Android devices.
+EXCLUDED_MODELS = {
+    "honor": {"HBE-B19", "HBE-B39", "MNS-B19", "MNS-B39"},  # MagicWatch 2
+    "oneplus": {"OPBBE221", "W301CN", "W301GB", "W501CN"},  # Nord Watch and first-gen Watch
+    "huawei": {
+        # WATCH GT 2 and GT 2 Pro
+        "DAN-B19", "LTN-B19", "VID-B19", "VID-B99",
+        # Excluded by catalog policy; HarmonyOS 4.x rollback availability is unconfirmed.
+        "SUP-AL90", "GRL-AL20", "KEE-AL00", "MLN-AL00", "SCA-AL00", "VDE-AL00", "VDE-AL10",
+        "HOP-AL00", "HOP-AL10", "PSN-AL00", "KLE-AL00U", "SLY-AL00", "PSD-AL80",
+        "JUY-AL80", "JUY-AL50", "CHZ-AL00", "QXS-W00", "QXS-W10", "QXS-W20",
+        "MLR-AL00", "MLR-AL10", "GEM-W00", "GEM-W10", "GEM-W40",
+        # Mainland Mate 80 and Mate X7
+        "VYG-AL00", "SGT-AL00", "SGT-AL50", "SGT-AL10", "SGU-AL10", "DEL-AL10", "DEL-AL20",
+        # MateTV, MateTV Max and MateTV Pro
+        "HD65EDIH", "HD75EDIH", "HD8XEDIH", "HD98EDIH", "HD1XEDIJ", "HD75EDIJ", "HD8XEDIJ", "HD98EDIJ",
+    },
+    "xiaomi": {
+        # Xiaomi RTOS watches and health trackers
+        "REDMIWT02", "XMWT06", "XMWTCL01", "XMWTCL02", "M2106W1", "M2108W1", "M2112W1",
+        "M2134W1", "M2135W1", "M2116W1", "M2206W1", "M2207W1", "M2313W1", "M2311W1",
+        "M2323W1", "M2425W1", "M2424W1", "M2426W1", "M2312W1", "M2502W1", "M2230W1",
+        "M2412W1", "M2530W1", "M2517W1",
+        # Redmi and POCO RTOS watches
+        "REDMIWT01", "M2102W1", "M2109W1", "M2215W1", "M2216W1", "M2309W1", "M2235W1",
+        "M2314W1", "M2315W1", "M2427W1", "M2428W1", "M2351W1", "M2352W1", "M2460W1",
+        "M2523W1", "M2131W1",
+        # Air3 SE and Air4 SE earbuds
+        "M2301E1", "M2419E1",
+    },
+    "vivo": {
+        # BlueOS watches, including iQOO
+        "WA2356A", "WA2356C", "WA2556A", "WA2556B", "WA2456A", "WA2456C", "WA2536A", "WA2536B",
+        "IWA2356A", "IWA2356C", "IWA2556A", "IWA2556B", "IWA2456A", "IWA2456C", "IWA2536A", "IWA2536C",
+    },
+}
 SUPPORTED_TYPES = {"mob", "pad", "tv", "tv_hub", "watch"}
 REQUIRED_COLUMNS = {
     "model", "dtype", "brand", "brand_title", "code", "code_alias",
@@ -58,6 +94,8 @@ def main() -> None:
         name = row["model_name"].strip()
         dtype = row["dtype"].strip()
         if not key or not model or not name or dtype not in SUPPORTED_TYPES:
+            continue
+        if model.upper() in EXCLUDED_MODELS.get(key, ()):
             continue
         folded_name = name.casefold()
         if any(word in folded_name for word in EXCLUDED_MODEL_KEYWORDS.get(key, ())):

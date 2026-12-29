@@ -4117,42 +4117,6 @@
           "alias": null
         },
         {
-          "model": "HBE-B19",
-          "name": "HONOR MagicWatch 2",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "42mm (华为终端)",
-          "alias": null
-        },
-        {
-          "model": "HBE-B39",
-          "name": "HONOR MagicWatch 2",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "42mm (荣耀终端)",
-          "alias": null
-        },
-        {
-          "model": "MNS-B19",
-          "name": "HONOR MagicWatch 2",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "46mm (华为终端)",
-          "alias": "Minos"
-        },
-        {
-          "model": "MNS-B39",
-          "name": "HONOR MagicWatch 2",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "46mm (荣耀终端)",
-          "alias": "Minos"
-        },
-        {
           "model": "HEY3-N09",
           "name": "HONOR Pad 10",
           "device": "",
@@ -9831,15 +9795,6 @@
           "alias": "Celestial"
         },
         {
-          "model": "SUP-AL90",
-          "name": "HUAWEI Mate 70 Air",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Superman"
-        },
-        {
           "model": "PLR-AL00",
           "name": "HUAWEI Mate 70 Pro",
           "device": "",
@@ -9948,33 +9903,6 @@
           "alias": "Next"
         },
         {
-          "model": "VYG-AL00",
-          "name": "HUAWEI Mate 80",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Voyager"
-        },
-        {
-          "model": "SGT-AL00",
-          "name": "HUAWEI Mate 80 Pro",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": "麒麟 9030 Pro",
-          "alias": "Sagittarius"
-        },
-        {
-          "model": "SGT-AL50",
-          "name": "HUAWEI Mate 80 Pro",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": "麒麟 9030",
-          "alias": "Sagittarius"
-        },
-        {
           "model": "SGT-LX9",
           "name": "HUAWEI Mate 80 Pro",
           "device": "",
@@ -9982,24 +9910,6 @@
           "type": "mob",
           "versionName": null,
           "alias": "Sagittarius"
-        },
-        {
-          "model": "SGT-AL10",
-          "name": "HUAWEI Mate 80 Pro Max",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Sagittarius"
-        },
-        {
-          "model": "SGU-AL10",
-          "name": "HUAWEI Mate 80 RS 非凡大师",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "SagittariusU"
         },
         {
           "model": "MHA-AL00",
@@ -10236,24 +10146,6 @@
           "alias": "Iceland"
         },
         {
-          "model": "DEL-AL10",
-          "name": "HUAWEI Mate X7",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Delphi"
-        },
-        {
-          "model": "DEL-AL20",
-          "name": "HUAWEI Mate X7",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": "典藏版",
-          "alias": "Delphi"
-        },
-        {
           "model": "DEL-LX9",
           "name": "HUAWEI Mate X7",
           "device": "",
@@ -10274,15 +10166,6 @@
         {
           "model": "GRL-AL10",
           "name": "HUAWEI Mate XT 非凡大师",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Greenlan"
-        },
-        {
-          "model": "GRL-AL20",
-          "name": "HUAWEI Mate XTs 非凡大师",
           "device": "",
           "code": null,
           "type": "mob",
@@ -10794,51 +10677,6 @@
           "alias": "AgassiRK"
         },
         {
-          "model": "QXS-W00",
-          "name": "HUAWEI MatePad Edge",
-          "device": "",
-          "code": null,
-          "type": "pad",
-          "versionName": null,
-          "alias": "Qianxuesen"
-        },
-        {
-          "model": "QXS-W10",
-          "name": "HUAWEI MatePad Edge",
-          "device": "",
-          "code": null,
-          "type": "pad",
-          "versionName": "24GB+1TB",
-          "alias": "Qianxuesen"
-        },
-        {
-          "model": "QXS-W20",
-          "name": "HUAWEI MatePad Edge",
-          "device": "",
-          "code": null,
-          "type": "pad",
-          "versionName": "液冷版",
-          "alias": "Qianxuesen"
-        },
-        {
-          "model": "MLR-AL00",
-          "name": "HUAWEI MatePad Mini",
-          "device": "",
-          "code": null,
-          "type": "pad",
-          "versionName": "悦读版 8.8 英寸",
-          "alias": "Mclaren"
-        },
-        {
-          "model": "MLR-AL10",
-          "name": "HUAWEI MatePad Mini",
-          "device": "",
-          "code": null,
-          "type": "pad",
-          "versionName": "8.8 英寸",
-          "alias": "Mclaren"
-        },
-        {
           "model": "MLR-W09",
           "name": "HUAWEI MatePad Mini",
           "device": "",
@@ -11199,15 +11037,6 @@
           "alias": "Weber"
         },
         {
-          "model": "GEM-W00",
-          "name": "HUAWEI MatePad Pro Max",
-          "device": "",
-          "code": null,
-          "type": "pad",
-          "versionName": "13.2 英寸 Wi-Fi 版",
-          "alias": "Gellman"
-        },
-        {
           "model": "GEM-W09",
           "name": "HUAWEI MatePad Pro Max",
           "device": "",
@@ -11215,24 +11044,6 @@
           "type": "pad",
           "versionName": "13.2 Wi-Fi",
           "alias": null
-        },
-        {
-          "model": "GEM-W10",
-          "name": "HUAWEI MatePad Pro Max",
-          "device": "",
-          "code": null,
-          "type": "pad",
-          "versionName": "13.2 英寸 Wi-Fi 版 (20GB+1TB)",
-          "alias": "Gellman"
-        },
-        {
-          "model": "GEM-W40",
-          "name": "HUAWEI MatePad Pro Max",
-          "device": "",
-          "code": null,
-          "type": "pad",
-          "versionName": "13.2 英寸 悦享款 Wi-Fi 版",
-          "alias": "Gellman"
         },
         {
           "model": "AGS3K-AL20",
@@ -12909,33 +12720,6 @@
           "alias": "LamarrU"
         },
         {
-          "model": "KEE-AL00",
-          "name": "HUAWEI Pura 90",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Klee"
-        },
-        {
-          "model": "MLN-AL00",
-          "name": "HUAWEI Pura 90 Pro",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Malena"
-        },
-        {
-          "model": "SCA-AL00",
-          "name": "HUAWEI Pura 90 Pro Max",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Sicilia"
-        },
-        {
           "model": "MLN-LX9",
           "name": "HUAWEI Pura 90s Pro",
           "device": "",
@@ -12952,42 +12736,6 @@
           "type": "mob",
           "versionName": null,
           "alias": "Sicilia"
-        },
-        {
-          "model": "VDE-AL00",
-          "name": "HUAWEI Pura X",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Verde"
-        },
-        {
-          "model": "VDE-AL10",
-          "name": "HUAWEI Pura X",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": "典藏版",
-          "alias": "Verde"
-        },
-        {
-          "model": "HOP-AL00",
-          "name": "HUAWEI Pura X Max",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Hope"
-        },
-        {
-          "model": "HOP-AL10",
-          "name": "HUAWEI Pura X Max",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": "典藏版",
-          "alias": "Hope"
         },
         {
           "model": "LEO-DLXXU",
@@ -13357,42 +13105,6 @@
           "type": "watch",
           "versionName": "时尚版/运动版",
           "alias": null
-        },
-        {
-          "model": "DAN-B19",
-          "name": "HUAWEI WATCH GT 2",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "42mm",
-          "alias": null
-        },
-        {
-          "model": "LTN-B19",
-          "name": "HUAWEI WATCH GT 2",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "46mm",
-          "alias": null
-        },
-        {
-          "model": "VID-B19",
-          "name": "HUAWEI WATCH GT 2 Pro",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "Vidar"
-        },
-        {
-          "model": "VID-B99",
-          "name": "HUAWEI WATCH GT 2 Pro",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "ECG",
-          "alias": "Vidar"
         },
         {
           "model": "OCF-B29",
@@ -14475,15 +14187,6 @@
           "alias": "Santiago"
         },
         {
-          "model": "PSN-AL00",
-          "name": "HUAWEI nova 15",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Pushkin"
-        },
-        {
           "model": "PSN-LX9",
           "name": "HUAWEI nova 15",
           "device": "",
@@ -14502,15 +14205,6 @@
           "alias": "Chenzhen"
         },
         {
-          "model": "KLE-AL00U",
-          "name": "HUAWEI nova 15 Pro",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Klee"
-        },
-        {
           "model": "KLE-LX9",
           "name": "HUAWEI nova 15 Pro",
           "device": "",
@@ -14518,15 +14212,6 @@
           "type": "mob",
           "versionName": null,
           "alias": "Klee"
-        },
-        {
-          "model": "SLY-AL00",
-          "name": "HUAWEI nova 15 Ultra",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Shelley"
         },
         {
           "model": "EMA-AL00U",
@@ -15314,15 +14999,6 @@
         {
           "model": "PSD-AL00",
           "name": "HUAWEI nova Flip",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Poseidon"
-        },
-        {
-          "model": "PSD-AL80",
-          "name": "HUAWEI nova Flip S",
           "device": "",
           "code": null,
           "type": "mob",
@@ -17562,78 +17238,6 @@
           "alias": null
         },
         {
-          "model": "HD65EDIH",
-          "name": "华为智慧屏 MateTV",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "65 英寸",
-          "alias": null
-        },
-        {
-          "model": "HD75EDIH",
-          "name": "华为智慧屏 MateTV",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 英寸",
-          "alias": null
-        },
-        {
-          "model": "HD8XEDIH",
-          "name": "华为智慧屏 MateTV",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85 英寸",
-          "alias": null
-        },
-        {
-          "model": "HD98EDIH",
-          "name": "华为智慧屏 MateTV",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "98 英寸",
-          "alias": null
-        },
-        {
-          "model": "HD1XEDIJ",
-          "name": "华为智慧屏 MateTV Max",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "110 英寸",
-          "alias": null
-        },
-        {
-          "model": "HD75EDIJ",
-          "name": "华为智慧屏 MateTV Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "75 英寸",
-          "alias": null
-        },
-        {
-          "model": "HD8XEDIJ",
-          "name": "华为智慧屏 MateTV Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "85 英寸",
-          "alias": null
-        },
-        {
-          "model": "HD98EDIJ",
-          "name": "华为智慧屏 MateTV Pro",
-          "device": "",
-          "code": null,
-          "type": "tv",
-          "versionName": "98 英寸",
-          "alias": null
-        },
-        {
           "model": "HD55DESU",
           "name": "华为智慧屏 S Pro",
           "device": "",
@@ -19180,33 +18784,6 @@
           "type": "mob",
           "versionName": "移动 4G+ 版",
           "alias": "Jackman"
-        },
-        {
-          "model": "JUY-AL80",
-          "name": "华为畅享 90",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Judy"
-        },
-        {
-          "model": "JUY-AL50",
-          "name": "华为畅享 90 Plus",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Judy"
-        },
-        {
-          "model": "CHZ-AL00",
-          "name": "华为畅享 90 Pro Max",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": "Chenzhen"
         },
         {
           "model": "POT-AL00a",
@@ -23012,15 +22589,6 @@
           "alias": "cetus"
         },
         {
-          "model": "REDMIWT02",
-          "name": "Mi Watch Lite",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "国际版",
-          "alias": null
-        },
-        {
           "model": "M2006C3MI",
           "name": "POCO C3",
           "device": "C3M",
@@ -23820,15 +23388,6 @@
           "type": "pad",
           "versionName": "国际版",
           "alias": "uke"
-        },
-        {
-          "model": "M2131W1",
-          "name": "POCO Watch",
-          "device": "K65",
-          "code": "K65",
-          "type": "watch",
-          "versionName": null,
-          "alias": "K65"
         },
         {
           "model": "M1912G7BI",
@@ -24972,33 +24531,6 @@
           "type": "mob",
           "versionName": null,
           "alias": "dash"
-        },
-        {
-          "model": "M2427W1",
-          "name": "REDMI Watch 5",
-          "device": "O65",
-          "code": "O65",
-          "type": "watch",
-          "versionName": "蓝牙版",
-          "alias": "O65"
-        },
-        {
-          "model": "M2428W1",
-          "name": "REDMI Watch 5",
-          "device": "O65",
-          "code": "O65",
-          "type": "watch",
-          "versionName": "eSIM 版",
-          "alias": "O65"
-        },
-        {
-          "model": "M2523W1",
-          "name": "REDMI Watch 6",
-          "device": "P65",
-          "code": "P65",
-          "type": "watch",
-          "versionName": null,
-          "alias": "P65"
         },
         {
           "model": "21061119AG",
@@ -27755,114 +27287,6 @@
           "alias": "peridot"
         },
         {
-          "model": "REDMIWT01",
-          "name": "Redmi Watch",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "M2102W1",
-          "name": "Redmi Watch 2",
-          "device": "K65",
-          "code": "K65",
-          "type": "watch",
-          "versionName": null,
-          "alias": "K65"
-        },
-        {
-          "model": "M2109W1",
-          "name": "Redmi Watch 2 Lite",
-          "device": "K65B",
-          "code": "K65B",
-          "type": "watch",
-          "versionName": "国际版",
-          "alias": "K65B"
-        },
-        {
-          "model": "M2215W1",
-          "name": "Redmi Watch 3",
-          "device": "M65",
-          "code": "M65",
-          "type": "watch",
-          "versionName": "国行版",
-          "alias": "M65"
-        },
-        {
-          "model": "M2216W1",
-          "name": "Redmi Watch 3",
-          "device": "M65",
-          "code": "M65",
-          "type": "watch",
-          "versionName": "国际版",
-          "alias": "M65"
-        },
-        {
-          "model": "M2235W1",
-          "name": "Redmi Watch 3 Active",
-          "device": "M65A",
-          "code": "M65A",
-          "type": "watch",
-          "versionName": "国际版",
-          "alias": "M65A"
-        },
-        {
-          "model": "M2309W1",
-          "name": "Redmi Watch 3 青春版",
-          "device": "M65A",
-          "code": "M65A",
-          "type": "watch",
-          "versionName": null,
-          "alias": "M65A"
-        },
-        {
-          "model": "M2314W1",
-          "name": "Redmi Watch 4",
-          "device": "N65",
-          "code": "N65",
-          "type": "watch",
-          "versionName": "国行版",
-          "alias": "N65"
-        },
-        {
-          "model": "M2315W1",
-          "name": "Redmi Watch 4",
-          "device": "N65",
-          "code": "N65",
-          "type": "watch",
-          "versionName": "国际版",
-          "alias": "N65"
-        },
-        {
-          "model": "M2351W1",
-          "name": "Redmi Watch 5 Active",
-          "device": "N65A",
-          "code": "N65A",
-          "type": "watch",
-          "versionName": "印度版",
-          "alias": "N65A"
-        },
-        {
-          "model": "M2352W1",
-          "name": "Redmi Watch 5 Lite",
-          "device": "N65B",
-          "code": "N65B",
-          "type": "watch",
-          "versionName": "印度版",
-          "alias": "N65B"
-        },
-        {
-          "model": "M2460W1",
-          "name": "Redmi Watch Move",
-          "device": "N65C",
-          "code": "N65C",
-          "type": "watch",
-          "versionName": "印度版",
-          "alias": "N65C"
-        },
-        {
           "model": "M1810F6G",
           "name": "Redmi Y3",
           "device": "F6",
@@ -28610,15 +28034,6 @@
           "alias": "warhol"
         },
         {
-          "model": "M2301E1",
-          "name": "Xiaomi Air3 SE",
-          "device": "M79B",
-          "code": "M79B",
-          "type": "watch",
-          "versionName": null,
-          "alias": "M79B"
-        },
-        {
           "model": "2109119BC",
           "name": "Xiaomi Civi",
           "device": "K9B",
@@ -28941,168 +28356,6 @@
           "type": "watch",
           "versionName": "LTE",
           "alias": "grasslte"
-        },
-        {
-          "model": "M2106W1",
-          "name": "Xiaomi Watch Color 2",
-          "device": "K63",
-          "code": "K63",
-          "type": "watch",
-          "versionName": null,
-          "alias": "K63"
-        },
-        {
-          "model": "M2108W1",
-          "name": "Xiaomi Watch S1",
-          "device": "K62",
-          "code": "K62",
-          "type": "watch",
-          "versionName": "国行版",
-          "alias": "K62"
-        },
-        {
-          "model": "M2112W1",
-          "name": "Xiaomi Watch S1",
-          "device": "K62",
-          "code": "K62",
-          "type": "watch",
-          "versionName": "国际版",
-          "alias": "K62"
-        },
-        {
-          "model": "M2116W1",
-          "name": "Xiaomi Watch S1 Active",
-          "device": "K63",
-          "code": "K63",
-          "type": "watch",
-          "versionName": "国际版",
-          "alias": "K63"
-        },
-        {
-          "model": "M2134W1",
-          "name": "Xiaomi Watch S1 Pro",
-          "device": "L61",
-          "code": "L61",
-          "type": "watch",
-          "versionName": "国行版",
-          "alias": "L61"
-        },
-        {
-          "model": "M2135W1",
-          "name": "Xiaomi Watch S1 Pro",
-          "device": "L61",
-          "code": "L61",
-          "type": "watch",
-          "versionName": "国际版",
-          "alias": "L61"
-        },
-        {
-          "model": "M2206W1",
-          "name": "Xiaomi Watch S2",
-          "device": "M62",
-          "code": "M62",
-          "type": "watch",
-          "versionName": "42mm",
-          "alias": "M62"
-        },
-        {
-          "model": "M2207W1",
-          "name": "Xiaomi Watch S2",
-          "device": "M62",
-          "code": "M62",
-          "type": "watch",
-          "versionName": "46mm",
-          "alias": "M62"
-        },
-        {
-          "model": "M2311W1",
-          "name": "Xiaomi Watch S3",
-          "device": "N62",
-          "code": "N62",
-          "type": "watch",
-          "versionName": "eSIM 版 国行版",
-          "alias": "N62"
-        },
-        {
-          "model": "M2313W1",
-          "name": "Xiaomi Watch S3",
-          "device": "N62",
-          "code": "N62",
-          "type": "watch",
-          "versionName": "蓝牙版 国行版",
-          "alias": "N62"
-        },
-        {
-          "model": "M2323W1",
-          "name": "Xiaomi Watch S3",
-          "device": "N62",
-          "code": "N62",
-          "type": "watch",
-          "versionName": "蓝牙版 国际版",
-          "alias": "N62"
-        },
-        {
-          "model": "M2424W1",
-          "name": "Xiaomi Watch S4",
-          "device": "O62",
-          "code": "O62",
-          "type": "watch",
-          "versionName": "eSIM 版",
-          "alias": "O62"
-        },
-        {
-          "model": "M2425W1",
-          "name": "Xiaomi Watch S4",
-          "device": "O62",
-          "code": "O62",
-          "type": "watch",
-          "versionName": "蓝牙版",
-          "alias": "O62"
-        },
-        {
-          "model": "M2426W1",
-          "name": "Xiaomi Watch S4",
-          "device": "O62",
-          "code": "O62",
-          "type": "watch",
-          "versionName": "eSIM 15 周年纪念版",
-          "alias": "O62"
-        },
-        {
-          "model": "M2502W1",
-          "name": "Xiaomi Watch S4 41mm",
-          "device": "O63",
-          "code": "O63",
-          "type": "watch",
-          "versionName": null,
-          "alias": "O63"
-        },
-        {
-          "model": "M2312W1",
-          "name": "Xiaomi Watch S4 Sport",
-          "device": "N62S",
-          "code": "N62S",
-          "type": "watch",
-          "versionName": "eSIM 版",
-          "alias": "N62S"
-        },
-        {
-          "model": "M2517W1",
-          "name": "Xiaomi Watch S5",
-          "device": "P62",
-          "code": "P62",
-          "type": "watch",
-          "versionName": "eSIM 版",
-          "alias": "P62"
-        },
-        {
-          "model": "M2530W1",
-          "name": "Xiaomi Watch S5",
-          "device": "P62",
-          "code": "P62",
-          "type": "watch",
-          "versionName": "蓝牙版",
-          "alias": "P62"
         },
         {
           "model": "MI-ONE",
@@ -29978,15 +29231,6 @@
           "alias": "laurel_sprout"
         },
         {
-          "model": "M2419E1",
-          "name": "小米 Air4 SE",
-          "device": "N79",
-          "code": "N79",
-          "type": "watch",
-          "versionName": null,
-          "alias": "N79"
-        },
-        {
           "model": "M1904F3BC",
           "name": "小米 CC9",
           "device": "F3B",
@@ -30473,33 +29717,6 @@
           "alias": "baiji"
         },
         {
-          "model": "XMWT06",
-          "name": "小米手表 Color",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "XMWTCL01",
-          "name": "小米手表 Color",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "运动版 国行版",
-          "alias": null
-        },
-        {
-          "model": "XMWTCL02",
-          "name": "小米手表 Color",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "运动版 国际版",
-          "alias": null
-        },
-        {
           "model": "2503CVPC6C",
           "name": "小米汽车后排移动控制屏",
           "device": "P802",
@@ -30534,24 +29751,6 @@
           "type": "pad",
           "versionName": null,
           "alias": "Babel"
-        },
-        {
-          "model": "M2230W1",
-          "name": "小米腕部心电血压记录仪",
-          "device": "N60",
-          "code": "N60",
-          "type": "watch",
-          "versionName": "Xiaomi Watch H1",
-          "alias": "N60"
-        },
-        {
-          "model": "M2412W1",
-          "name": "小米腕部血压记录仪",
-          "device": "N60E",
-          "code": "N60E",
-          "type": "watch",
-          "versionName": "Xiaomi Watch H1 E",
-          "alias": "N60E"
         },
         {
           "model": "2013028",
@@ -41654,15 +40853,6 @@
           "alias": "hilda"
         },
         {
-          "model": "OPBBE221",
-          "name": "一加 Nord Watch",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": null,
-          "alias": "newton"
-        },
-        {
           "model": "CPH2551",
           "name": "一加 Open",
           "device": "",
@@ -41958,33 +41148,6 @@
           "type": "mob",
           "versionName": "北美版",
           "alias": "onyx"
-        },
-        {
-          "model": "W301CN",
-          "name": "一加手表",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "国行版 / Cyberpunk 2077 限定版",
-          "alias": null
-        },
-        {
-          "model": "W301GB",
-          "name": "一加手表",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "国际版 / 钴合金限定版 (国际) / 哈利波特限定版",
-          "alias": null
-        },
-        {
-          "model": "W501CN",
-          "name": "一加手表",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "钴合金限定版 (国行)",
-          "alias": null
         },
         {
           "model": "OPWW234",
@@ -65426,78 +64589,6 @@
           "alias": null
         },
         {
-          "model": "WA2356A",
-          "name": "WATCH 3",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "eSIM 版 / ECG 版",
-          "alias": null
-        },
-        {
-          "model": "WA2356C",
-          "name": "WATCH 3",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "蓝牙版",
-          "alias": null
-        },
-        {
-          "model": "WA2556A",
-          "name": "WATCH 5",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "蓝牙版",
-          "alias": null
-        },
-        {
-          "model": "WA2556B",
-          "name": "WATCH 5",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "eSIM 版",
-          "alias": null
-        },
-        {
-          "model": "WA2456A",
-          "name": "WATCH GT",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "eSIM 版",
-          "alias": null
-        },
-        {
-          "model": "WA2456C",
-          "name": "WATCH GT",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "蓝牙版",
-          "alias": null
-        },
-        {
-          "model": "WA2536A",
-          "name": "WATCH GT 2",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "蓝牙版",
-          "alias": null
-        },
-        {
-          "model": "WA2536B",
-          "name": "WATCH GT 2",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "eSIM 版",
-          "alias": null
-        },
-        {
           "model": "V2256A",
           "name": "X Flip",
           "device": "",
@@ -69636,78 +68727,6 @@
           "type": "mob",
           "versionName": null,
           "alias": "PD2180G"
-        },
-        {
-          "model": "iWA2356A",
-          "name": "iQOO WATCH",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "eSIM 版",
-          "alias": null
-        },
-        {
-          "model": "iWA2356C",
-          "name": "iQOO WATCH",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "蓝牙版",
-          "alias": null
-        },
-        {
-          "model": "iWA2556A",
-          "name": "iQOO WATCH 5",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "蓝牙版",
-          "alias": null
-        },
-        {
-          "model": "iWA2556B",
-          "name": "iQOO WATCH 5",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "eSIM 版",
-          "alias": null
-        },
-        {
-          "model": "iWA2456A",
-          "name": "iQOO WATCH GT",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "eSIM 版",
-          "alias": null
-        },
-        {
-          "model": "iWA2456C",
-          "name": "iQOO WATCH GT",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "蓝牙版",
-          "alias": null
-        },
-        {
-          "model": "iWA2536A",
-          "name": "iQOO WATCH GT 2",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "蓝牙版",
-          "alias": null
-        },
-        {
-          "model": "iWA2536C",
-          "name": "iQOO WATCH GT 2",
-          "device": "",
-          "code": null,
-          "type": "watch",
-          "versionName": "eSIM 版",
-          "alias": null
         },
         {
           "model": "V1986A",
