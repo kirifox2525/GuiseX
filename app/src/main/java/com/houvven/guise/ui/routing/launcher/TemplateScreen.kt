@@ -29,7 +29,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -37,7 +36,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -46,6 +44,7 @@ import com.houvven.guise.R
 import com.houvven.guise.db.Template
 import com.houvven.guise.db.TemplateTransfer
 import com.houvven.guise.ui.GlobalSnackbarHost
+import com.houvven.guise.ui.components.AppIcon
 import com.houvven.guise.ui.components.ListNavigationArrow
 import com.houvven.guise.ui.components.ListTypeTag
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
@@ -57,7 +56,7 @@ import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
 import top.yukonga.miuix.kmp.blur.layerBackdrop
 import com.houvven.guise.ui.components.simplify.SimplifyDropdownMenuItem
-import com.houvven.guise.ui.components.simplify.SimplifyImage
+import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.ui.routing.LocalNavigator
 import com.houvven.guise.ui.routing.GuiseRoute
@@ -97,35 +96,13 @@ private fun TemplateCard(
     val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val isExclusive = template.type == Template.Type.EXCLUSIVE
-    val exclusiveIcon = remember(isExclusive, template.packageName) {
-        if (!isExclusive) {
-            null
-        } else {
-            template.packageName?.let { packageName ->
-                runCatching {
-                    context.packageManager.getApplicationIcon(packageName)
-                        .toBitmap()
-                        .asImageBitmap()
-                }.getOrNull()
-            }
-        }
+    val packageName = template.packageName.orEmpty()
+    val installed = remember(isExclusive, packageName) {
+        !isExclusive || (packageName.isNotBlank() && runCatching {
+            context.packageManager.getApplicationInfo(packageName, 0)
+        }.isSuccess)
     }
-    val installed = !isExclusive || exclusiveIcon != null
     var expanded by remember { mutableStateOf(false) }
-
-    val headIcon = @Composable {
-        if (isExclusive) {
-            val modifier = Modifier.size(24.dp)
-            if (exclusiveIcon == null) {
-                SimplifyImage(
-                    GuiseIcons.Unavailable,
-                    modifier = modifier,
-                )
-            } else {
-                SimplifyImage(exclusiveIcon, modifier)
-            }
-        }
-    }
 
     val content = @Composable {
         Row(
@@ -134,10 +111,15 @@ private fun TemplateCard(
                 .padding(horizontal = UiSpacing.Content, vertical = UiSpacing.Gap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            headIcon()
-            if (isExclusive) {
-                Spacer(modifier = Modifier.width(UiSpacing.Gap))
+            val iconModifier = Modifier.size(36.dp)
+            when {
+                !isExclusive -> Box(iconModifier, contentAlignment = Alignment.Center) {
+                    SimplifyIcon(GuiseIcons.Notes, Modifier.size(24.dp))
+                }
+                !installed -> SimplifyIcon(GuiseIcons.Unavailable, iconModifier)
+                else -> AppIcon(packageName, iconModifier)
             }
+            Spacer(modifier = Modifier.width(UiSpacing.Gap))
             Column(modifier = Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
@@ -154,16 +136,15 @@ private fun TemplateCard(
                         inlineTitle = true,
                     )
                 }
-                if (!template.description.isNullOrBlank()) {
-                    Spacer(modifier = Modifier.height(2.dp))
-                    Text(
-                        text = template.description!!,
-                        style = MiuixTheme.textStyles.body2,
-                        color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+                Spacer(modifier = Modifier.height(2.dp))
+                Text(
+                    text = template.description.orEmpty().ifBlank { "" },
+                    style = MiuixTheme.textStyles.body2,
+                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                    minLines = 1,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
             }
             Text(
                 modifier = Modifier.padding(start = 8.dp),

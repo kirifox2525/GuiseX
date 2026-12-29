@@ -25,6 +25,7 @@ import top.yukonga.miuix.kmp.icon.symbol.Info
 import top.yukonga.miuix.kmp.icon.symbol.ListView
 import top.yukonga.miuix.kmp.icon.symbol.More
 import top.yukonga.miuix.kmp.icon.symbol.Profile
+import top.yukonga.miuix.kmp.icon.symbol.Notes
 import top.yukonga.miuix.kmp.icon.symbol.Prohibit
 import top.yukonga.miuix.kmp.icon.symbol.Refresh
 import top.yukonga.miuix.kmp.icon.symbol.Save
@@ -34,6 +35,7 @@ import top.yukonga.miuix.kmp.icon.symbol.SystemPersonalization
 import top.yukonga.miuix.kmp.icon.symbol.SystemUpdate
 import top.yukonga.miuix.kmp.icon.symbol.Tune
 import top.yukonga.miuix.kmp.icon.symbol.Wallet
+import top.yukonga.miuix.kmp.symbol.SymbolWeights
 import top.yukonga.miuix.kmp.symbol.toImageVector
 
 // Decode each symbol once, only when its first consumer is displayed.
@@ -58,6 +60,7 @@ internal object GuiseIcons {
     val Presets by lazy { MiuixIcons.Symbol.ListView.toImageVector() }
     val More by lazy { MiuixIcons.Symbol.More.toImageVector() }
     val Profile by lazy { MiuixIcons.Symbol.Profile.toImageVector() }
+    val Notes by lazy { MiuixIcons.Symbol.Notes.toImageVector(weight = SymbolWeights.Medium) }
     val Unavailable by lazy { MiuixIcons.Symbol.Prohibit.toImageVector() }
     val Randomize by lazy { MiuixIcons.Symbol.Refresh.toImageVector() }
     val Save by lazy { MiuixIcons.Symbol.Save.toImageVector() }
