@@ -216,7 +216,7 @@ private fun ConfigEditorItems(
                     .map { device ->
                         val name = device.versionName?.let { "${device.name} ($it)" } ?: device.name
                         object : PresetAdapter {
-                            override val label: String = "$name 路 ${device.model}"
+                            override val label: String = "$name · ${device.model}"
                             override val value: String = "${device.model}:${device.resolvedDevice()}"
                         }
                     },
