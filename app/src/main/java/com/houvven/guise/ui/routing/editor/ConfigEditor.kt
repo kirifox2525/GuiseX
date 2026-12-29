@@ -34,6 +34,7 @@ import androidx.compose.ui.platform.LocalFocusManager
 import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -64,6 +65,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
@@ -121,6 +123,12 @@ private val brandLabels = mapOf(
     "zhixuan" to R.string.brand_zhixuan,
     "zte" to R.string.brand_zte,
 )
+
+private class ModelPreset(
+    override val label: String,
+    val model: String,
+    override val value: String,
+) : PresetAdapter
 
 private class PresetMenu(
     val title: String,
@@ -215,10 +223,11 @@ private fun ConfigEditorItems(
                     .orEmpty()
                     .map { device ->
                         val name = device.versionName?.let { "${device.name} ($it)" } ?: device.name
-                        object : PresetAdapter {
-                            override val label: String = "$name · ${device.model}"
-                            override val value: String = "${device.model}:${device.resolvedDevice()}"
-                        }
+                        ModelPreset(
+                            label = name,
+                            model = device.model,
+                            value = "${device.model}:${device.resolvedDevice()}",
+                        )
                     },
                 showOperateIcon = deviceCatalog != null && selectedDatabaseBrandKey != null,
                 setValue = { value ->
@@ -511,7 +520,20 @@ internal fun ConfigEditorView(
                         Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(12.dp),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Text(preset.label, textAlign = TextAlign.Center)
+                        if (preset is ModelPreset) {
+                            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                Text(preset.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(
+                                    text = preset.model,
+                                    style = MiuixTheme.textStyles.body2,
+                                    color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        } else {
+                            Text(preset.label, textAlign = TextAlign.Center)
+                        }
                     }
                 }
             }
