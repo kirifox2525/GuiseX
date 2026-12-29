@@ -21,7 +21,7 @@ class DeviceCatalogTest {
         assertEquals(1, catalog.schemaVersion)
         assertEquals("e950666a1e7a485f9853b7877791080c452ad72f", catalog.sourceRevision)
         assertEquals(25, catalog.brands.size)
-        assertEquals(7_732, catalog.brands.sumOf { it.models.size })
+        assertEquals(7_729, catalog.brands.sumOf { it.models.size })
         assertEquals(catalog.brands.size, catalog.brands.map { it.key }.distinct().size)
 
         assertTrue(catalog.brands.none { it.key.equals("apple", ignoreCase = true) })
@@ -43,6 +43,9 @@ class DeviceCatalogTest {
     fun catalogKeepsMiPad2AndExcludesUnsupportedVariants() {
         val xiaomi = requireNotNull(catalog.brandByKey("xiaomi"))
         assertTrue(xiaomi.models.any { it.model == "2015716" })
+        val samsung = requireNotNull(catalog.brandByKey("samsung"))
+        assertTrue(samsung.models.none { it.model in setOf("SM-W700", "SCH-W699", "SCH-W799") })
+        assertTrue(samsung.models.any { it.model == "SM-W2019" })
         val meizu = requireNotNull(catalog.brandByKey("meizu"))
         assertTrue(meizu.models.none { it.model in setOf("M8", "M8SE", "M460A") })
         assertTrue(meizu.models.any { it.model == "M810H" })

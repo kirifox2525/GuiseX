@@ -15,6 +15,7 @@ EXCLUDED_MODEL_KEYWORDS = {
 }
 # Match exact regional SKUs, not product families shared with Android devices.
 EXCLUDED_MODELS = {
+    "samsung": {"SM-W700", "SCH-W699", "SCH-W799"},  # Windows TabPro S and feature phones
     "oppo": {
         "OWW206", "OWW208", "OWW262", "OWWE201", "OWWE262",
     },

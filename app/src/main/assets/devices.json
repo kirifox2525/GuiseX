@@ -57977,15 +57977,6 @@
           "alias": "millet3g"
         },
         {
-          "model": "SM-W700",
-          "name": "Galaxy TabPro S",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": "WLAN",
-          "alias": null
-        },
-        {
           "model": "SM-L7050",
           "name": "Galaxy Watch Ultra",
           "device": "",
@@ -59766,24 +59757,6 @@
           "type": "mob",
           "versionName": null,
           "alias": "q7q"
-        },
-        {
-          "model": "SCH-W699",
-          "name": "三星 W699",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": null
-        },
-        {
-          "model": "SCH-W799",
-          "name": "三星 W799",
-          "device": "",
-          "code": null,
-          "type": "mob",
-          "versionName": null,
-          "alias": null
         },
         {
           "model": "SCH-W899",
