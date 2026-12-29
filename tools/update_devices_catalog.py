@@ -7,6 +7,12 @@ import json
 from pathlib import Path
 
 EXCLUDED_BRANDS = {"apple"}
+# Some upstream phone, tablet and watch entries are laptops or accessories.
+EXCLUDED_MODEL_KEYWORDS = {
+    "honor": ("magicbook", "笔记本", "游戏本"),
+    "zhixuan": ("hi matebook",),
+    "xiaomi": ("buds", "airdots", "耳机", "cyberdog"),
+}
 SUPPORTED_TYPES = {"mob", "pad", "tv", "tv_hub", "watch"}
 REQUIRED_COLUMNS = {
     "model", "dtype", "brand", "brand_title", "code", "code_alias",
@@ -52,6 +58,9 @@ def main() -> None:
         name = row["model_name"].strip()
         dtype = row["dtype"].strip()
         if not key or not model or not name or dtype not in SUPPORTED_TYPES:
+            continue
+        folded_name = name.casefold()
+        if any(word in folded_name for word in EXCLUDED_MODEL_KEYWORDS.get(key, ())):
             continue
         if key not in identities:
             unknown_brands.add(key)

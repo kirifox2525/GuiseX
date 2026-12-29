@@ -21,7 +21,7 @@ class DeviceCatalogTest {
         assertEquals(1, catalog.schemaVersion)
         assertEquals("e950666a1e7a485f9853b7877791080c452ad72f", catalog.sourceRevision)
         assertEquals(25, catalog.brands.size)
-        assertEquals(8_075, catalog.brands.sumOf { it.models.size })
+        assertEquals(7_875, catalog.brands.sumOf { it.models.size })
         assertEquals(catalog.brands.size, catalog.brands.map { it.key }.distinct().size)
 
         assertTrue(catalog.brands.none { it.key.equals("apple", ignoreCase = true) })
