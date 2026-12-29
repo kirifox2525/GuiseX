@@ -148,7 +148,7 @@ internal fun TemplateTransferDialog(
                     TransferChoice(GuiseIcons.Document, stringResource(R.string.export_json_file)) {
                         exportJson(mode.templates)
                     }
-                    TransferChoice(GuiseIcons.Scan, stringResource(R.string.show_qr_code)) {
+                    TransferChoice(GuiseIcons.QrCode, stringResource(R.string.show_qr_code)) {
                         createQr(mode.templates)
                     }
                 }

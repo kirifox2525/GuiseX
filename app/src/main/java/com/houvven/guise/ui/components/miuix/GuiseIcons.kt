@@ -69,6 +69,7 @@ internal object GuiseIcons {
     val Unavailable by lazy { MiuixIcons.Symbol.Prohibit.toImageVector() }
     val Randomize by lazy { MiuixIcons.Symbol.Refresh.toImageVector() }
     val Save by lazy { MiuixIcons.Symbol.Save.toImageVector() }
+    val QrCode by lazy { MiuixIcons.Symbol.QrCode.toImageVector() }
     val Scan by lazy { MiuixIcons.Symbol.Scan.toImageVector() }
     val Link by lazy { MiuixIcons.Symbol.Link.toImageVector() }
     val Search by lazy { MiuixIcons.Symbol.Search.toImageVector() }
