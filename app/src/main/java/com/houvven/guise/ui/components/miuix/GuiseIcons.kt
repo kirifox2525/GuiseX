@@ -12,6 +12,7 @@ import top.yukonga.miuix.kmp.icon.symbol.Book
 import top.yukonga.miuix.kmp.icon.symbol.ChevronBackward
 import top.yukonga.miuix.kmp.icon.symbol.ChevronForward
 import top.yukonga.miuix.kmp.icon.symbol.Close1
+import top.yukonga.miuix.kmp.icon.symbol.CopyEditPoint
 import top.yukonga.miuix.kmp.icon.symbol.Delete
 import top.yukonga.miuix.kmp.icon.symbol.DisplayBrightness
 import top.yukonga.miuix.kmp.icon.symbol.Document
@@ -47,6 +48,7 @@ internal object GuiseIcons {
     val Licenses by lazy { MiuixIcons.Symbol.Book.toImageVector() }
     private val ChevronBackward by lazy { MiuixIcons.Symbol.ChevronBackward.toImageVector() }
     private val ChevronForward by lazy { MiuixIcons.Symbol.ChevronForward.toImageVector() }
+    val CopyEditPoint by lazy { MiuixIcons.Symbol.CopyEditPoint.toImageVector() }
     val Close by lazy { MiuixIcons.Symbol.Close1.toImageVector() }
     val Delete by lazy { MiuixIcons.Symbol.Delete.toImageVector() }
     val LightMode by lazy { MiuixIcons.Symbol.DisplayBrightness.toImageVector() }

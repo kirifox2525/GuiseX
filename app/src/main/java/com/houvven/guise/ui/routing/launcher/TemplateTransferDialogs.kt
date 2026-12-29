@@ -22,7 +22,7 @@ import com.houvven.guise.BuildConfig
 import com.houvven.guise.R
 import com.houvven.guise.db.Template
 import com.houvven.guise.db.TemplateTransfer
-import com.houvven.guise.ui.GlobalSnackbarHost
+import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.PreferenceRow
@@ -39,7 +39,10 @@ import kotlinx.coroutines.withContext
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextField
 
-internal enum class TemplateTransferMode { IMPORT, EXPORT }
+internal sealed interface TemplateTransferMode {
+    data object Import : TemplateTransferMode
+    data class Export(val templates: List<Template>) : TemplateTransferMode
+}
 
 @Composable
 internal fun TemplateTransferDialog(
@@ -59,10 +62,10 @@ internal fun TemplateTransferDialog(
         val imported = result.getOrNull()
         if (imported != null) {
             LauncherState.addTemplates(imported)
-            GlobalSnackbarHost.showByDismissPrevious(resources.getString(R.string.import_success))
+            context.showToast(resources.getString(R.string.import_success))
         } else {
             val error = result.exceptionOrNull()
-            GlobalSnackbarHost.showOnErrorByDismissPrevious(
+            context.showToast(
                 resources.getString(R.string.import_failed, error?.message.orEmpty())
             )
         }
@@ -82,37 +85,37 @@ internal fun TemplateTransferDialog(
         }
     }
 
-    fun exportJson() = scope.launch {
+    fun exportJson(templates: List<Template>) = scope.launch {
         runCatching {
             val encoded = withContext(Dispatchers.Default) {
-                TemplateTransfer.encode(LauncherState.templates.value)
+                TemplateTransfer.encode(templates)
             }
             withContext(Dispatchers.IO) {
                 saveFileToDownloadDir(
-                    "Guise-Templates-${System.currentTimeMillis()}.json",
+                    "GuiseX-Templates-${System.currentTimeMillis()}.json",
                     encoded,
                 ).getOrThrow()
             }
         }.onSuccess {
-            GlobalSnackbarHost.showByDismissPrevious(resources.getString(R.string.export_success, it))
+            context.showToast(resources.getString(R.string.export_success, it))
         }.onFailure {
-            GlobalSnackbarHost.showOnErrorByDismissPrevious(
+            context.showToast(
                 resources.getString(R.string.export_failed, it.message.orEmpty())
             )
         }
         onDismiss()
     }
 
-    fun createQr() = scope.launch {
+    fun createQr(templates: List<Template>) = scope.launch {
         runCatching {
             withContext(Dispatchers.Default) {
-                encodeTemplateQrBitmaps(TemplateTransfer.encode(LauncherState.templates.value))
+                encodeTemplateQrBitmaps(TemplateTransfer.encode(templates))
             }
         }.onSuccess { bitmaps ->
             qrPage = 0
             qrPreview = bitmaps
         }.onFailure {
-            GlobalSnackbarHost.showOnErrorByDismissPrevious(
+            context.showToast(
                 resources.getString(R.string.export_failed, it.message.orEmpty())
             )
         }
@@ -120,10 +123,10 @@ internal fun TemplateTransferDialog(
 
     GuiseDialog(
         onDismissRequest = onDismiss,
-        title = stringResource(if (mode == TemplateTransferMode.IMPORT) R.string.import_data else R.string.export_data),
+        title = stringResource(if (mode == TemplateTransferMode.Import) R.string.import_data else R.string.export_data),
         text = {
             Column {
-                if (mode == TemplateTransferMode.IMPORT) {
+                if (mode == TemplateTransferMode.Import) {
                     TransferChoice(stringResource(R.string.import_json_file)) {
                         fileLauncher.launch("application/json")
                     }
@@ -133,14 +136,13 @@ internal fun TemplateTransferDialog(
                     TransferChoice(stringResource(R.string.import_from_url)) {
                         showUrlDialog = true
                     }
-                } else {
+                } else if (mode is TemplateTransferMode.Export) {
                     TransferChoice(stringResource(R.string.export_json_file)) {
-                        exportJson()
+                        exportJson(mode.templates)
                     }
                     TransferChoice(stringResource(R.string.show_qr_code)) {
-                        createQr()
+                        createQr(mode.templates)
                     }
-
                 }
             }
         },
@@ -228,18 +230,18 @@ internal fun TemplateTransferDialog(
                                     val suffix = if (bitmaps.size == 1) "" else
                                         "-part-${index + 1}-of-${bitmaps.size}"
                                     saveBitmapToDownloadDir(
-                                        "Guise-Templates-$timestamp$suffix.png",
+                                        "GuiseX-Templates-$timestamp$suffix.png",
                                         part,
                                     ).getOrThrow()
                                 }
                             }
                         }.onSuccess { paths ->
-                            GlobalSnackbarHost.showByDismissPrevious(
+                            context.showToast(
                                 resources.getString(R.string.export_success, paths.last())
                             )
                             closePreview()
                         }.onFailure {
-                            GlobalSnackbarHost.showOnErrorByDismissPrevious(
+                            context.showToast(
                                 resources.getString(R.string.export_failed, it.message.orEmpty())
                             )
                         }

@@ -1,6 +1,5 @@
 package com.houvven.guise.ui.routing.launcher
 
-import android.graphics.Bitmap
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
@@ -26,7 +25,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -44,10 +42,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.houvven.guise.R
 import com.houvven.guise.db.Template
-import com.houvven.guise.db.TemplateTransfer
 import com.houvven.guise.ui.GlobalSnackbarHost
 import com.houvven.guise.ui.components.AppIcon
-import com.houvven.guise.ui.components.ListNavigationArrow
 import com.houvven.guise.ui.components.ListTypeTag
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseIcons
@@ -64,13 +60,10 @@ import com.houvven.guise.ui.routing.LocalNavigator
 import com.houvven.guise.ui.routing.GuiseRoute
 import com.houvven.guise.ui.routing.open
 import com.houvven.guise.ui.routing.template.EnableTemplateDialog
-import com.houvven.guise.ui.utils.encodeTemplateQrBitmaps
-import com.houvven.guise.ui.utils.saveBitmapToDownloadDir
 import com.houvven.guise.xposed.PackageConfig
 import com.houvven.guise.xposed.config.ModuleConfig
 import com.houvven.guise.xposed.config.ModuleConfigManager
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.houvven.guise.ui.theme.centeredLabel
 import com.houvven.guise.ui.theme.itemTitle
@@ -96,12 +89,12 @@ private fun TemplateCard(
     appliedAppCount: Int?,
     resumeGeneration: Int,
     modifier: Modifier,
+    onExport: () -> Unit,
     onRequestEnable: (Template) -> Unit,
 ) {
     val navigator = LocalNavigator.current
     val context = LocalContext.current
     val resources = LocalResources.current
-    val scope = rememberCoroutineScope()
     val isExclusive = template.type == Template.Type.EXCLUSIVE
     val packageName = template.packageName.orEmpty()
     val installed = remember(isExclusive, packageName, resumeGeneration) {
@@ -110,39 +103,6 @@ private fun TemplateCard(
         }.isSuccess)
     }
     var confirmDelete by remember { mutableStateOf(false) }
-
-    fun exportQr() {
-        scope.launch {
-            val result = runCatching {
-                val bitmaps = withContext(Dispatchers.Default) {
-                    encodeTemplateQrBitmaps(TemplateTransfer.encode(listOf(template)))
-                }
-                try {
-                    withContext(Dispatchers.IO) {
-                        bitmaps.mapIndexed { index, bitmap ->
-                            val suffix = if (bitmaps.size == 1) "" else
-                                "-part-${index + 1}-of-${bitmaps.size}"
-                            saveBitmapToDownloadDir(
-                                "Guise-Template-${template.id}$suffix.png",
-                                bitmap,
-                            ).getOrThrow()
-                        }.last()
-                    }
-                } finally {
-                    bitmaps.forEach(Bitmap::recycle)
-                }
-            }
-            result.onSuccess {
-                GlobalSnackbarHost.showByDismissPrevious(
-                    resources.getString(R.string.export_success, it)
-                )
-            }.onFailure {
-                GlobalSnackbarHost.showOnErrorByDismissPrevious(
-                    resources.getString(R.string.export_failed, it.message.orEmpty())
-                )
-            }
-        }
-    }
 
     val exclusiveEnabled = installed && appliedAppCount == 1
 
@@ -227,22 +187,11 @@ private fun TemplateCard(
                     },
                     maxLines = 1,
                 )
-                ListNavigationArrow()
             }
         }
     }
 
-    Card(
-        modifier = modifier.fillMaxWidth(),
-        showIndication = true,
-        onClick = {
-            if (isExclusive) {
-                if (appliedAppCount != null) toggleExclusive(!exclusiveEnabled)
-            } else {
-                navigator.open(GuiseRoute.EnableTemplate(template.copy()))
-            }
-        },
-    ) {
+    Card(modifier = modifier.fillMaxWidth()) {
         content()
         Column(Modifier.padding(horizontal = UiSpacing.Content)) {
             HorizontalDivider()
@@ -259,7 +208,12 @@ private fun TemplateCard(
                     TemplateAction(GuiseIcons.OriginalAuthor, stringResource(R.string.edit)) {
                         navigator.open(GuiseRoute.EditTemplate(template.copy()))
                     }
-                    TemplateAction(GuiseIcons.Share, stringResource(R.string.export_data), ::exportQr)
+                    if (!isExclusive) {
+                        TemplateAction(GuiseIcons.CopyEditPoint, stringResource(R.string.apply_template)) {
+                            navigator.open(GuiseRoute.EnableTemplate(template.copy()))
+                        }
+                    }
+                    TemplateAction(GuiseIcons.Share, stringResource(R.string.export_data), onExport)
                 }
                 TemplateAction(GuiseIcons.Delete, stringResource(R.string.delete)) {
                     confirmDelete = true
@@ -307,10 +261,7 @@ internal fun TemplateScreen() {
     val typeFilter = rememberSaveable { mutableIntStateOf(TemplateTypeFilter.ALL) }
     val requestEnable = remember { mutableStateOf(false) }
     val requestEnableTemplate = remember { mutableStateOf<Template?>(null) }
-    val context = LocalContext.current
-    val resources = LocalResources.current
     val navController = LocalNavigator.current
-    val scope = rememberCoroutineScope()
     val templates = LauncherState.templates.value
     val configurationRevision by PackageConfig.configurationRevision.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -343,8 +294,18 @@ internal fun TemplateScreen() {
 
     val listState = rememberLazyListState()
     val scrollBehavior = MiuixScrollBehavior()
+    var transferDialog by remember { mutableStateOf<TemplateTransferMode?>(null) }
+    transferDialog?.let { mode ->
+        TemplateTransferDialog(
+            mode = mode,
+            onDismiss = { transferDialog = null },
+            onScanQr = {
+                navController.open(GuiseRoute.ScanTemplateQr)
+            },
+        )
+    }
+
     val topBar = @Composable {
-        var transferDialog by remember { mutableStateOf<TemplateTransferMode?>(null) }
         LauncherTopBar(
             scrollBehavior = scrollBehavior,
             title = stringResource(R.string.action_template),
@@ -361,22 +322,13 @@ internal fun TemplateScreen() {
                     description = stringResource(R.string.action_template),
                     items = listOf(
                         DropdownItem(text = stringResource(R.string.import_data), onClick = {
-                            transferDialog = TemplateTransferMode.IMPORT
+                            transferDialog = TemplateTransferMode.Import
                         }),
                         DropdownItem(text = stringResource(R.string.export_data), onClick = {
-                            transferDialog = TemplateTransferMode.EXPORT
+                            transferDialog = TemplateTransferMode.Export(templates)
                         }),
                     ),
                 )
-                transferDialog?.let { mode ->
-                    TemplateTransferDialog(
-                        mode = mode,
-                        onDismiss = { transferDialog = null },
-                        onScanQr = {
-                            navController.open(GuiseRoute.ScanTemplateQr)
-                        },
-                    )
-                }
             },
         )
     }
@@ -432,6 +384,7 @@ internal fun TemplateScreen() {
                     template = template,
                     appliedAppCount = appliedCounts[template.id],
                     resumeGeneration = resumeGeneration,
+                    onExport = { transferDialog = TemplateTransferMode.Export(listOf(template)) },
                     onRequestEnable = {
                         requestEnableTemplate.value = it
                         requestEnable.value = true

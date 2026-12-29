@@ -166,6 +166,7 @@
     <string name="user_apps">使用者應用程式</string>
     <string name="system_apps">系統應用程式</string>
     <string name="edit">修改</string>
+    <string name="apply_template">套用</string>
     <string name="delete">刪除</string>
     <string name="choose_preset">選擇預設</string>
     <string name="import_data">匯入</string>

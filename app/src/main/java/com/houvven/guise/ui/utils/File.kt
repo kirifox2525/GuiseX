@@ -6,6 +6,8 @@ import android.net.Uri
 import android.provider.MediaStore
 import com.houvven.guise.ContextAmbient
 
+private const val EXPORT_DIR = "Download/GuiseX"
+
 fun saveFileToDownloadDir(
     fileName: String,
     content: String,
@@ -18,7 +20,7 @@ fun saveFileToDownloadDir(
     }.onFailure {
         resolver.delete(uri, null, null)
     }.getOrThrow()
-    uri
+    "$EXPORT_DIR/$fileName"
 }
 
 fun saveBitmapToDownloadDir(
@@ -36,7 +38,7 @@ fun saveBitmapToDownloadDir(
     }.onFailure {
         resolver.delete(uri, null, null)
     }.getOrThrow()
-    uri
+    "$EXPORT_DIR/$fileName"
 }
 
 private fun createDownloadUri(fileName: String, mimeType: String): Uri {
@@ -44,10 +46,10 @@ private fun createDownloadUri(fileName: String, mimeType: String): Uri {
     val values = ContentValues().apply {
         put(MediaStore.MediaColumns.DISPLAY_NAME, fileName)
         put(MediaStore.MediaColumns.MIME_TYPE, mimeType)
-        put(MediaStore.MediaColumns.RELATIVE_PATH, "Download/Guise")
+        put(MediaStore.MediaColumns.RELATIVE_PATH, EXPORT_DIR)
     }
     return requireNotNull(resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)) {
-        "Unable to create Downloads/Guise/$fileName"
+        "Unable to create $EXPORT_DIR/$fileName"
     }
 }
 

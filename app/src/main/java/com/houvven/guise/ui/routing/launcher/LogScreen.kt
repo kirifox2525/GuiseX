@@ -44,7 +44,7 @@ import com.houvven.guise.ContextAmbient
 import com.houvven.guise.R
 import com.houvven.guise.log.RuntimeLog
 import com.houvven.guise.log.RuntimeLogStore
-import com.houvven.guise.ui.GlobalSnackbarHost
+import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.appVersionLabel
 import com.houvven.guise.ui.components.SearchBox
 import com.houvven.guise.ui.components.miuix.ActionButton
@@ -137,16 +137,16 @@ internal fun LogScreen(onBack: () -> Unit) {
                                 val result = withContext(Dispatchers.IO) {
                                     val content = buildDiagnosticLog(context, snapshot)
                                     saveFileToDownloadDir(
-                                        "Guise-log-${System.currentTimeMillis()}.log",
+                                        "GuiseX-log-${System.currentTimeMillis()}.log",
                                         content,
                                     )
                                 }
                                 result.onSuccess {
-                                    GlobalSnackbarHost.showByDismissPrevious(
+                                    context.showToast(
                                         resources.getString(R.string.save_success, it)
                                     )
                                 }.onFailure {
-                                    GlobalSnackbarHost.showOnErrorByDismissPrevious(
+                                    context.showToast(
                                         resources.getString(
                                             R.string.save_failed,
                                             it.message.orEmpty(),

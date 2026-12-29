@@ -37,7 +37,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.houvven.guise.R
 import com.houvven.guise.db.TemplateTransfer
-import com.houvven.guise.ui.GlobalSnackbarHost
+import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuisePageScaffold
 import com.houvven.guise.ui.components.miuix.GuiseTopBar
@@ -84,21 +84,21 @@ internal fun TemplateQrScannerScreen() {
                         runCatching { TemplateTransfer.decode(result.text) }
                             .onSuccess {
                                 LauncherState.addTemplates(it)
-                                GlobalSnackbarHost.showByDismissPrevious(
+                                context.showToast(
                                     resources.getString(R.string.import_success)
                                 )
                                 navController.pop()
                             }
                             .onFailure {
                                 handled.set(false)
-                                GlobalSnackbarHost.showOnErrorByDismissPrevious(
+                                context.showToast(
                                     resources.getString(R.string.import_failed, it.message.orEmpty())
                                 )
                             }
                     }
                 }
             }.onFailure {
-                GlobalSnackbarHost.showOnErrorByDismissPrevious(
+                context.showToast(
                     resources.getString(R.string.import_failed, it.message.orEmpty())
                 )
             }
@@ -115,7 +115,7 @@ internal fun TemplateQrScannerScreen() {
                 withContext(Dispatchers.IO) { decodeTemplateQrImage(context, uri) }
             }.onSuccess { accept(it) }
                 .onFailure {
-                    GlobalSnackbarHost.showOnErrorByDismissPrevious(
+                    context.showToast(
                         resources.getString(R.string.import_failed, it.message.orEmpty())
                     )
                 }

@@ -163,6 +163,7 @@
     <string name="user_apps">ユーザーアプリ</string>
     <string name="system_apps">システムアプリ</string>
     <string name="edit">編集</string>
+    <string name="apply_template">適用</string>
     <string name="delete">削除</string>
     <string name="choose_preset">プリセットを選択</string>
     <string name="import_data">インポート</string>
