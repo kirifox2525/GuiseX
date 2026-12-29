@@ -1,58 +1,68 @@
-# Guise Reborn
+# GuiseX
 
-[![Release](https://img.shields.io/github/v/release/daxiaamu/Guise_Reborn?include_prereleases&sort=semver&display_name=tag&style=flat-square&label=Release)](https://github.com/daxiaamu/Guise_Reborn/releases)
-[![Release downloads](https://img.shields.io/github/downloads/daxiaamu/Guise_Reborn/total?style=flat-square&label=Downloads&color=2ea44f)](https://github.com/daxiaamu/Guise_Reborn/releases)
-[![Android CI](https://github.com/daxiaamu/Guise_Reborn/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/daxiaamu/Guise_Reborn/actions/workflows/android.yml)
-[![License](https://img.shields.io/github/license/daxiaamu/Guise_Reborn?style=flat-square&label=License)](LICENSE)
-[![Last commit](https://img.shields.io/github/last-commit/daxiaamu/Guise_Reborn?style=flat-square&label=Last%20commit)](https://github.com/daxiaamu/Guise_Reborn/commits/main)
-[![Commit activity](https://img.shields.io/github/commit-activity/m/daxiaamu/Guise_Reborn?style=flat-square&label=Commits)](https://github.com/daxiaamu/Guise_Reborn/commits/main)
+[![Release](https://img.shields.io/github/v/release/kirifox2525/GuiseX?include_prereleases&sort=semver&display_name=tag&style=flat-square&label=Release)](https://github.com/kirifox2525/GuiseX/releases)
+[![Release downloads](https://img.shields.io/github/downloads/kirifox2525/GuiseX/total?style=flat-square&label=Downloads&color=2ea44f)](https://github.com/kirifox2525/GuiseX/releases)
+[![Android CI](https://github.com/kirifox2525/GuiseX/actions/workflows/android.yml/badge.svg?branch=main)](https://github.com/kirifox2525/GuiseX/actions/workflows/android.yml)
+[![License](https://img.shields.io/github/license/kirifox2525/GuiseX?style=flat-square&label=License)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/kirifox2525/GuiseX?style=flat-square&label=Last%20commit)](https://github.com/kirifox2525/GuiseX/commits/main)
+[![Commit activity](https://img.shields.io/github/commit-activity/m/kirifox2525/GuiseX?style=flat-square&label=Commits)](https://github.com/kirifox2525/GuiseX/commits/main)
 
 [![Android 10+](https://img.shields.io/badge/Android-10%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com/about/versions/10)
 [![minSdk 29](https://img.shields.io/badge/minSdk-29-3DDC84?style=flat-square)](https://developer.android.com/tools/releases/platforms#10)
 [![targetSdk 37](https://img.shields.io/badge/targetSdk-37-3DDC84?style=flat-square)](https://developer.android.com/about/versions/17)
 [![arm64-v8a](https://img.shields.io/badge/ABI-arm64--v8a-6f42c1?style=flat-square)](#当前技术基线)
 [![Modern Xposed API 102](https://img.shields.io/badge/Modern%20Xposed-API%20102-8b5cf6?style=flat-square)](https://github.com/libxposed)
-[![Kotlin](https://img.shields.io/github/languages/top/daxiaamu/Guise_Reborn?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![Kotlin](https://img.shields.io/github/languages/top/kirifox2525/GuiseX?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
 [![Miuix](https://img.shields.io/badge/Design-Miuix-3482FF?style=flat-square)](https://github.com/compose-miuix-ui/miuix)
 
-[![Stars](https://img.shields.io/github/stars/daxiaamu/Guise_Reborn?style=flat-square&logo=github&label=Stars)](https://github.com/daxiaamu/Guise_Reborn/stargazers)
-[![Forks](https://img.shields.io/github/forks/daxiaamu/Guise_Reborn?style=flat-square&logo=github&label=Forks)](https://github.com/daxiaamu/Guise_Reborn/forks)
-[![Watchers](https://img.shields.io/github/watchers/daxiaamu/Guise_Reborn?style=flat-square&logo=github&label=Watchers)](https://github.com/daxiaamu/Guise_Reborn/watchers)
-[![Contributors](https://img.shields.io/github/contributors/daxiaamu/Guise_Reborn?style=flat-square&label=Contributors)](https://github.com/daxiaamu/Guise_Reborn/graphs/contributors)
-[![Open issues](https://img.shields.io/github/issues/daxiaamu/Guise_Reborn?style=flat-square&label=Issues)](https://github.com/daxiaamu/Guise_Reborn/issues)
-[![Code size](https://img.shields.io/github/languages/code-size/daxiaamu/Guise_Reborn?style=flat-square&label=Code%20size)](https://github.com/daxiaamu/Guise_Reborn)
-[![Repository size](https://img.shields.io/github/repo-size/daxiaamu/Guise_Reborn?style=flat-square&label=Repo%20size)](https://github.com/daxiaamu/Guise_Reborn)
+[![Stars](https://img.shields.io/github/stars/kirifox2525/GuiseX?style=flat-square&logo=github&label=Stars)](https://github.com/kirifox2525/GuiseX/stargazers)
+[![Forks](https://img.shields.io/github/forks/kirifox2525/GuiseX?style=flat-square&logo=github&label=Forks)](https://github.com/kirifox2525/GuiseX/forks)
+[![Watchers](https://img.shields.io/github/watchers/kirifox2525/GuiseX?style=flat-square&logo=github&label=Watchers)](https://github.com/kirifox2525/GuiseX/watchers)
+[![Contributors](https://img.shields.io/github/contributors/kirifox2525/GuiseX?style=flat-square&label=Contributors)](https://github.com/kirifox2525/GuiseX/graphs/contributors)
+[![Open issues](https://img.shields.io/github/issues/kirifox2525/GuiseX?style=flat-square&label=Issues)](https://github.com/kirifox2525/GuiseX/issues)
+[![Code size](https://img.shields.io/github/languages/code-size/kirifox2525/GuiseX?style=flat-square&label=Code%20size)](https://github.com/kirifox2525/GuiseX)
+[![Repository size](https://img.shields.io/github/repo-size/kirifox2525/GuiseX?style=flat-square&label=Repo%20size)](https://github.com/kirifox2525/GuiseX)
 
-Guise Reborn 是 Guise 的社区维护续作，是一个面向 LSPosed/Modern Xposed 的应用运行环境伪装模块。它可针对用户明确选中的目标应用，修改设备、系统、标识符、网络、SIM、Wi-Fi、定位、基站、语言、时区、电池及隐私相关 API 的返回结果。
+GuiseX 是基于 [Guise Reborn](https://github.com/daxiaamu/Guise_Reborn) 二次开发与持续演进的社区分支，是一个面向 LSPosed / Modern Xposed 的应用运行环境伪装模块。它可针对用户明确选中的目标应用，修改设备、系统、标识符、网络、SIM、Wi-Fi、定位、基站、语言、时区、电池及隐私相关 API 的返回结果。
 
-本仓库保留公开源码仓库的 Git 历史，并基于原作者公开表示“感兴趣的可以接手继续开发”的版本继续维护：
+本仓库完整保留公开源码仓库的 Git 历史，传承关系如下：
 
+- 直接上游：[daxiaamu/Guise_Reborn](https://github.com/daxiaamu/Guise_Reborn)（由大侠阿木维护）
 - 原项目：[Houvven/Guise](https://github.com/Houvven/Guise)
-- 本仓库采用的源码上游：[AlliotTech/Guise](https://github.com/AlliotTech/Guise)
-- 上述源码仓库的 GitHub Fork 上游：[shenghuang147/Guise](https://github.com/shenghuang147/Guise)
+- 历史源码上游：[AlliotTech/Guise](https://github.com/AlliotTech/Guise)（Fork 自 [shenghuang147/Guise](https://github.com/shenghuang147/Guise)）
 
-> 维护者：大侠阿木。当前正式版本为 `2.0.1`；README 中的维护版内容均位于原作者说明之前。
+> 维护者：Kirifox。
+
+## GuiseX 的主要演进
+
+在继承 Guise Reborn 核心 Hook 能力与 Modern Xposed 架构的基础上，GuiseX 重点围绕 Miuix 设计语言进行了重构与优化：
+
+- **Miuix Glass 视觉与自适应导航**：全面接入 `miuix-glass`、`miuix-blur`、`miuix-preference`、`miuix-icons-symbol` 与 `miuix-nav`；手机端提供悬浮玻璃底栏，平板及宽屏支持可切换的侧边栏与顶部胶囊导航，统一页面转场、弹窗、顶栏渐进模糊与按压反馈。
+- **全新主页与信息视图**：新增“主页”标签页，集中展示模块激活状态卡片、Xposed 框架与 API 版本、包名、系统版本与 CPU 架构，并提供日志与关于页快捷入口；日志页同时可从主页与设置页进入。
+- **应用列表与模板体验升级**：应用列表按“已启用 / 未启用”分组合并卡片，支持下拉刷新按启用状态重新分组；参数配置页优化分组结构、排序与设备列表显示；模板页优化卡片与图标展示，并支持单模板多格式导出（JSON 与二维码）。
+- **原生 Miuix 配色与应用内多语言**：默认采用 Miuix 原生浅色/深色调色板，可选开启莫奈取色并通过 HSV 选色器自定义主题色；新增应用内语言切换及繁体中文（台湾 / 香港）支持。
 
 ## 当前技术基线
 
 | 项目 | 当前状态 |
 | --- | --- |
+| 应用包名 | `com.kiri.project.guisex` |
 | 最低系统 | Android 10 / API 29 |
-| 编译与目标版本 | Android 17 / API 37 |
+| 编译与目标版本 | Android 17 / API 37（Compile SDK 37.2，Build-Tools 37.0.0） |
 | CPU 架构 | 仅 `arm64-v8a` |
-| Java/Kotlin | Java 17 字节码、Kotlin 2.4.10 |
+| Java/Kotlin | `app` 为 Java 21 字节码（`ktx-xposed`、`guise-test` 为 Java 17）、Kotlin 2.4.10 |
 | 构建系统 | Gradle 9.6.1、Android Gradle Plugin 9.3.1、KSP 2.3.6 |
-| UI | Jetpack Compose BOM `2026.06.01`、Miuix `0.9.5-rc06`、edge-to-edge |
+| UI | Jetpack Compose BOM `2026.06.01`、Miuix `0.9.5-rc06`（含 Glass / Blur / Preference / Symbol / Nav）、`navigationevent-compose 1.2.0`、edge-to-edge |
 | Xposed | libxposed Modern API 102 与 Xposed service 102 |
-| 数据与异步 | MMKV 2.4.1、Room 2.8.4、kotlinx.coroutines 1.11.0、kotlinx.serialization 1.11.0 |
+| 数据与异步 | MMKV 2.4.1、Room 2.8.4、kotlinx.coroutines 1.11.0、kotlinx.serialization 1.11.0、CameraX 1.6.1、ZXing Core 3.5.4、commonmark 0.26.0 |
 | 发布优化 | Release 启用 R8、资源收缩及 Baseline Profile |
 
-MMKV 2 官方 Android 原生库当前仅提供 64 位构建，因此 Guise Reborn 暂时只生成 `arm64-v8a` APK。32 位设备和仅提供 32 位用户空间的系统不能安装当前构建。
+MMKV 2 官方 Android 原生库当前仅提供 64 位构建，因此 GuiseX 暂时只生成 `arm64-v8a` APK。32 位设备和仅提供 32 位用户空间的系统不能安装当前构建。
 
 ## 内置数据规模
 
-当前安装包直接内置设备与运营商数据，无需联网后再下载：
+当前内置设备与运营商数据：
 
 | 数据 | 当前规模 |
 | --- | ---: |
@@ -62,13 +72,13 @@ MMKV 2 官方 Android 原生库当前仅提供 64 位构建，因此 Guise Rebor
 | 运营商覆盖国家/地区 | 226 个 |
 | MCC 覆盖 | 233 个 |
 
-机型数量按配置界面实际支持的手机、平板、电视、电视盒子和手表类型去重统计；运营商数量按内置有效 MCC/MNC 记录统计。设备品牌、真实 Build 品牌/制造商值及其全部型号统一维护在单个 `devices.json`；对应数据版本和许可证见 `devices.NOTICE.txt` 与 `carriers.NOTICE.txt`。
+机型数量按配置界面实际支持的 Android 手机、平板、电视、电视盒子和手表类型去重统计，已排除 Apple、笔记本、耳机等非 Android 设备；运营商数量按内置有效 MCC/MNC 记录统计。设备品牌、真实 Build 品牌/制造商值及其全部型号统一维护在单个 `devices.json`；对应数据版本和许可证见 `devices.NOTICE.txt` 与 `carriers.NOTICE.txt`。
 
-与原版 Guise 1.1.2 相比，面向目标应用的独立伪装/隐私配置由 **35 项增加到 40 项**，净新增 **5 项**：制造商、Build ID、显示大小（DPI）、时区和应用列表可见性。这里不把主题、预测性返回、更新检测等管理端设置计入伪装项目。
+跟随上游 Guise Reborn，与原版 Guise 1.1.2 相比，面向目标应用的独立伪装/隐私配置由 **35 项增加到 40 项**，净新增 **5 项**：制造商、Build ID、显示大小（DPI）、时区和应用列表可见性。这里不把主题、预测性返回、更新检测等管理端设置计入伪装项目。
 
 ## 基于原版的维护与重构
 
-Guise Reborn 并非只为原版更换界面。维护版保留按应用伪装的核心思路和原有主要 Hook，同时重构管理端、Xposed 运行层、配置与作用域语义、日志、模板、更新及发布链路。以下内容直接按改动所属部分整理；新增能力、旧 Hook 改进和不再维护的旧实现均在对应章节说明，不另列一套重复的更新清单。
+GuiseX 继承了 Guise Reborn 的全部核心重构，并持续迭代界面与体验。维护版保留按应用伪装的核心思路和原有主要 Hook，同时重构管理端、Xposed 运行层、配置与作用域语义、日志、模板、更新及发布链路。以下内容直接按改动所属部分整理；新增能力、旧 Hook 改进和不再维护的旧实现均在对应章节说明，不另列一套重复的更新清单。
 
 ### 1. 整体工程与底层架构
 
@@ -146,7 +156,7 @@ Guise Reborn 并非只为原版更换界面。维护版保留按应用伪装的�
 
 ### 7. 应用列表、配置与模板交互
 
-- 应用列表支持搜索、系统/用户应用筛选与弱化标识、安装时间/更新时间等排序方式。
+- 应用列表支持搜索、系统/用户应用筛选与弱化标识、安装时间/更新时间等排序方式，并按“已启用 / 未启用”分组合并卡片，支持下拉刷新按启用状态重新分组。
 - 系统应用/用户应用标记不再占用包名位置，列表密度在信息量和可读性之间重新调整。
 - 列表复选框的裁剪范围修正，不会在尚未进入底部导航区域前提前消失。
 - 配置项统一使用可复用的输入框、辅助说明、预设列表、随机和删除操作布局，修正不同字段右侧按钮不在同一基线的问题。
@@ -163,7 +173,7 @@ Guise Reborn 并非只为原版更换界面。维护版保留按应用伪装的�
 - 默认模板使用稳定 ID、独立内容版本与 Room 导入账本管理。后续版本可以补充新模板，但不会覆盖用户已经修改过的内容；用户删除默认模板后会留下删除墓碑，升级或切换语言时均不会再次导入。
 - 模板删除与墓碑写入在同一数据库事务中完成，Room v3 → v4 采用无损迁移，现有模板及其目标应用关系保持不变。
 - 模板的应用选择页每次进入都会重新扫描已安装应用，下拉刷新也强制走同一套 PackageManager 全量查询，不再复用可能缺少新安装应用的全局缓存。
-- 模板菜单统一为“导入”和“导出”两项：支持从 JSON 文件、HTTPS URL、相机扫码或相册二维码导入；支持导出 JSON 文件，以及预览并保存二维码。导入内容带格式、数量和体积边界校验。
+- 模板菜单统一为“导入”和“导出”两项：支持从 JSON 文件、HTTPS URL、相机扫码或相册二维码导入；支持批量导出 JSON 文件，单模板支持多格式导出（JSON 与二维码预览/保存）。导入内容带格式、数量和体积边界校验。
 - 模板列表使用强单色小标签区分“通用”和“专属”，两类采用不同主题色；新建和修改模板时则使用单选分段按钮，明确模板类型只能二选一。
 
 ### 8. 停止应用、重启与生效提示
@@ -177,28 +187,27 @@ Guise Reborn 并非只为原版更换界面。维护版保留按应用伪装的�
 
 ### 9. 外观、主题与页面交互
 
-- 原版管理端的旧 View/主题界面已整体替换；主界面、应用列表、配置编辑、模板、日志、设置、关于、许可证和更新弹窗统一使用 Miuix。
-- 全面适配 edge-to-edge、系统状态栏/导航栏明暗图标、底部手势区域和原生风格底部导航。
+- 原版管理端的旧 View/主题界面已整体替换；主页、应用列表、配置编辑、模板、日志、设置、关于、许可证和更新弹窗统一使用 Miuix（含 Miuix Glass、Blur、Preference、Symbol 与 Nav）。
+- 全面适配 edge-to-edge、系统状态栏/导航栏明暗图标、底部手势区域与自适应导航：窄屏采用底部悬浮玻璃导航栏，平板/宽屏支持可切换的侧边栏与顶部胶囊导航。
 - 主题模式支持“跟随系统、浅色、深色”。
-- 支持 Monet 动态取色：使用系统提供的动态配色；关闭后可使用自定义主题色，而不是强制使用 Guise 自有取色算法。
-- 壁纸取色提示、未连接 Xposed service 提示、Snackbar 和选中态均跟随当前 Miuix 色板。
-- 设置项补齐图标、分组标题与分割线；可进入的项目使用统一的尾部指示样式。
-- 预测性返回默认开启，支持页面随手势进度移动；从右侧返回时页面向右退出，从左侧返回时向左退出，不人为放大手势距离。
-- 预测性返回在主页面、配置、模板编辑和模板应用选择等导航层级使用同一套前景、背景、遮罩及完成/取消动画，修复停在半截、配置页响应延迟和页面层级混淆。Android 13 及以上还需要系统启用预测性返回；改变系统开关后通常需要重启应用。
-- 阿拉伯文继续支持 RTL，英文、简体中文、日文和阿拉伯文资源保持同步，不因界面重构回退语言覆盖。
+- 默认使用 Miuix 原生浅色/深色调色板；可选开启“莫奈取色”，开启后通过 HSV 选色器或内置预设色生成莫奈主题配色。
+- 支持应用内直接切换语言（跟随系统、English、简体中文、繁體中文（台灣）、繁體中文（香港）、日本語、العربية）。
+- 提示卡片、未连接 Xposed service 提示、Snackbar 和选中态均跟随当前 Miuix 色板；针对中文单行标签做了基线视觉对齐优化。
+- 设置项统一使用 Miuix Preference 组件与分组标题；可进入的项目使用统一的尾部指示样式。
+- 预测性返回默认开启，结合 `navigationevent-compose` 与 Miuix 导航转场，支持页面随手势进度平滑过渡。Android 13 及以上还需要系统启用预测性返回；改变系统开关后通常需要重启应用。
+- 阿拉伯文继续支持 RTL，英文、简体中文、繁体中文（台湾 / 香港）、日文和阿拉伯文资源保持同步。
 
 ### 10. 设置、关于与开放源代码信息
 
-- “关于”中明确显示维护者“大侠阿木”和原作者“Houvven”。
-- 大侠阿木条目说明“维护和开发 2.0.0 及之后的版本”，不提供捐赠入口。
-- 原作者条目包含说明、支付宝/微信捐赠入口、“未成年人请勿捐赠”和捐赠昵称备注说明。
-- 邮箱、Coolapk 等旧反馈入口合并为“查看源代码”，用于在 GitHub 查看代码和提交 Issues。
-- 新增应用内“开放源代码许可”页面，列出本应用、依赖、数据来源、项目主页及许可证链接。
-- 修复许可证列表滚动到顶部时的回弹/抽搐问题。
+- 拆分独立的“关于”页面，内置 OS3 风格动态背景与毛玻璃信息卡片，并在平板模式下保留侧边栏。
+- “关于”中明确显示 GuiseX 维护者“Kirifox”、上游 Guise Reborn 维护者“大侠阿木”和原作者“Houvven”。
+- Kirifox 与大侠阿木条目均不提供捐赠入口；原作者条目包含说明、支付宝/微信捐赠入口、“未成年人请勿捐赠”和捐赠昵称备注说明。
+- “查看源代码”直接跳转至 GitHub 仓库 [kirifox2525/GuiseX](https://github.com/kirifox2525/GuiseX)，用于查看代码和提交 Issues。
+- 内置应用内“开放源代码许可”页面，列出 GuiseX、上游 Guise Reborn、依赖、数据来源、项目主页及许可证链接。
 
 ### 11. GitHub 更新机制
 
-- 支持启动后延迟检测更新和设置页手动检测更新；版本行本身不可点击，仅“检查更新”按钮执行请求。
+- 支持启动后延迟检测更新和关于页手动检测更新；更新仓库指向 `kirifox2525/GuiseX`。
 - 检测到新版本后显示红点；“稍后”只关闭本次提示，“忽略此版本”会在下一版本发布前不再自动提示该版本。
 - 不支持强制更新，用户始终可以稍后处理。
 - 更新说明支持可点击的 HTTPS 超链接。
@@ -266,14 +275,16 @@ Guise Reborn 并非只为原版更换界面。维护版保留按应用伪装的�
 
 ## 多语言
 
-Guise Reborn 与 Guise Test 当前维护以下完整资源：
+GuiseX 当前维护以下完整语言资源，并支持在“设置 → 应用语言”中直接切换：
 
-- 英文
+- 英文（English）
 - 简体中文
-- 日文
-- 阿拉伯文（含 RTL）
+- 繁体中文（台湾）
+- 繁体中文（香港）
+- 日文（日本語）
+- 阿拉伯文（العربية，含 RTL）
 
-Android 13 及以上可通过系统“应用语言”设置单独切换。新增功能需要同步补齐四套资源，不能只在 Kotlin/Compose 代码中硬编码中文。
+`guise-test` 当前维护英文、简体中文、日文与阿拉伯文资源。Android 13 及以上也可通过系统“应用语言”设置单独切换。新增用户可见文案需要同步补齐多语言资源，不能只在 Kotlin/Compose 代码中硬编码中文。
 
 ## Guise Test
 
@@ -299,7 +310,7 @@ Android 13 及以上可通过系统“应用语言”设置单独切换。新增
 
 需要：
 
-- JDK 17 或兼容当前 Gradle/AGP 的更新 JDK；项目 Java/Kotlin 目标为 17。
+- JDK 21 或兼容当前 Gradle/AGP 的更新 JDK（`app` 模块 Java/Kotlin 目标为 21，`ktx-xposed` 与 `guise-test` 为 17）。
 - Android SDK Platform 37.2（仅编译平台，targetSdk 仍为 37）。
 - Android SDK Build-Tools 37.0.0。
 
@@ -324,9 +335,10 @@ sdk.dir=D\:\\AndroidSDK
 
 ## 开放源代码许可
 
-应用内可在“设置 → 开放源代码许可”查看项目、数据来源和许可证，并打开项目主页或许可证原文：
+应用内可在“关于 → 开放源代码许可”查看项目、数据来源和许可证，并打开项目主页或许可证原文：
 
-- [Guise Reborn](https://github.com/daxiaamu/Guise_Reborn)：[GNU GPL v3.0 or later](LICENSE)。
+- [GuiseX](https://github.com/kirifox2525/GuiseX)：[GNU GPL v3.0 or later](LICENSE)。
+- [Guise Reborn](https://github.com/daxiaamu/Guise_Reborn)（上游项目）：[GNU GPL v3.0 or later](https://github.com/daxiaamu/Guise_Reborn/blob/main/LICENSE)。
 - [AndroidX / Jetpack Compose](https://github.com/androidx/androidx)：[Apache License 2.0](https://source.android.com/docs/setup/about/licenses)。
 - [Miuix](https://github.com/compose-miuix-ui/miuix)：[Apache License 2.0](https://github.com/compose-miuix-ui/miuix/blob/main/LICENSE)。
 - [Kotlin / kotlinx.coroutines / kotlinx.serialization](https://github.com/JetBrains/kotlin)：[Apache License 2.0](https://github.com/JetBrains/kotlin/blob/master/license/LICENSE.txt)。
@@ -345,18 +357,18 @@ sdk.dir=D\:\\AndroidSDK
 4. UI 组件、辅助说明和尾部操作使用可复用布局，不为单个字段复制一套尺寸与对齐参数。
 5. 性能改动必须通过相同设备、相同构建类型和相同启动方式验证；没有稳定收益的改动应撤回。
 6. Hook 功能按职责隔离，单个 Hook 失败不得拖垮目标进程。
-7. 新增用户可见文案必须同步维护英文、简体中文、日文和阿拉伯文。
+7. 新增用户可见文案必须同步维护英文、简体中文、繁体中文（台湾 / 香港）、日文和阿拉伯文。
 8. 发布 APK 前必须在真实的、已安装支持 Modern Xposed API 102 框架的 Android 设备上回归。
 
 ## 许可证
 
-Guise Reborn 的应用代码采用 [GNU General Public License v3.0 or later](LICENSE) 发布。Copyright © 2026 大侠阿木及 Guise Reborn 贡献者。您可以在遵守该许可证、保留版权与许可证声明并公开相应源代码的前提下使用、修改和分发。
+GuiseX 的应用代码采用 [GNU General Public License v3.0 or later](LICENSE) 发布。Copyright © 2026 Kirifox、大侠阿木及项目贡献者。您可以在遵守该许可证、保留版权与许可证声明并公开相应源代码的前提下使用、修改和分发。
 
-原始 Guise 的作者署名及 Git 历史继续保留。独立数据资产维持各自的上游许可证：设备目录为 `CC BY-NC-SA 4.0`，运营商预设为 `MIT License`；详见应用内“开放源代码许可”和对应的 `NOTICE` 文件。
+上游 Guise Reborn 与原始 Guise 的作者署名及 Git 历史继续保留。独立数据资产维持各自的上游许可证：设备目录为 `CC BY-NC-SA 4.0`，运营商预设为 `MIT License`；详见应用内“开放源代码许可”和对应的 `NOTICE` 文件。
 
 ---
 
-## 【以下为原作者说明】
+## 【以下为 Guise 原作者说明】
 
 原项目：[Houvven/Guise](https://github.com/Houvven/Guise)
 
