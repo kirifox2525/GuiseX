@@ -3,6 +3,7 @@ package com.houvven.guise.ui.routing.launcher
 import android.graphics.Bitmap
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -29,6 +30,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
@@ -49,13 +51,13 @@ import com.houvven.guise.ui.components.ListNavigationArrow
 import com.houvven.guise.ui.components.ListTypeTag
 import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseIcons
-import com.houvven.guise.ui.components.miuix.GuiseMenu
+import com.houvven.guise.ui.components.miuix.ActionButton
+import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.GuisePageScaffold
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
 import top.yukonga.miuix.kmp.blur.layerBackdrop
-import com.houvven.guise.ui.components.simplify.SimplifyDropdownMenuItem
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.ui.routing.LocalNavigator
@@ -71,6 +73,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.houvven.guise.ui.theme.centeredLabel
 import com.houvven.guise.ui.theme.itemTitle
+import top.yukonga.miuix.kmp.basic.Button
+import top.yukonga.miuix.kmp.basic.HorizontalDivider
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
@@ -102,7 +106,40 @@ private fun TemplateCard(
             context.packageManager.getApplicationInfo(packageName, 0)
         }.isSuccess)
     }
-    var expanded by remember { mutableStateOf(false) }
+    var confirmDelete by remember { mutableStateOf(false) }
+
+    fun exportQr() {
+        scope.launch {
+            val result = runCatching {
+                val bitmaps = withContext(Dispatchers.Default) {
+                    encodeTemplateQrBitmaps(TemplateTransfer.encode(listOf(template)))
+                }
+                try {
+                    withContext(Dispatchers.IO) {
+                        bitmaps.mapIndexed { index, bitmap ->
+                            val suffix = if (bitmaps.size == 1) "" else
+                                "-part-${index + 1}-of-${bitmaps.size}"
+                            saveBitmapToDownloadDir(
+                                "Guise-Template-${template.id}$suffix.png",
+                                bitmap,
+                            ).getOrThrow()
+                        }.last()
+                    }
+                } finally {
+                    bitmaps.forEach(Bitmap::recycle)
+                }
+            }
+            result.onSuccess {
+                GlobalSnackbarHost.showByDismissPrevious(
+                    resources.getString(R.string.export_success, it)
+                )
+            }.onFailure {
+                GlobalSnackbarHost.showOnErrorByDismissPrevious(
+                    resources.getString(R.string.export_failed, it.message.orEmpty())
+                )
+            }
+        }
+    }
 
     val content = @Composable {
         Row(
@@ -179,54 +216,61 @@ private fun TemplateCard(
                 navigator.open(GuiseRoute.EnableTemplate(template.copy()))
             }
         },
-        onLongPress = { expanded = true },
     ) {
         content()
-        GuiseMenu(
-            show = expanded,
-            onDismissRequest = { expanded = false },
-        ) {
-            SimplifyDropdownMenuItem(text = stringResource(R.string.edit), onClick = {
-                expanded = false
-                navigator.open(GuiseRoute.EditTemplate(template.copy()))
-            })
-            SimplifyDropdownMenuItem(text = stringResource(R.string.export_qr), onClick = {
-                expanded = false
-                scope.launch {
-                    val result = runCatching {
-                        val bitmaps = withContext(Dispatchers.Default) {
-                            encodeTemplateQrBitmaps(TemplateTransfer.encode(listOf(template)))
-                        }
-                        try {
-                            withContext(Dispatchers.IO) {
-                                bitmaps.mapIndexed { index, bitmap ->
-                                    val suffix = if (bitmaps.size == 1) "" else
-                                        "-part-${index + 1}-of-${bitmaps.size}"
-                                    saveBitmapToDownloadDir(
-                                        "Guise-Template-${template.id}$suffix.png",
-                                        bitmap,
-                                    ).getOrThrow()
-                                }.last()
-                            }
-                        } finally {
-                            bitmaps.forEach(Bitmap::recycle)
-                        }
+        Column(Modifier.padding(horizontal = UiSpacing.Content)) {
+            HorizontalDivider()
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(top = 8.dp, bottom = UiSpacing.Gap),
+                horizontalArrangement = Arrangement.spacedBy(UiSpacing.ActionGap),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                FlowRow(
+                    modifier = Modifier.weight(1f),
+                    horizontalArrangement = Arrangement.spacedBy(UiSpacing.ActionGap),
+                    verticalArrangement = Arrangement.spacedBy(UiSpacing.ActionGap),
+                ) {
+                    TemplateAction(GuiseIcons.OriginalAuthor, stringResource(R.string.edit)) {
+                        navigator.open(GuiseRoute.EditTemplate(template.copy()))
                     }
-                    result.onSuccess {
-                        GlobalSnackbarHost.showByDismissPrevious(
-                            resources.getString(R.string.export_success, it)
-                        )
-                    }.onFailure {
-                        GlobalSnackbarHost.showOnErrorByDismissPrevious(
-                            resources.getString(R.string.export_failed, it.message.orEmpty())
-                        )
-                    }
+                    TemplateAction(GuiseIcons.Image, stringResource(R.string.export_data), ::exportQr)
                 }
-            })
-            SimplifyDropdownMenuItem(text = stringResource(R.string.delete), onClick = {
-                expanded = false
-                LauncherState.deleteTemplate(template)
-            })
+                TemplateAction(GuiseIcons.Delete, stringResource(R.string.delete)) {
+                    confirmDelete = true
+                }
+            }
+        }
+    }
+    if (confirmDelete) {
+        GuiseDialog(
+            onDismissRequest = { confirmDelete = false },
+            title = stringResource(R.string.delete),
+            text = { Text(template.name) },
+            dismissButton = {
+                ActionButton(onClick = { confirmDelete = false }) { Text(stringResource(android.R.string.cancel)) }
+            },
+            confirmButton = {
+                ActionButton(onClick = {
+                    confirmDelete = false
+                    LauncherState.deleteTemplate(template)
+                }) { Text(stringResource(R.string.delete)) }
+            },
+        )
+    }
+}
+
+@Composable
+private fun TemplateAction(icon: ImageVector, label: String, onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        minWidth = 0.dp,
+        minHeight = 36.dp,
+        cornerRadius = 18.dp,
+        insideMargin = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            SimplifyIcon(icon, Modifier.size(16.dp))
+            Text(label, style = MiuixTheme.textStyles.body2.centeredLabel())
         }
     }
 }
