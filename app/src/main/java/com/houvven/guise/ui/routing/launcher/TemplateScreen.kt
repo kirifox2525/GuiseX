@@ -69,6 +69,7 @@ import com.houvven.guise.ui.theme.centeredLabel
 import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.Button
 import top.yukonga.miuix.kmp.basic.HorizontalDivider
+import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.DropdownItem
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
@@ -213,7 +214,7 @@ private fun TemplateCard(
                             navigator.open(GuiseRoute.EnableTemplate(template.copy()))
                         }
                     }
-                    TemplateAction(GuiseIcons.Share, stringResource(R.string.export_data), onExport)
+                    TemplateAction(GuiseIcons.Share, stringResource(R.string.export_data), iconOnly = true, onClick = onExport)
                 }
                 TemplateAction(GuiseIcons.Delete, stringResource(R.string.delete)) {
                     confirmDelete = true
@@ -240,17 +241,17 @@ private fun TemplateCard(
 }
 
 @Composable
-private fun TemplateAction(icon: ImageVector, label: String, onClick: () -> Unit) {
+private fun TemplateAction(icon: ImageVector, label: String, iconOnly: Boolean = false, onClick: () -> Unit) {
     Button(
         onClick = onClick,
         minWidth = 0.dp,
         minHeight = 36.dp,
         cornerRadius = 18.dp,
-        insideMargin = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+        insideMargin = if (iconOnly) PaddingValues(10.dp) else PaddingValues(horizontal = 12.dp, vertical = 6.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            SimplifyIcon(icon, Modifier.size(16.dp))
-            Text(label, style = MiuixTheme.textStyles.body2.centeredLabel())
+            Icon(icon, contentDescription = if (iconOnly) label else null, modifier = Modifier.size(16.dp))
+            if (!iconOnly) Text(label, style = MiuixTheme.textStyles.body2.centeredLabel())
         }
     }
 }

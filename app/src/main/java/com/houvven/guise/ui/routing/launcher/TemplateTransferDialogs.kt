@@ -6,6 +6,14 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
+import com.houvven.guise.ui.components.ListNavigationArrow
+import com.houvven.guise.ui.components.miuix.GuiseIcons
+import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.Icon
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -125,28 +133,28 @@ internal fun TemplateTransferDialog(
         onDismissRequest = onDismiss,
         title = stringResource(if (mode == TemplateTransferMode.Import) R.string.import_data else R.string.export_data),
         text = {
-            Column {
+            Card(modifier = Modifier.fillMaxWidth()) {
                 if (mode == TemplateTransferMode.Import) {
-                    TransferChoice(stringResource(R.string.import_json_file)) {
+                    TransferChoice(GuiseIcons.Document, stringResource(R.string.import_json_file)) {
                         fileLauncher.launch("application/json")
                     }
-                    TransferChoice(stringResource(R.string.scan_qr_code)) {
+                    TransferChoice(GuiseIcons.Scan, stringResource(R.string.scan_qr_code)) {
                         onDismiss(); onScanQr()
                     }
-                    TransferChoice(stringResource(R.string.import_from_url)) {
+                    TransferChoice(GuiseIcons.Link, stringResource(R.string.import_from_url)) {
                         showUrlDialog = true
                     }
                 } else if (mode is TemplateTransferMode.Export) {
-                    TransferChoice(stringResource(R.string.export_json_file)) {
+                    TransferChoice(GuiseIcons.Document, stringResource(R.string.export_json_file)) {
                         exportJson(mode.templates)
                     }
-                    TransferChoice(stringResource(R.string.show_qr_code)) {
+                    TransferChoice(GuiseIcons.Scan, stringResource(R.string.show_qr_code)) {
                         createQr(mode.templates)
                     }
                 }
             }
         },
-        confirmButton = {
+        dismissButton = {
             ActionButton(onClick = onDismiss) { Text(stringResource(R.string.cancel)) }
         },
     )
@@ -253,9 +261,13 @@ internal fun TemplateTransferDialog(
 }
 
 @Composable
-private fun TransferChoice(text: String, onClick: () -> Unit) {
+private fun TransferChoice(icon: ImageVector, text: String, onClick: () -> Unit) {
     PreferenceRow(
         title = text,
+        leadingContent = {
+            Icon(icon, contentDescription = null, modifier = Modifier.padding(end = 12.dp).size(22.dp))
+        },
+        trailingContent = { ListNavigationArrow() },
         onClick = onClick,
     )
 }
