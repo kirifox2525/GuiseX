@@ -1,6 +1,5 @@
 package com.houvven.guise.ui.routing.launcher
 
-import android.graphics.Bitmap
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -14,7 +13,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -42,6 +44,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -62,7 +65,6 @@ import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.miuix.effect.Os3Background
 import com.houvven.guise.ui.components.miuix.rememberCombinedBackdrop
 import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
-import com.houvven.guise.ui.components.simplify.SimplifyImage
 import com.houvven.guise.update.AppUpdateManager
 import com.houvven.guise.util.android.IntentUtils
 import top.yukonga.miuix.kmp.basic.BasicComponent
@@ -116,7 +118,7 @@ private fun AboutContent(
     heroTravel: MutableIntState,
     progress: () -> Float,
 ) {
-    val receiptCode = remember { mutableStateOf<Bitmap?>(null) }
+    val receiptCode = remember { mutableStateOf<DonatePays?>(null) }
     val showDonationDialog = remember { mutableStateOf(false) }
     val showOpenSourceLicenses = remember { mutableStateOf(false) }
 
@@ -194,10 +196,37 @@ private fun AboutContent(
         }
     }
 
-    receiptCode.value?.let { bitmap ->
+    receiptCode.value?.let { payment ->
+        val bitmap = remember(payment) { payment.base64.toBitmap().asImageBitmap() }
+        val windowHeight = LocalWindowInfo.current.containerSize.height
+        val maxHeight = with(LocalDensity.current) { windowHeight.toDp() * 0.65f }
+        val ratio = bitmap.width.toFloat() / bitmap.height
         WindowBottomSheet(show = true, onDismissRequest = { receiptCode.value = null }) {
-            Spacer(modifier = Modifier.height(1.dp))
-            SimplifyImage(bitmap.asImageBitmap(), contentScale = ContentScale.Fit)
+            Column(
+                modifier = Modifier.fillMaxWidth().navigationBarsPadding().padding(vertical = 12.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap),
+            ) {
+                Text(
+                    text = stringResource(
+                        when (payment) {
+                            DonatePays.ALIPAY -> R.string.donate_alipay
+                            DonatePays.WECHAT -> R.string.donate_wechat
+                        }
+                    ),
+                    style = MiuixTheme.textStyles.button,
+                )
+                Image(
+                    bitmap = bitmap,
+                    contentDescription = null,
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier
+                        .widthIn(max = minOf(320.dp, maxHeight * ratio))
+                        .fillMaxWidth()
+                        .aspectRatio(ratio)
+                        .clip(RoundedCornerShape(16.dp)),
+                )
+            }
         }
     }
     GuiseDialog(
@@ -223,7 +252,7 @@ private fun AboutContent(
                 Button(
                     onClick = {
                         showDonationDialog.value = false
-                        receiptCode.value = DonatePays.ALIPAY.base64.toBitmap()
+                        receiptCode.value = DonatePays.ALIPAY
                     },
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -232,7 +261,7 @@ private fun AboutContent(
                 Button(
                     onClick = {
                         showDonationDialog.value = false
-                        receiptCode.value = DonatePays.WECHAT.base64.toBitmap()
+                        receiptCode.value = DonatePays.WECHAT
                     },
                     modifier = Modifier.fillMaxWidth(),
                 ) {

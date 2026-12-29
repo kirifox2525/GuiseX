@@ -23,6 +23,7 @@ import kotlin.math.exp
 import kotlin.math.sin
 import kotlin.math.sqrt
 import androidx.compose.foundation.background
+import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.navigationBarsPadding
@@ -65,7 +66,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
@@ -522,13 +522,17 @@ internal fun ConfigEditorView(
                     ) {
                         if (preset is ModelPreset) {
                             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                Text(preset.label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(
+                                    text = preset.label,
+                                    modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
+                                    maxLines = 1,
+                                )
                                 Text(
                                     text = preset.model,
                                     style = MiuixTheme.textStyles.body2,
                                     color = MiuixTheme.colorScheme.onSurfaceVariantSummary,
                                     maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.basicMarquee(iterations = Int.MAX_VALUE),
                                 )
                             }
                         } else {
