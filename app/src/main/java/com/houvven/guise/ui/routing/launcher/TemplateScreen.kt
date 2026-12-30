@@ -109,7 +109,8 @@ private fun TemplateCard(
             onRequestEnable(template)
         } else {
             val current = ModuleConfig.get(packageName)
-            if (current.enabled && current.hasSameParameters(ModuleConfig.fromJson(template.configuration))) {
+            if (current.appliedTemplateId == template.id && current.hasSameParameters(ModuleConfig.fromJson(template.configuration))) {
+                current.appliedTemplateId = null
                 ModuleConfigManager.of(current).setEnabled(false)
             }
         }

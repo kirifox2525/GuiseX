@@ -136,7 +136,7 @@ fun SaveTemplate(
                     name = name,
                     description = description,
                     type = type,
-                    configuration = moduleConfig.toJson()
+                    configuration = moduleConfig.toTemplateJson()
                 ).also {
                     if (packageName.isNotBlank()) it.packageName = packageName
                 }.let {
@@ -227,7 +227,7 @@ fun SaveEditTemplate(
                         description = description,
                         type = type,
                         packageName = target,
-                        configuration = moduleConfig.toJson(),
+                        configuration = moduleConfig.toTemplateJson(),
                         updateTime = System.currentTimeMillis(),
                     )
                 )

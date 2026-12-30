@@ -25,7 +25,7 @@ fun EnableTemplateDialog(state: MutableState<Boolean>, template: Template) {
             ActionButton(onClick = {
                 val packageName = requireNotNull(template.packageName)
                 val config = ModuleConfig.fromJson(template.configuration)
-                    .copy(packageName = packageName, enabled = true)
+                    .copy(packageName = packageName, enabled = true, appliedTemplateId = template.id)
                 ModuleConfigManager.of(config).setEnabled(true)
                 state.value = false
                 context.showToast(context.getString(R.string.operation_successful))

@@ -123,7 +123,7 @@
     <string name="theme_blur_summary">تمويه الشريط العلوي وشريط التنقل</string>
     <string name="theme_navigation">التنقل</string>
     <string name="theme_badges">شارات التنقل</string>
-    <string name="theme_badges_summary">عرض عدد التطبيقات والقوالب المفعّلة</string>
+    <string name="theme_badges_summary">عرض عدد التطبيقات المفعّلة والقوالب المطبّقة</string>
     <string name="settings_dynamic_color">تفعيل ألوان Monet</string>
     <string name="settings_custom_theme_color">لون السمة</string>
     <string name="settings_choose_theme_color">اختيار لون السمة</string>

@@ -51,16 +51,20 @@ data class ModuleConfig(
     var passVideo: Boolean = false,
     var passAudio: Boolean = false,
     var passApplications: Boolean = false,
+    // Assignment metadata belongs to the app, not to the parameters or exported templates.
+    var appliedTemplateId: String? = null,
 ) {
     val isEnable: Boolean get() = enabled
 
     fun toJson() = json.encodeToString(serializer(), this)
 
-    fun hasSameParameters(other: ModuleConfig): Boolean =
-        copy(packageName = "", enabled = false) == other.copy(packageName = "", enabled = false)
+    fun toTemplateJson() = copy(appliedTemplateId = null).toJson()
 
-    fun parameterSignature(): String =
-        json.encodeToString(serializer(), copy(packageName = "", enabled = false))
+    private fun parameters() = copy(packageName = "", enabled = false, appliedTemplateId = null)
+
+    fun hasSameParameters(other: ModuleConfig): Boolean = parameters() == other.parameters()
+
+    fun parameterSignature(): String = parameters().toJson()
 
     fun toModuleConfigState() = ModuleConfigState.of(this)
 

@@ -117,7 +117,7 @@
     <string name="theme_blur_summary">啟用頂部列和導覽列的模糊效果</string>
     <string name="theme_navigation">導覽</string>
     <string name="theme_badges">導覽列角標</string>
-    <string name="theme_badges_summary">在導覽列顯示已啟用的應用程式和範本數量</string>
+    <string name="theme_badges_summary">在導覽列顯示已啟用的應用程式數和已套用的範本數</string>
     <string name="settings_dynamic_color">啟用 Monet 色彩</string>
     <string name="settings_custom_theme_color">主題色</string>
     <string name="settings_choose_theme_color">選擇主題色</string>

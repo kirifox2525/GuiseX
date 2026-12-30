@@ -33,26 +33,28 @@ internal fun rememberUsage(): Usage {
     val current = templates ?: return Usage()
     val usage by produceState(Usage(), current, revision, generation) {
         value = withContext(Dispatchers.IO) {
-            val enabled = ModuleConfig.getAllSaved().filter { it.enabled }
-            if (enabled.isEmpty()) return@withContext Usage(0, current.associate { it.id to 0 })
+            val saved = ModuleConfig.getAllSaved()
+            if (saved.isEmpty()) return@withContext Usage(0, current.associate { it.id to 0 })
             val installed = AppInfoProvider.getInstalledPackageNames()
-            countUsage(current, enabled.filter { it.packageName in installed })
+            countUsage(current, saved.filter { it.packageName in installed })
         }
     }
     return usage.copy(generation = generation)
 }
 
-internal fun countUsage(templates: List<Template>, enabled: List<ModuleConfig>): Usage {
-    val byPackage = enabled.associateBy { it.packageName }
-    val bySignature = byPackage.values.groupingBy(ModuleConfig::parameterSignature).eachCount()
-    return Usage(byPackage.size, templates.associate { template ->
-        val config = ModuleConfig.fromJson(template.configuration)
-        val count = if (template.type == Template.Type.EXCLUSIVE) {
-            val current = byPackage[template.packageName.orEmpty()]
-            if (current?.hasSameParameters(config) == true) 1 else 0
-        } else {
-            bySignature[config.parameterSignature()] ?: 0
+internal fun countUsage(templates: List<Template>, saved: List<ModuleConfig>): Usage {
+    val apps = saved.associateBy { it.packageName }.values
+    val assignments = apps.filter { it.appliedTemplateId != null }.groupBy { it.appliedTemplateId }
+    val counts = templates.associate { template ->
+        val targets = assignments[template.id].orEmpty()
+        val count = if (targets.isEmpty()) 0 else {
+            val parameters = ModuleConfig.fromJson(template.configuration)
+            targets.count { app ->
+                (template.type != Template.Type.EXCLUSIVE || app.packageName == template.packageName) &&
+                    app.hasSameParameters(parameters)
+            }
         }
         template.id to count
-    })
+    }
+    return Usage(apps.count { it.enabled }, counts)
 }

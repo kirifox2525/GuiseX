@@ -53,15 +53,15 @@ private data class TemplateSelectionSnapshot(
     val apps: List<AppInfo>,
     val selectedPackages: Set<String>,
     val configsByPackage: Map<String, ModuleConfig>,
-    val templateNamesBySignature: Map<String, String>,
+    val templateNamesById: Map<String, String>,
 )
 
 @Composable
 fun EnableTemplateScreen(template: Template) {
     val navigator = LocalNavigator.current
 
-    val templateConfig = remember(template.configuration) {
-        ModuleConfig.fromJson(template.configuration)
+    val templateConfig = remember(template.id, template.configuration) {
+        ModuleConfig.fromJson(template.configuration).copy(appliedTemplateId = template.id)
     }
 
     val availableTemplates = LauncherState.templates.value
@@ -71,26 +71,26 @@ fun EnableTemplateScreen(template: Template) {
     var searching by rememberSaveable { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
 
-    var initiallySelected by remember(template.configuration) {
+    var initiallySelected by remember(template.id, template.configuration) {
         mutableStateOf<Set<String>>(emptySet())
     }
-    val selects = remember(template.configuration) { mutableStateMapOf<String, Unit>() }
-    val approvedReplacements = remember(template.configuration) {
+    val selects = remember(template.id, template.configuration) { mutableStateMapOf<String, Unit>() }
+    val approvedReplacements = remember(template.id, template.configuration) {
         mutableStateMapOf<String, Unit>()
     }
-    var configsByPackage by remember(template.configuration) {
+    var configsByPackage by remember(template.id, template.configuration) {
         mutableStateOf<Map<String, ModuleConfig>>(emptyMap())
     }
-    var templateNamesBySignature by remember(template.configuration) {
+    var templateNamesById by remember(template.id, template.configuration) {
         mutableStateOf<Map<String, String>>(emptyMap())
     }
-    var pendingReplacement by remember(template.configuration) {
+    var pendingReplacement by remember(template.id, template.configuration) {
         mutableStateOf<AppInfo?>(null)
     }
-    var prioritizedPackages by remember(template.configuration) {
+    var prioritizedPackages by remember(template.id, template.configuration) {
         mutableStateOf<Set<String>>(emptySet())
     }
-    var changesApplied by remember(template.configuration) { mutableStateOf(false) }
+    var changesApplied by remember(template.id, template.configuration) { mutableStateOf(false) }
 
     suspend fun loadInstalledApps(): List<AppInfo> = withContext(Dispatchers.IO) {
         AppInfoProvider.getList()
@@ -110,14 +110,13 @@ fun EnableTemplateScreen(template: Template) {
         }
     }
 
-    LaunchedEffect(template.configuration) {
+    LaunchedEffect(template.id, template.configuration) {
         val snapshot = withContext(Dispatchers.IO) {
             val installedApps = loadInstalledApps()
-            val templateSignature = templateConfig.parameterSignature()
             val configs = ModuleConfig.getAllSaved()
             val configuredPackages = configs
                 .asSequence()
-                .filter { it.enabled && it.parameterSignature() == templateSignature }
+                .filter { it.appliedTemplateId == template.id && it.hasSameParameters(templateConfig) }
                 .mapTo(mutableSetOf()) { it.packageName }
             val selectedPackages = installedApps
                 .asSequence()
@@ -127,16 +126,14 @@ fun EnableTemplateScreen(template: Template) {
                 apps = installedApps,
                 selectedPackages = selectedPackages,
                 configsByPackage = configs.associateBy { it.packageName },
-                templateNamesBySignature = availableTemplates.associate {
-                    ModuleConfig.fromJson(it.configuration).parameterSignature() to it.name
-                },
+                templateNamesById = availableTemplates.associate { it.id to it.name },
             )
         }
         apps = snapshot.apps
         LauncherState.apps.value = snapshot.apps
         initiallySelected = snapshot.selectedPackages
         configsByPackage = snapshot.configsByPackage
-        templateNamesBySignature = snapshot.templateNamesBySignature
+        templateNamesById = snapshot.templateNamesById
         selects.clear()
         snapshot.selectedPackages.forEach { selects[it] = Unit }
         prioritizedPackages = snapshot.selectedPackages
@@ -271,8 +268,8 @@ fun EnableTemplateScreen(template: Template) {
 
     pendingReplacement?.let { appInfo ->
         val currentSource = configsByPackage[appInfo.packageName]
-            ?.parameterSignature()
-            ?.let(templateNamesBySignature::get)
+            ?.appliedTemplateId
+            ?.let(templateNamesById::get)
             ?: stringResource(R.string.template_custom_configuration)
         GuiseDialog(
             onDismissRequest = { pendingReplacement = null },
@@ -303,7 +300,7 @@ fun EnableTemplateScreen(template: Template) {
         )
     }
 
-    DisposableEffect(template.configuration) {
+    DisposableEffect(template.id, template.configuration) {
         onDispose(::applySelectionChanges)
     }
 

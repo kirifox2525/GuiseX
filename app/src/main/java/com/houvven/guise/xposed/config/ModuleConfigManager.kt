@@ -198,6 +198,7 @@ private constructor(
     }
 
     fun updateConfigFromState() {
+        if (config.appliedTemplateId != null && hasUnsavedChanges()) config.appliedTemplateId = null
         updateConfigFromState(config)
     }
 
@@ -323,6 +324,7 @@ private constructor(
             disabledPackages.forEach { packageName ->
                 val config = getSavedConfig(packageName)
                 config.enabled = false
+                config.appliedTemplateId = null
                 editor.putString(packageName, config.toJson())
             }
             val scopeEnablePackages = enabledPackages.filterTo(mutableSetOf()) { packageName ->

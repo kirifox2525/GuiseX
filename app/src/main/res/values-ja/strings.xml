@@ -115,7 +115,7 @@
     <string name="theme_blur_summary">トップバーとナビゲーションバーをぼかす</string>
     <string name="theme_navigation">ナビゲーション</string>
     <string name="theme_badges">ナビゲーションバッジ</string>
-    <string name="theme_badges_summary">有効なアプリとテンプレートの数を表示</string>
+    <string name="theme_badges_summary">有効なアプリ数と適用済みテンプレート数を表示</string>
     <string name="settings_dynamic_color">Monet カラーを有効にする</string>
     <string name="settings_custom_theme_color">テーマカラー</string>
     <string name="settings_choose_theme_color">テーマカラーを選択</string>

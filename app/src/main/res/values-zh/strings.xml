@@ -117,7 +117,7 @@
     <string name="theme_blur_summary">启用顶栏和导航栏的模糊效果</string>
     <string name="theme_navigation">导航</string>
     <string name="theme_badges">导航栏角标</string>
-    <string name="theme_badges_summary">在导航栏显示已启用的应用和模板数量</string>
+    <string name="theme_badges_summary">在导航栏显示已启用的应用数和已应用的模板数</string>
     <string name="settings_dynamic_color">启用 Monet 颜色</string>
     <string name="settings_custom_theme_color">主题色</string>
     <string name="settings_choose_theme_color">选择主题色</string>
