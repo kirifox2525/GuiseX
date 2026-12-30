@@ -1,12 +1,17 @@
-name: Publish release manifest
+name: Publish GuiseX release manifest
 
 on:
+  workflow_call:
+    inputs:
+      release_tag:
+        required: true
+        type: string
   release:
     types: [published]
   workflow_dispatch:
     inputs:
       release_tag:
-        description: Guise release tag to publish (for example v2.0.0-beta.4)
+        description: GuiseX release tag to refresh (for example v1.0.0)
         required: true
         type: string
 
@@ -19,141 +24,128 @@ concurrency:
 
 jobs:
   publish:
-    if: startsWith(github.event_name == 'workflow_dispatch' && inputs.release_tag || github.event.release.tag_name, 'v')
+    if: startsWith(inputs.release_tag || github.event.release.tag_name, 'v')
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
     steps:
       - name: Check out main
-        uses: actions/checkout@v7
+        uses: actions/checkout@v7.0.1
         with:
           ref: main
           fetch-depth: 0
 
-      - name: Generate verified manifest
+      - name: Download signed GuiseX APK
+        if: github.event_name == 'push'
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: GuiseX-Release
+          path: ${{ runner.temp }}/signed
+
+      - name: Publish tagged APK and verify release manifest
         env:
           GH_TOKEN: ${{ github.token }}
-          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.event.release.tag_name }}
+        shell: python
+        run: |
+          import hashlib, json, os, re, subprocess, tempfile
+          from pathlib import Path
+
+          def run(*args):
+              return subprocess.check_output(args, text=True).strip()
+
+          def digest(path):
+              if not path.stat().st_size:
+                  raise ValueError("Empty APK")
+              return hashlib.sha256(path.read_bytes()).hexdigest()
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          tag = os.environ["RELEASE_TAG"]
+          if not re.fullmatch(r"v[0-9][A-Za-z0-9.+_-]*", tag):
+              raise ValueError("Invalid version tag")
+          commit = run("git", "rev-parse", "--verify", f"refs/tags/{tag}^{{commit}}")
+          run("git", "merge-base", "--is-ancestor", commit, "HEAD")
+          props = run("git", "show", f"{commit}:app/version.properties")
+          config = dict(line.split("=", 1) for line in props.splitlines()
+                        if "=" in line and not line.startswith("#"))
+          version = config["versionName"]
+          if tag != "v" + version:
+              raise ValueError("Tag must match v<versionName> at the tagged commit")
+          base = config["versionCodeBase"]
+          code = int(run("git", "rev-list", "--count", f"{base}..{commit}"))
+          if code <= 0:
+              raise ValueError("Invalid version code")
+          channel = config.get("prerelease", str("-" in version).lower())
+          if channel not in ("true", "false"):
+              raise ValueError("Invalid prerelease flag")
+          preview = channel == "true"
+          asset = f"GuiseX-v{version}-{code}-release.apk"
+          title = f"GuiseX {version}"
+          gh = ["gh", "release"]
+          target = [tag, "--repo", repo]
+          local_hash = None
+
+          # Only tag pushes create releases. Manual refreshes read existing assets.
+          if os.environ["GITHUB_EVENT_NAME"] == "push":
+              if os.environ["GITHUB_REF"] != f"refs/tags/{tag}" or commit != os.environ["GITHUB_SHA"]:
+                  raise ValueError("Tag moved since the build started")
+              signed = Path(os.environ["RUNNER_TEMP"]) / "signed"
+              apk = signed / asset
+              local_hash = digest(apk)
+              if (signed / "SHA256SUMS").read_text().split() != [local_hash, asset]:
+                  raise ValueError("Signed artifact checksum mismatch")
+              exists = subprocess.run([*gh, "view", *target, "--json", "id"],
+                                      stdout=subprocess.DEVNULL).returncode == 0
+              if not exists:
+                  flags = ["--prerelease"] if preview else []
+                  run(*gh, "create", *target, "--verify-tag", "--generate-notes",
+                      "--title", title, *flags, str(apk))
+
+          release = json.loads(run("gh", "api", f"repos/{repo}/releases/tags/{tag}"))
+          if release["draft"] or release["tag_name"] != tag or release["prerelease"] != preview:
+              raise ValueError("Release status does not match tagged version.properties")
+          entry, = [a for a in release["assets"] if a["name"] == asset]
+          url = entry["browser_download_url"]
+          if not url.startswith(f"https://github.com/{repo}/releases/download/"):
+              raise ValueError("Unexpected release asset URL")
+          with tempfile.TemporaryDirectory() as folder:
+              run(*gh, "download", *target, "--pattern", asset, "--dir", folder)
+              checksum = digest(Path(folder) / asset)
+          if local_hash and checksum != local_hash:
+              raise ValueError("Published APK differs from the signed build; refusing to overwrite")
+
+          path = Path("latest-prerelease.json" if preview else "latest-release.json")
+          if path.exists():
+              old = json.loads(path.read_text())
+              if old.get("releaseUrl", "").startswith(f"https://github.com/{repo}/releases/") and old["versionCode"] > code:
+                  raise ValueError("Refusing to downgrade the update manifest")
+          manifest = {
+              "versionCode": code, "versionName": version, "prerelease": preview,
+              "title": release["name"] or title, "notes": release["body"] or "",
+              "releaseUrl": release["html_url"], "apkUrls": [url],
+              "apkUrl": url, "apkSha256": checksum,
+          }
+          path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+          with open(os.environ["GITHUB_ENV"], "a") as env:
+              print(f"MANIFEST_NAME={path}", file=env)
+
+      - name: Commit GuiseX manifest to main
         shell: bash
         run: |
           set -euo pipefail
-
-          version_name="$(sed -n 's/^versionName=//p' app/version.properties | tr -d '\r')"
-          expected_tag="v${version_name}"
-          if [[ "${RELEASE_TAG}" != "${expected_tag}" ]]; then
-            echo "Skipping historical release ${RELEASE_TAG}; current manifest tag is ${expected_tag}"
-            echo "SKIP_MANIFEST=true" >> "${GITHUB_ENV}"
-            exit 0
-          fi
-
-          # Use the tagged source, not the number of commits on main after the release.
-          release_commit="$(git rev-parse --verify "refs/tags/${RELEASE_TAG}^{commit}")"
-          version_base="$(git show "${release_commit}:app/version.properties" | sed -n 's/^versionCodeBase=//p' | tr -d '\r')"
-          test -n "${version_base}"
-          version_code="$(git rev-list --count "${version_base}..${release_commit}")"
-          test "${version_code}" -gt 0
-
-          asset_name="Guise-${version_name}.apk"
-          gh release download "${RELEASE_TAG}" \
-            --repo "${GITHUB_REPOSITORY}" \
-            --pattern "${asset_name}" \
-            --dir "${RUNNER_TEMP}"
-          apk_path="${RUNNER_TEMP}/${asset_name}"
-          test -s "${apk_path}"
-          apk_sha256="$(sha256sum "${apk_path}" | awk '{print $1}')"
-
-          official_url="https://github.com/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}/${asset_name}"
-          xget_url="https://xget.xi-xu.me/gh/${GITHUB_REPOSITORY}/releases/download/${RELEASE_TAG}/${asset_name}"
-          release_url="https://github.com/${GITHUB_REPOSITORY}/releases/tag/${RELEASE_TAG}"
-          release_json="$(gh api "repos/${GITHUB_REPOSITORY}/releases/tags/${RELEASE_TAG}")"
-          is_prerelease="$(jq -r '.prerelease' <<<"${release_json}")"
-          if [[ "${is_prerelease}" == "true" ]]; then
-            manifest_name="latest-prerelease.json"
-          else
-            manifest_name="latest-release.json"
-          fi
-          echo "MANIFEST_NAME=${manifest_name}" >> "${GITHUB_ENV}"
-          release_title="$(jq -r '.name // empty' <<<"${release_json}")"
-          release_notes="$(jq -r '.body // empty' <<<"${release_json}")"
-          jq -n \
-            --argjson versionCode "${version_code}" \
-            --argjson prerelease "${is_prerelease}" \
-            --arg versionName "${version_name}" \
-            --arg title "${release_title:-Guise Reborn ${version_name}}" \
-            --arg notes "${release_notes}" \
-            --arg releaseUrl "${release_url}" \
-            --arg cdnPrimary "https://gh-proxy.com/${official_url}" \
-            --arg cdnSecondary "https://ghfast.top/${official_url}" \
-            --arg cdnThird "https://ghproxy.net/${official_url}" \
-            --arg cdnFourth "https://ghproxy.vip/${official_url}?sha=${apk_sha256}" \
-            --arg cdnFifth "https://gh.jasonzeng.dev/${official_url}" \
-            --arg cdnSixth "https://gh.3w.pm/${official_url}" \
-            --arg cdnSeventh "https://v6.gh-proxy.com/${official_url}" \
-            --arg cdnEighth "https://v6.gh-proxy.org/${official_url}" \
-            --arg cdnNinth "https://gh-proxy.org/${official_url}" \
-            --arg cdnTenth "${xget_url}" \
-            --arg apkUrl "${official_url}" \
-            --arg apkSha256 "${apk_sha256}" \
-            '{
-              versionCode: $versionCode,
-              versionName: $versionName,
-              prerelease: $prerelease,
-              title: $title,
-              notes: $notes,
-              releaseUrl: $releaseUrl,
-              apkUrls: [
-                $cdnPrimary,
-                $cdnSecondary,
-                $cdnThird,
-                $cdnFourth,
-                $cdnFifth,
-                $cdnSixth,
-                $cdnSeventh,
-                $cdnEighth,
-                $cdnNinth,
-                $cdnTenth,
-                $apkUrl
-              ],
-              apkUrl: $apkUrl,
-              apkSha256: $apkSha256
-            }' > "${manifest_name}"
-
-          manifest_paths="${manifest_name}"
-          # Clients published before the split only know latest-release.json. Keep that upgrade
-          # path alive until a real stable manifest exists. New stable clients validate the
-          # prerelease field and therefore reject this compatibility alias.
-          if [[ "${is_prerelease}" == "true" ]] && \
-             { [[ ! -f latest-release.json ]] || jq -e '.prerelease == true' latest-release.json >/dev/null; }; then
-            cp "${manifest_name}" latest-release.json
-            manifest_paths="${manifest_paths} latest-release.json"
-          fi
-          echo "MANIFEST_PATHS=${manifest_paths}" >> "${GITHUB_ENV}"
-
-      - name: Commit manifest to main
-        if: env.SKIP_MANIFEST != 'true'
-        env:
-          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.event.release.tag_name }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          read -ra manifest_paths <<< "${MANIFEST_PATHS}"
-          if [[ -z "$(git status --porcelain -- "${manifest_paths[@]}")" ]]; then
-            echo "${MANIFEST_PATHS} is already current"
+          git add -- "$MANIFEST_NAME"
+          if git diff --cached --quiet; then
+            echo "$MANIFEST_NAME is already current"
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "${manifest_paths[@]}"
-          git commit -m "Publish ${RELEASE_TAG} update manifest"
+          git commit -m "chore(update): publish GuiseX $RELEASE_TAG manifest"
           git pull --rebase origin main
           git push origin HEAD:main
 
       - name: Purge mutable jsDelivr cache
-        if: env.SKIP_MANIFEST != 'true'
         shell: bash
         run: |
-          read -ra manifest_paths <<< "${MANIFEST_PATHS}"
-          for manifest_path in "${manifest_paths[@]}"; do
-            purge_url="https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/${manifest_path}"
-            if ! curl --fail --silent --show-error --retry 3 "${purge_url}"; then
-              echo "::warning::Could not purge ${manifest_path} from jsDelivr; GitHub API remains authoritative"
-            fi
-          done
+          if ! curl --fail --silent --show-error --retry 3 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@main/${MANIFEST_NAME}"; then
+            echo "::warning::Could not purge $MANIFEST_NAME; GitHub API remains authoritative"
+          fi
