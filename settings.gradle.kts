@@ -19,7 +19,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Guise"
+rootProject.name = "GuiseX"
 include(":app")
 include(":ktx-xposed")
 include(":guise-test")
