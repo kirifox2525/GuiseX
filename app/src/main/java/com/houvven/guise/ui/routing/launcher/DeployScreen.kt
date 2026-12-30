@@ -3,7 +3,6 @@ package com.houvven.guise.ui.routing.launcher
 import android.widget.Toast
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.lazy.LazyListState
@@ -170,7 +169,6 @@ fun DeployScreen(
             isContentScrolled = { listState.canScrollBackward },
             modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
                 .then(if (searching) Modifier.clearAndSetSemantics {} else Modifier),
-            contentWindowInsets = WindowInsets(0),
             topBar = { Bar() },
         ) { pd ->
             PullToRefresh(

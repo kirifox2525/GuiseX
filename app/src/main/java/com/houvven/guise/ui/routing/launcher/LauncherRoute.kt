@@ -1,5 +1,11 @@
 package com.houvven.guise.ui.routing.launcher
 
+import android.database.ContentObserver
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.provider.Settings
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -112,6 +118,34 @@ internal class LauncherTabExit {
 
 internal val LocalLauncherTabExit = staticCompositionLocalOf<LauncherTabExit?> { null }
 internal val LocalDockPadding = compositionLocalOf { 0.dp }
+
+// Android 12 can keep reporting the three-button inset after switching to gestures.
+@Composable
+private fun usesAndroid12Gestures(): Boolean {
+    if (Build.VERSION.SDK_INT !in 31..32) return false
+    val resolver = LocalContext.current.contentResolver
+    val key = "navigation_mode"
+    val gestures by produceState(false, resolver) {
+        fun refresh() {
+            value = try {
+                Settings.Secure.getInt(resolver, key, -1) == 2
+            } catch (_: SecurityException) {
+                false
+            }
+        }
+        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) = refresh()
+        }
+        try {
+            resolver.registerContentObserver(Settings.Secure.getUriFor(key), false, observer)
+        } catch (_: SecurityException) {
+            return@produceState
+        }
+        refresh()
+        awaitDispose { resolver.unregisterContentObserver(observer) }
+    }
+    return gestures
+}
 
 @Composable
 internal fun LauncherTopBar(
@@ -228,12 +262,23 @@ internal fun LauncherShell(
                 exit = fadeOut(),
                 modifier = Modifier.align(Alignment.BottomCenter),
             ) {
+                val buttons = WindowInsets.tappableElement.asPaddingValues().calculateBottomPadding()
+                val staleInset = usesAndroid12Gestures() && buttons >= 48.dp
+                val bottom = when {
+                    staleInset -> WindowInsets(bottom = 24.dp).union(WindowInsets.displayCutout)
+                        .union(WindowInsets.captionBar).only(WindowInsetsSides.Bottom)
+                    buttons > 0.dp -> WindowInsets(bottom = 6.dp)
+                    else -> WindowInsets(0)
+                }
                 GlassNavigationBar(
                     items = items,
                     selectedIndex = pager.currentPage,
                     onSelect = { select(it) },
                     backdrop = backdrop,
-                    modifier = Modifier.padding(horizontal = 24.dp).widthIn(max = 400.dp),
+                    defaultWindowInsetsPadding = !staleInset,
+                    modifier = Modifier.padding(horizontal = 24.dp)
+                        .windowInsetsPadding(bottom)
+                        .widthIn(max = 400.dp),
                 )
             }
         }
