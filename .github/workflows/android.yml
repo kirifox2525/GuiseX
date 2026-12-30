@@ -12,6 +12,7 @@ permissions:
 
 jobs:
   build:
+    name: Build
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
@@ -59,6 +60,7 @@ jobs:
           retention-days: 1
 
   sign:
+    name: Sign
     needs: build
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted))
     runs-on: ubuntu-latest
