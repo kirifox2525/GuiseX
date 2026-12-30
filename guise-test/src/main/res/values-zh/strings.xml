@@ -4,12 +4,12 @@
     <string name="time_zone_java">时区（java.util）</string>
     <string name="time_zone_java_time">时区（java.time）</string>
     <string name="time_zone_icu">时区（Android ICU）</string>
-    <string name="app_name">Guise 测试</string>
+    <string name="app_name">GuiseX 测试</string>
     <string name="app_description">用于展示 Android API 实际返回值的“靶应用”。</string>
     <string name="refresh">刷新</string>
     <string name="test_instructions_title">测试方法</string>
-    <string name="test_instructions">将本应用（com.daxiaamu.guise.test）加入 Guise，配置容易识别的伪装值并同步作用域，然后强行停止并重新打开本应用。请将下列结果与 Guise 配置对照。</string>
-    <string name="hook_toast_hint">若启用了“Hook 成功提示”，冷启动时还应出现 Guise Toast。</string>
+    <string name="test_instructions">将本应用（com.kiri.project.guisex.test）加入 GuiseX，配置容易识别的伪装值并同步作用域，然后强行停止并重新打开本应用。请将下列结果与 GuiseX 配置对照。</string>
+    <string name="hook_toast_hint">若启用了“Hook 成功提示”，冷启动时还应出现 GuiseX Toast。</string>
     <string name="permissions_explanation">电话、位置、联系人、附近设备和媒体权限只用于调用待测 Android API。权限被拒或设备不支持时会显示错误，不会崩溃。</string>
     <string name="grant_permissions">授予测试权限</string><string name="permission_required">需要位置权限</string><string name="waiting">正在等待位置更新…</string>
     <string name="not_available">不可用</string><string name="null_value">null</string>
@@ -29,7 +29,7 @@
     <string name="locale_language">Locale 语言</string><string name="locale_country">Locale 国家/地区</string><string name="locale_tag">Locale 语言标签</string><string name="locale_text">Locale.toString()</string>
     <string name="contacts_query">联系人查询</string><string name="images_query">图片查询</string><string name="videos_query">视频查询</string><string name="audio_query">音频查询</string>
     <string name="null_cursor">null 游标</string><string name="cursor_count">游标数量 = %1$d</string><string name="secure_enabled">FLAG_SECURE = 已启用</string><string name="secure_disabled">FLAG_SECURE = 未启用</string>
-    <string name="screenshot_protection_switch">禁止截图</string><string name="screenshot_explanation">此开关默认开启。未 Hook 时，FLAG_SECURE 应为已启用且无法截图；开启 Guise“允许强制截图”后，开关仍保持开启，但实际标志会被阻止或清除，并且可以截图。调试其他项目并分享结果时可关闭此开关。</string>
+    <string name="screenshot_protection_switch">禁止截图</string><string name="screenshot_explanation">此开关默认开启。未 Hook 时，FLAG_SECURE 应为已启用且无法截图；开启 GuiseX“允许强制截图”后，开关仍保持开启，但实际标志会被阻止或清除，并且可以截图。调试其他项目并分享结果时可关闭此开关。</string>
     <string name="live_location">实时位置回调</string><string name="not_requested">尚未请求</string><string name="request_location">请求一次 GPS 更新</string>
     <string name="section_app_visibility">应用可见性</string>
     <string name="installed_packages">已安装软件包</string>

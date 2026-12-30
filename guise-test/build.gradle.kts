@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.daxiaamu.guise.test"
+    namespace = "com.kiri.project.guisex.test"
     compileSdk = 37
     buildToolsVersion = "37.0.0"
 

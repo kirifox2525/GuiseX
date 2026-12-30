@@ -3,6 +3,7 @@
 
 package com.houvven.guise.ui.components.miuix.effect
 
+import android.os.Build
 import androidx.compose.ui.graphics.Brush
 import top.yukonga.miuix.kmp.material.RuntimeShader
 import top.yukonga.miuix.kmp.material.asBrush
@@ -12,12 +13,17 @@ import kotlin.math.sin
 internal class BgEffectPainter {
 
     val runtimeShader by lazy {
+        if (Build.VERSION.SDK_INT < 33) error("RuntimeShader requires Android 13")
         RuntimeShader(OS3_BG_FRAG).also {
             initStaticUniforms(it)
         }
     }
 
-    val brush: Brush get() = runtimeShader.asBrush()
+    val brush: Brush
+        get() {
+            if (Build.VERSION.SDK_INT < 33) error("RuntimeShader requires Android 13")
+            return runtimeShader.asBrush()
+        }
 
     private val resolution = FloatArray(2)
     private val bound = FloatArray(4)

@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Guise Test</string>
+    <string name="app_name">GuiseX Test</string>
     <string name="app_description">A “target app” that displays the actual values returned by Android APIs.</string>
     <string name="refresh">Refresh</string>
     <string name="test_instructions_title">How to test</string>
-    <string name="test_instructions">Add this app (com.daxiaamu.guise.test) to Guise, configure known spoofed values, sync the scope, then force stop and reopen this app. Compare the values below with your Guise configuration.</string>
-    <string name="hook_toast_hint">If “hook success prompt” is enabled, a Guise toast should also appear on a cold start.</string>
+    <string name="test_instructions">Add this app (com.kiri.project.guisex.test) to GuiseX, configure known spoofed values, sync the scope, then force stop and reopen this app. Compare the values below with your GuiseX configuration.</string>
+    <string name="hook_toast_hint">If “hook success prompt” is enabled, a GuiseX toast should also appear on a cold start.</string>
     <string name="permissions_explanation">Phone, location, contacts, nearby devices, and media permissions are required only to call the Android APIs under test. Denied or unsupported APIs are shown as errors instead of crashing.</string>
     <string name="grant_permissions">Grant test permissions</string>
     <string name="permission_required">Location permission is required</string>
@@ -82,7 +82,7 @@
     <string name="secure_enabled">FLAG_SECURE = enabled</string>
     <string name="secure_disabled">FLAG_SECURE = disabled</string>
     <string name="screenshot_protection_switch">Disallow screenshots</string>
-    <string name="screenshot_explanation">This switch is enabled by default. Without the hook, FLAG_SECURE should be enabled and screenshots should fail. With Guise’s “Allow forced screenshots”, the switch remains enabled while the actual flag is blocked or cleared and screenshots work. Turn it off when sharing results from other tests.</string>
+    <string name="screenshot_explanation">This switch is enabled by default. Without the hook, FLAG_SECURE should be enabled and screenshots should fail. With GuiseX’s “Allow forced screenshots”, the switch remains enabled while the actual flag is blocked or cleared and screenshots work. Turn it off when sharing results from other tests.</string>
     <string name="live_location">Live location callback</string>
     <string name="not_requested">Not requested</string>
     <string name="request_location">Request one GPS update</string>

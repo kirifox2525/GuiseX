@@ -16,6 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
@@ -284,9 +285,10 @@ internal data class InputFieldAction(
 
 @Composable
 internal fun ClearParametersButton(clear: () -> Unit) {
+    val resources = LocalResources.current
     val context = LocalContext.current
     TopBarButton(GuiseIcons.Delete, description = stringResource(R.string.clear), onClick = {
         clear()
-        context.showToast(context.getString(R.string.parameters_cleared))
+        context.showToast(resources.getString(R.string.parameters_cleared))
     })
 }

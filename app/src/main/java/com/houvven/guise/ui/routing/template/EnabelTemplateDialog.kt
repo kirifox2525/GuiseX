@@ -3,6 +3,7 @@ package com.houvven.guise.ui.routing.template
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import com.houvven.guise.R
 import com.houvven.guise.db.Template
@@ -15,6 +16,7 @@ import top.yukonga.miuix.kmp.basic.Text
 
 @Composable
 fun EnableTemplateDialog(state: MutableState<Boolean>, template: Template) {
+    val resources = LocalResources.current
     val context = LocalContext.current
     GuiseDialog(
         show = state.value,
@@ -28,7 +30,7 @@ fun EnableTemplateDialog(state: MutableState<Boolean>, template: Template) {
                     .copy(packageName = packageName, enabled = true, appliedTemplateId = template.id)
                 ModuleConfigManager.of(config).setEnabled(true)
                 state.value = false
-                context.showToast(context.getString(R.string.operation_successful))
+                context.showToast(resources.getString(R.string.operation_successful))
             }) {
                 Text(stringResource(R.string.confirm))
             }

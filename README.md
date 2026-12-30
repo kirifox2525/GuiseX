@@ -97,7 +97,7 @@ GuiseX 继承了 Guise Reborn 的全部核心重构，并持续迭代界面与�
 - 设备目录由 SQLite 与 UI 映射重构为单一层级化 `devices.json`：25 个品牌直接包含 7,134 个可选型号，并分别保存显示名、数据库来源键、`Build.BRAND` 和 `Build.MANUFACTURER`。目录不参与启动首帧，首次进入设备选择或执行一键随机时在 IO 协程解析一次并缓存。构建测试会校验品牌键、型号唯一性、必填字段及关键厂商大小写。
 - 升级 Room、MMKV、KSP、协程和序列化；移除 Accompanist、Ktor 1.x、旧 SQLite shell 及原有通用 `lib` 模块。
 - 导入导出改用 MediaStore 与系统文件选择器，移除“所有文件访问”、旧外部存储权限及明文网络配置。
-- Release 和 Guise Test 均启用 R8；Guise 只保留 LSPosed 必须识别的模块入口、构造器和框架回调，私有实现及配置类仍可混淆。配置编辑状态改用显式类型安全映射，不再依赖混淆后不可靠的同名字段反射。正式构建还会自动校验入口没有被改名、内部名称没有被意外保留，避免“模块已进入作用域但实际未加载”的静默失效。
+- Release 和 GuiseX Test 均启用 R8；GuiseX 只保留 LSPosed 必须识别的模块入口、构造器和框架回调，私有实现及配置类仍可混淆。配置编辑状态改用显式类型安全映射，不再依赖混淆后不可靠的同名字段反射。正式构建还会自动校验入口没有被改名、内部名称没有被意外保留，避免“模块已进入作用域但实际未加载”的静默失效。
 
 ### 2. Xposed 作用域与启用逻辑
 
@@ -152,7 +152,7 @@ GuiseX 继承了 Guise Reborn 的全部核心重构，并持续迭代界面与�
 - **改进联系人/媒体空白通行**：原版只比较少数固定 URI 并返回 `null`；维护版同时拦截 `ContentResolver` 和 `ContentProviderClient` 查询，按 authority/path 识别联系人、图片、视频和音频，并返回保留请求列结构的空 `Cursor`，适配现代 MediaStore 查询链路。
 - **新增“应用列表”空白通行**：目标应用通过常用 `PackageManager` 列表、Intent 查询、UID 包名数组和指定包信息接口时，只能看到自身与系统应用（含更新后的系统应用）。
 - 应用列表过滤同时覆盖目标进程内的 `ApplicationPackageManager` 和 `IPackageManager` Binder 代理，但不会 Hook `system_server` 或扩大模块作用域；原生代码、应用自带 Binder 客户端及厂商私有查询接口仍可能绕过，因此设置页会明确提示这一能力边界。
-- 支持窗口隐私/截图相关 Hook；权限不足、厂商私有媒体接口或应用自行维护的数据索引仍可能绕过通用 Android API，需使用 Guise Test 或目标应用实测。
+- 支持窗口隐私/截图相关 Hook；权限不足、厂商私有媒体接口或应用自行维护的数据索引仍可能绕过通用 Android API，需使用 GuiseX Test 或目标应用实测。
 
 ### 7. 应用列表、配置与模板交互
 
@@ -212,8 +212,8 @@ GuiseX 继承了 Guise Reborn 的全部核心重构，并持续迭代界面与�
 - 不支持强制更新，用户始终可以稍后处理。
 - 更新说明支持可点击的 HTTPS 超链接。
 - 更新清单以 GitHub API 为权威源，并发准备 jsDelivr、Fastly、Gcore 和 GitHub Raw 回退，权威源失败时自动使用可用镜像中版本号最高的清单。
-- 发布 Guise Release 后由 GitHub Actions 下载已上传附件、计算 SHA-256，并自动提交 `latest-release.json`；Guise Test 的独立 Tag 不触发 Guise 更新清单。
-- GitHub Actions 分别维护 `latest-release.json`（正式版）和 `latest-prerelease.json`（预发布版）。预发布构建同时检查两个通道并选择版本号较高者，正式构建只接受带正式通道标记的清单；`guise-test-*` 独立 Tag 不会进入 Guise 更新清单。
+- 发布 GuiseX Release 后由 GitHub Actions 下载已上传附件、计算 SHA-256，并自动提交 `latest-release.json`；GuiseX Test 的独立 Tag 不触发 GuiseX 更新清单。
+- GitHub Actions 分别维护 `latest-release.json`（正式版）和 `latest-prerelease.json`（预发布版）。预发布构建同时检查两个通道并选择版本号较高者，正式构建只接受带正式通道标记的清单；`guise-test-*` 独立 Tag 不会进入 GuiseX 更新清单。
 - 为保证双通道上线前发布的预览版仍可继续升级，在首个正式版发布前，预发布工作流会同步维护旧版客户端认识的 `latest-release.json` 兼容入口。新客户端会校验清单中的 `prerelease` 标记，正式构建不会将该兼容入口识别为更新；首个正式版发布后兼容入口自动结束。
 - 清单提交后工作流会调用 jsDelivr 官方 purge 端点请求清除 `main` 分支别名缓存，尽量缩短 CDN 继续返回旧版本的时间；客户端会比较所有成功来源并采用版本号最高的清单，GitHub API 始终作为权威来源。
 - APK 下载清单支持 `apkUrls` 候选列表，按 CDN/镜像/官方 GitHub 地址依次交给系统 `DownloadManager`；下载失败、记录丢失、返回错误文件或 SHA-256 不匹配时会自动尝试下一来源。
@@ -286,11 +286,11 @@ GuiseX 当前维护以下完整语言资源，并支持在“设置 → 应用�
 
 `guise-test` 当前维护英文、简体中文、日文与阿拉伯文资源。Android 13 及以上也可通过系统“应用语言”设置单独切换。新增用户可见文案需要同步补齐多语言资源，不能只在 Kotlin/Compose 代码中硬编码中文。
 
-## Guise Test
+## GuiseX Test
 
-`guise-test` 是用于检测 Guise 伪装效果是否生效的独立“靶应用”。
+`guise-test` 是用于检测 GuiseX 伪装效果是否生效的独立“靶应用”。
 
-测试时先安装 Guise Test，在 Guise 中配置明显不同的值并勾选同步作用域，然后停止并重新启动测试应用。权限不足、设备无 SIM 或接口不受支持时会展示具体异常，不会把异常误判为 Hook 成功。
+测试时先安装 GuiseX Test，在 GuiseX 中配置明显不同的值并勾选同步作用域，然后停止并重新启动测试应用。权限不足、设备无 SIM 或接口不受支持时会展示具体异常，不会把异常误判为 Hook 成功。
 
 单独构建：
 
@@ -304,7 +304,7 @@ GuiseX 当前维护以下完整语言资源，并支持在“设置 → 应用�
 
 - `app`：Compose 管理界面、配置存储、更新机制和完整 Xposed Hook。
 - `ktx-xposed`：Modern Xposed API 适配、Hook 辅助与模块日志基础设施。
-- `guise-test`：用于检测 Guise 伪装效果是否生效的独立靶应用。
+- `guise-test`：用于检测 GuiseX 伪装效果是否生效的独立靶应用。
 
 ## 构建
 
@@ -329,7 +329,7 @@ sdk.dir=D\:\\AndroidSDK
 # Release/R8 构建
 .\gradlew.bat :app:assembleRelease
 
-# Guise Test
+# GuiseX Test
 .\gradlew.bat :guise-test:assembleDebug :guise-test:lintDebug
 ```
 

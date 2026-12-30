@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,19 +13,96 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: Set up JDK 17
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install Android SDK packages
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "platforms;android-37.2" "build-tools;37.0.0"'
 
       - name: Test, build and lint
         run: ./gradlew :app:testDebugUnitTest :ktx-xposed:testDebugUnitTest assembleDebug lintDebug
+
+      - name: Build unsigned Release
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: ./gradlew :app:assembleRelease
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        with:
+          name: unsigned-release
+          path: |
+            app/build/outputs/apk/release/app-release-unsigned.apk
+            app/build/outputs/apk/release/output-metadata.json
+          if-no-files-found: error
+          retention-days: 1
+
+  sign:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: Release
+    steps:
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;37.0.0"'
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: unsigned-release
+          path: unsigned
+
+      - name: Sign and verify with KirifoxAppSigning
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.KEYSTORE_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${KEYSTORE_BASE64:?Missing KEYSTORE_BASE64}" "${KEYSTORE_PASSWORD:?Missing KEYSTORE_PASSWORD}" "${KEY_ALIAS:?Missing KEY_ALIAS}"
+          umask 077
+          store=$(mktemp "$RUNNER_TEMP/KirifoxAppSigning.XXXXXX")
+          trap 'rm -f "$store"' EXIT
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 --decode > "$store"
+          unset KEYSTORE_BASE64
+
+          version=$(python3 - <<'PY'
+          import json, re
+          with open("unsigned/output-metadata.json") as f:
+              item, = json.load(f)["elements"]
+          version = f"{item['versionName']}-{item['versionCode']}"
+          if not re.fullmatch(r"[a-zA-Z0-9._+-]+", version):
+              raise ValueError("Invalid APK version")
+          print(version)
+          PY
+          )
+          mkdir -p signed
+          apk="signed/GuiseX-v$version-release.apk"
+          signer="$ANDROID_HOME/build-tools/37.0.0/lib/apksigner.jar"
+          java -jar "$signer" sign --ks "$store" --ks-key-alias "$KEY_ALIAS" \
+            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
+            --out "$apk" unsigned/app-release-unsigned.apk
+          unset KEYSTORE_PASSWORD KEY_PASSWORD KEY_ALIAS
+          java -jar "$signer" verify --verbose --print-certs "$apk"
+          (cd signed && sha256sum *.apk > SHA256SUMS)
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GuiseX-Release
+          path: |
+            signed/*.apk
+            signed/SHA256SUMS
+          if-no-files-found: error

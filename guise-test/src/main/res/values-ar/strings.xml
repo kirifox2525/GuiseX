@@ -4,12 +4,12 @@
     <string name="time_zone_java">المنطقة الزمنية (java.util)</string>
     <string name="time_zone_java_time">المنطقة الزمنية (java.time)</string>
     <string name="time_zone_icu">المنطقة الزمنية (Android ICU)</string>
-    <string name="app_name">اختبار Guise</string>
+    <string name="app_name">اختبار GuiseX</string>
     <string name="app_description">تطبيق «هدف» يعرض القيم الفعلية التي تعيدها واجهات Android API.</string>
     <string name="refresh">تحديث</string>
     <string name="test_instructions_title">طريقة الاختبار</string>
-    <string name="test_instructions">أضف هذا التطبيق (com.daxiaamu.guise.test) إلى Guise، واضبط قيماً مزيّفة يسهل تمييزها، ثم زامن النطاق وأوقف التطبيق بالقوة وافتحه مجدداً. قارن القيم أدناه بإعدادات Guise.</string>
-    <string name="hook_toast_hint">إذا كان «إشعار نجاح Hook» مفعّلاً، فيفترض أن تظهر أيضاً رسالة Guise عند التشغيل البارد.</string>
+    <string name="test_instructions">أضف هذا التطبيق (com.kiri.project.guisex.test) إلى GuiseX، واضبط قيماً مزيّفة يسهل تمييزها، ثم زامن النطاق وأوقف التطبيق بالقوة وافتحه مجدداً. قارن القيم أدناه بإعدادات GuiseX.</string>
+    <string name="hook_toast_hint">إذا كان «إشعار نجاح Hook» مفعّلاً، فيفترض أن تظهر أيضاً رسالة GuiseX عند التشغيل البارد.</string>
     <string name="permissions_explanation">تُستخدم أذونات الهاتف والموقع وجهات الاتصال والأجهزة القريبة والوسائط فقط لاستدعاء واجهات Android قيد الاختبار. يُعرض الخطأ بدلاً من التعطل عند الرفض أو عدم الدعم.</string>
     <string name="grant_permissions">منح أذونات الاختبار</string><string name="permission_required">إذن الموقع مطلوب</string><string name="waiting">بانتظار تحديث الموقع…</string>
     <string name="not_available">غير متاح</string><string name="null_value">null</string>
@@ -28,7 +28,7 @@
     <string name="locale_language">لغة Locale</string><string name="locale_country">بلد Locale</string><string name="locale_tag">وسم لغة Locale</string><string name="locale_text">Locale.toString()</string>
     <string name="contacts_query">استعلام جهات الاتصال</string><string name="images_query">استعلام الصور</string><string name="videos_query">استعلام الفيديو</string><string name="audio_query">استعلام الصوت</string>
     <string name="null_cursor">مؤشر null</string><string name="cursor_count">عدد المؤشر = %1$d</string><string name="secure_enabled">FLAG_SECURE = مفعّل</string><string name="secure_disabled">FLAG_SECURE = معطّل</string>
-    <string name="screenshot_protection_switch">منع لقطات الشاشة</string><string name="screenshot_explanation">يكون هذا المفتاح مفعّلاً افتراضياً. من دون Hook يجب أن تكون FLAG_SECURE مفعّلة وأن تفشل لقطة الشاشة. مع تفعيل «السماح بلقطات الشاشة القسرية» في Guise يبقى المفتاح مفعّلاً بينما تُمنع العلامة الفعلية أو تُمسح وتنجح اللقطة. يمكن إيقافه عند مشاركة نتائج الاختبارات الأخرى.</string>
+    <string name="screenshot_protection_switch">منع لقطات الشاشة</string><string name="screenshot_explanation">يكون هذا المفتاح مفعّلاً افتراضياً. من دون Hook يجب أن تكون FLAG_SECURE مفعّلة وأن تفشل لقطة الشاشة. مع تفعيل «السماح بلقطات الشاشة القسرية» في GuiseX يبقى المفتاح مفعّلاً بينما تُمنع العلامة الفعلية أو تُمسح وتنجح اللقطة. يمكن إيقافه عند مشاركة نتائج الاختبارات الأخرى.</string>
     <string name="live_location">رد الموقع المباشر</string><string name="not_requested">لم يُطلب</string><string name="request_location">طلب تحديث GPS واحد</string>
     <string name="section_app_visibility">إمكانية رؤية التطبيقات</string>
     <string name="installed_packages">الحزم المثبتة</string>

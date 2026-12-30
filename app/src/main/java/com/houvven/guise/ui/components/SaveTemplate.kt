@@ -16,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
@@ -171,6 +172,7 @@ fun SaveEditTemplate(
     var type by remember { mutableIntStateOf(template.type) }
     var name by remember { mutableStateOf(template.name) }
     var description by remember { mutableStateOf(template.description ?: "") }
+    val resources = LocalResources.current
     val context = LocalContext.current
     val requiredMessage = stringResource(R.string.template_name_required)
     var packageName by remember { mutableStateOf(template.packageName ?: "") }
@@ -217,7 +219,7 @@ fun SaveEditTemplate(
                 }
                 val target = packageName.trim().takeIf { type == Template.Type.EXCLUSIVE }
                 if (target != null && !target.matches(Regex("[A-Za-z][A-Za-z0-9_]*(?:[.][A-Za-z][A-Za-z0-9_]*)*"))) {
-                    context.showToast(context.getString(R.string.invalid_package_name))
+                    context.showToast(resources.getString(R.string.invalid_package_name))
                     return@ActionButton
                 }
                 prepareConfigForSave()
@@ -233,7 +235,7 @@ fun SaveEditTemplate(
                 )
 
                 dialogState.value = false
-                context.showToast(context.getString(R.string.operation_successful))
+                context.showToast(resources.getString(R.string.operation_successful))
                 onSaved()
             }) {
                 Text(stringResource(R.string.confirm))

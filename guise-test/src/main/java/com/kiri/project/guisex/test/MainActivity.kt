@@ -1,6 +1,6 @@
 @file:Suppress("DEPRECATION", "MissingPermission")
 
-package com.daxiaamu.guise.test
+package com.kiri.project.guisex.test
 
 import android.Manifest
 import android.content.Context
@@ -173,8 +173,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        // Guise Test is intentionally secure by default. The target app must not be able to take
-        // screenshots until Guise's "allow forced screenshots" hook removes this restriction.
+        // GuiseX Test is intentionally secure by default. The target app must not be able to take
+        // screenshots until GuiseX's "allow forced screenshots" hook removes this restriction.
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         enableEdgeToEdge()
         setContent { GuiseTestApp() }

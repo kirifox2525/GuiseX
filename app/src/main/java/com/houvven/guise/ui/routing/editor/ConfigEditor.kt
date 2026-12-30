@@ -62,6 +62,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -175,6 +176,7 @@ private fun ConfigEditorItems(
         },
     )
 
+    val resources = LocalResources.current
     val context = LocalContext.current
     val deviceCatalog by produceState<DeviceCatalog?>(null, context) {
         value = DeviceCatalogRepository.get(context)
@@ -189,10 +191,10 @@ private fun ConfigEditorItems(
         }
     }
     val locale = LocalConfiguration.current.locales[0]
-    val brandPresets = remember(deviceCatalog, locale, context) {
+    val brandPresets = remember(deviceCatalog, locale, resources) {
         deviceCatalog?.brands.orEmpty().map { brand ->
             object : PresetAdapter {
-                override val label = brandLabels[brand.key]?.let { context.getString(it) } ?: brand.displayName
+                override val label = brandLabels[brand.key]?.let { resources.getString(it) } ?: brand.displayName
                 override val value = brand.key
             }
         }.sortedWith(brandPresetComparator(locale))
