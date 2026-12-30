@@ -15,13 +15,16 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
+import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.components.miuix.GuiseIcons
+import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.miuix.configTextFieldColors
 import com.houvven.guise.ui.theme.itemSummary
@@ -29,8 +32,8 @@ import com.houvven.guise.ui.theme.itemTitle
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.IconButton
-import top.yukonga.miuix.kmp.basic.Switch
 import top.yukonga.miuix.kmp.basic.SmallTitle
+import top.yukonga.miuix.kmp.basic.Switch
 import top.yukonga.miuix.kmp.basic.Text
 import top.yukonga.miuix.kmp.basic.TextField
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -278,3 +281,12 @@ internal data class InputFieldAction(
     val contentDescription: String,
     val onClick: () -> Unit,
 )
+
+@Composable
+internal fun ClearParametersButton(clear: () -> Unit) {
+    val context = LocalContext.current
+    TopBarButton(GuiseIcons.Delete, description = stringResource(R.string.clear), onClick = {
+        clear()
+        context.showToast(context.getString(R.string.parameters_cleared))
+    })
+}

@@ -138,7 +138,7 @@ private fun AboutContent(
             val content = LocalPageBackdrop.current
             val contentBackdrop = if (background != null && content != null) {
                 rememberCombinedBackdrop(background, content)
-            } else background
+            } else null
             GlassTopAppBar(
                 title = stringResource(R.string.settings_about),
                 isContentScrolled = scroll.canScrollBackward,

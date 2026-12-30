@@ -13,6 +13,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -27,6 +28,8 @@ import com.houvven.guise.ui.routing.GuiseRoute
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.ui.routing.LocalNavigator
 import com.houvven.guise.ui.routing.open
+import com.houvven.guise.ui.theme.barBlur
+import com.houvven.guise.ui.theme.navigationBadges
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import top.yukonga.miuix.kmp.basic.*
@@ -146,10 +149,24 @@ internal fun LauncherShell(
     val rail = rememberGlassNavigationRailState(
         initialExpanded = remember { AppConfigKey.mmkv.decodeBool(AppConfigKey.NAV_RAIL_EXPANDED, true) },
     )
-    val backdrop = rememberSceneBackdrop()
+    val backdrop = if (barBlur.value) rememberSceneBackdrop() else null
     val editorExit = remember { LauncherTabExit() }
     val deploySearchExpanded = rememberSaveable { mutableStateOf(false) }
-    val items = pages.map { GlassNavigationItem(icon = it.selectedIcon, label = it.label()) }
+    val usage = if (navigationBadges.value) rememberUsage() else null
+    val items = pages.map { page ->
+        val count = when (page) {
+            LauncherScreenType.DEPLOY -> usage?.apps
+            LauncherScreenType.TEMPLATE -> usage?.templates
+            else -> null
+        } ?: 0
+        GlassNavigationItem(
+            icon = page.selectedIcon,
+            label = page.label(),
+            badge = if (count == 0) null else {
+                { Badge(containerColor = Color(0xFF3478F6), contentColor = Color.White) { Text(count.toString()) } }
+            },
+        )
+    }
 
     fun select(index: Int, instant: Boolean = false) {
         fun showTab() {
@@ -179,6 +196,7 @@ internal fun LauncherShell(
             LocalTabletPaneLayout provides if (wide) TabletPaneLayout(rail, searchTopPadding) else null,
             LocalDockPadding provides if (wide) 0.dp else 80.dp,
             LocalLauncherTabExit provides editorExit,
+            LocalUsage provides usage,
         ) {
             // Capture the full transition, including the native scrim, behind the fixed glass.
             Box(
@@ -259,6 +277,7 @@ internal fun LauncherRoute(pager: PagerState, deploySearchExpanded: MutableState
                 )
                 LauncherScreenType.TEMPLATE -> TemplateScreen()
                 LauncherScreenType.SETTINGS -> SettingScreen(
+                    onTheme = { navigator.open(GuiseRoute.ThemeSettings) },
                     onLog = { navigator.open(GuiseRoute.Log) },
                     onAbout = { navigator.open(GuiseRoute.About) },
                 )

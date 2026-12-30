@@ -1,7 +1,6 @@
 package com.houvven.guise.ui.theme
 
 import android.app.Activity
-import android.content.res.Configuration
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
@@ -39,17 +38,17 @@ internal val TextStyles.itemTitle: TextStyle
     get() = headline1.copy(fontWeight = FontWeight.Medium, lineHeight = 1.42.em, lineHeightStyle = rowLineStyle)
 
 @Composable
-fun GuiseTheme(
-    content: @Composable () -> Unit,
-) {
-    val systemDark =
-        (LocalConfiguration.current.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-            Configuration.UI_MODE_NIGHT_YES
-    val darkMode = themeMode.value == ThemeMode.DARK ||
-        (themeMode.value == ThemeMode.SYSTEM && systemDark)
+internal fun useDarkColors(): Boolean = when (themeMode.value) {
+    ThemeMode.SYSTEM -> androidx.compose.foundation.isSystemInDarkTheme()
+    ThemeMode.DARK -> true
+    ThemeMode.LIGHT -> false
+}
+
+@Composable
+internal fun rememberGuiseController(darkMode: Boolean): ThemeController {
     val monet = dynamicColor.value
-    val seed = Color(customThemeColor.intValue)
-    val controller = remember(seed, darkMode, monet) {
+    val seed = customThemeColor.intValue.takeUnless { it == DEFAULT_THEME_COLOR }?.let { Color(it) }
+    return remember(seed, darkMode, monet) {
         ThemeController(
             colorSchemeMode = when {
                 monet && darkMode -> ColorSchemeMode.MonetDark
@@ -60,6 +59,14 @@ fun GuiseTheme(
             keyColor = if (monet) seed else null,
         )
     }
+}
+
+@Composable
+fun GuiseTheme(
+    content: @Composable () -> Unit,
+) {
+    val darkMode = useDarkColors()
+    val controller = rememberGuiseController(darkMode)
     val view = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {

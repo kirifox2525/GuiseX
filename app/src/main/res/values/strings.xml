@@ -95,7 +95,6 @@
     <string name="other_time_zone_summary">Changes the target app’s local time and formatting only; the system clock is not changed</string>
     <string name="other_allow_force_screenshots">Allow forced screenshots</string>
     <string name="other_allow_force_screenshots_summary">DRM-protected content may still prevent screenshots</string>
-    <string name="config_reset_pending_save">Parameters reset. Save to apply.</string>
     <string name="unsaved_config_title">Save changes?</string>
     <string name="unsaved_config_message">The configuration for “%1$s” has unsaved changes.</string>
     <string name="save_changes">Save</string>
@@ -122,16 +121,20 @@
     <string name="description">Description</string>
 
     <string name="settings_appearance">Appearance</string>
-    <string name="settings_app_style">App theme</string>
-    <string name="settings_app_style_summary">Choose the application light or dark appearance</string>
     <string name="settings_app_language">App language</string>
     <string name="settings_theme_system">System</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
-    <string name="settings_dynamic_color">Dynamic color</string>
-    <string name="settings_dynamic_color_summary">Generate theme colors from a custom color instead of the Miuix palette</string>
+    <string name="settings_theme">Theme settings</string>
+    <string name="theme_custom">Custom</string>
+    <string name="theme_interface">Interface</string>
+    <string name="theme_blur">Blur</string>
+    <string name="theme_blur_summary">Blur the top bar and navigation bar</string>
+    <string name="theme_navigation">Navigation</string>
+    <string name="theme_badges">Navigation badges</string>
+    <string name="theme_badges_summary">Show the number of enabled apps and templates</string>
+    <string name="settings_dynamic_color">Enable Monet colors</string>
     <string name="settings_custom_theme_color">Theme color</string>
-    <string name="settings_custom_theme_color_summary">Used when Monet color is enabled</string>
     <string name="settings_choose_theme_color">Choose theme color</string>
     <string name="settings_predictive_back">Predictive back</string>
     <string name="settings_predictive_back_summary">Preview the previous screen while swiping back</string>
@@ -218,6 +221,7 @@
     <string name="clear_logs_title">Clear logs?</string>
     <string name="clear_logs_message">All locally stored runtime logs will be deleted.</string>
     <string name="clear">Clear</string>
+    <string name="parameters_cleared">Cleared</string>
     <string name="operation_successful">Success</string>
     <string name="location_cell_fail">Hide cell location data</string>
     <string name="location_cell_fail_summary">Hides cell lists and location identifiers such as LAC, CID, TAC, and NCI, taking priority over the LAC/CID values above, without changing the carrier or signal state</string>

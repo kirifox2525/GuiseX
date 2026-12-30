@@ -2,9 +2,9 @@ package com.houvven.guise.ui.routing.launcher
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,13 +18,11 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,47 +34,41 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.LifecycleEventObserver
-import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.houvven.guise.R
 import com.houvven.guise.db.Template
 import com.houvven.guise.ui.GlobalSnackbarHost
 import com.houvven.guise.ui.components.AppIcon
 import com.houvven.guise.ui.components.ListTypeTag
-import com.houvven.guise.ui.components.miuix.GlassActionMenu
-import com.houvven.guise.ui.components.miuix.GuiseIcons
+import com.houvven.guise.ui.components.TemplateTypeTabs
 import com.houvven.guise.ui.components.miuix.ActionButton
+import com.houvven.guise.ui.components.miuix.GlassActionMenu
 import com.houvven.guise.ui.components.miuix.GuiseDialog
+import com.houvven.guise.ui.components.miuix.GuiseIcons
 import com.houvven.guise.ui.components.miuix.GuisePageScaffold
 import com.houvven.guise.ui.components.miuix.TopBarButton
 import com.houvven.guise.ui.components.miuix.UiSpacing
 import com.houvven.guise.ui.components.miuix.rememberSceneBackdrop
-import top.yukonga.miuix.kmp.blur.layerBackdrop
 import com.houvven.guise.ui.components.simplify.SimplifyIcon
+import com.houvven.guise.ui.routing.GuiseRoute
 import com.houvven.guise.ui.routing.LauncherState
 import com.houvven.guise.ui.routing.LocalNavigator
-import com.houvven.guise.ui.routing.GuiseRoute
 import com.houvven.guise.ui.routing.open
 import com.houvven.guise.ui.routing.template.EnableTemplateDialog
-import com.houvven.guise.xposed.PackageConfig
-import com.houvven.guise.xposed.config.ModuleConfig
-import com.houvven.guise.xposed.config.ModuleConfigManager
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import com.houvven.guise.ui.theme.barBlur
 import com.houvven.guise.ui.theme.centeredLabel
 import com.houvven.guise.ui.theme.itemSummary
 import com.houvven.guise.ui.theme.itemTitle
+import com.houvven.guise.xposed.config.ModuleConfig
+import com.houvven.guise.xposed.config.ModuleConfigManager
 import top.yukonga.miuix.kmp.basic.Button
-import top.yukonga.miuix.kmp.basic.HorizontalDivider
-import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.Card
 import top.yukonga.miuix.kmp.basic.DropdownItem
+import top.yukonga.miuix.kmp.basic.HorizontalDivider
+import top.yukonga.miuix.kmp.basic.Icon
 import top.yukonga.miuix.kmp.basic.MiuixScrollBehavior
 import top.yukonga.miuix.kmp.basic.Switch
 import top.yukonga.miuix.kmp.basic.Text
-import com.houvven.guise.ui.components.TemplateTypeTabs
+import top.yukonga.miuix.kmp.blur.layerBackdrop
 import top.yukonga.miuix.kmp.theme.MiuixTheme
 
 private object TemplateTypeFilter {
@@ -265,34 +257,7 @@ internal fun TemplateScreen() {
     val requestEnableTemplate = remember { mutableStateOf<Template?>(null) }
     val navController = LocalNavigator.current
     val templates = LauncherState.templates.value
-    val configurationRevision by PackageConfig.configurationRevision.collectAsStateWithLifecycle()
-    val lifecycleOwner = LocalLifecycleOwner.current
-    var resumeGeneration by remember { mutableIntStateOf(0) }
-    var appliedCounts by remember(templates) { mutableStateOf<Map<String, Int>>(emptyMap()) }
-    DisposableEffect(lifecycleOwner) {
-        val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) resumeGeneration++
-        }
-        lifecycleOwner.lifecycle.addObserver(observer)
-        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
-    }
-    LaunchedEffect(templates, configurationRevision, resumeGeneration) {
-        appliedCounts = withContext(Dispatchers.IO) {
-            val enabled = ModuleConfig.getAllSaved().filter { it.enabled }
-            val byPackage = enabled.associateBy { it.packageName }
-            val usageBySignature = enabled.groupingBy(ModuleConfig::parameterSignature).eachCount()
-            templates.associate { template ->
-                val config = ModuleConfig.fromJson(template.configuration)
-                val count = if (template.type == Template.Type.EXCLUSIVE) {
-                    val current = byPackage[template.packageName.orEmpty()]
-                    if (current?.hasSameParameters(config) == true) 1 else 0
-                } else {
-                    usageBySignature[config.parameterSignature()] ?: 0
-                }
-                template.id to count
-            }
-        }
-    }
+    val usage = LocalUsage.current ?: rememberUsage()
 
     val listState = rememberLazyListState()
     val scrollBehavior = MiuixScrollBehavior()
@@ -336,7 +301,7 @@ internal fun TemplateScreen() {
     }
 
     // Capture the background separately so the filters never sample their own layer.
-    val filterBackdrop = rememberSceneBackdrop()
+    val filterBackdrop = if (barBlur.value) rememberSceneBackdrop() else null
 
     @Composable
     fun TypeFilter() {
@@ -384,8 +349,8 @@ internal fun TemplateScreen() {
                 TemplateCard(
                     modifier = Modifier.animateItem(),
                     template = template,
-                    appliedAppCount = appliedCounts[template.id],
-                    resumeGeneration = resumeGeneration,
+                    appliedAppCount = usage.byTemplate[template.id],
+                    resumeGeneration = usage.generation,
                     onExport = { transferDialog = TemplateTransferMode.Export(listOf(template)) },
                     onRequestEnable = {
                         requestEnableTemplate.value = it

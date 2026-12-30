@@ -21,7 +21,6 @@ import androidx.compose.ui.unit.dp
 import com.houvven.guise.R
 import com.houvven.guise.db.Template
 import com.houvven.guise.module.ktx.showToast
-import com.houvven.guise.ui.GlobalSnackbarHost
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.ui.components.miuix.UiSpacing
@@ -182,7 +181,7 @@ fun SaveEditTemplate(
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(UiSpacing.Gap)) {
                 TemplateTypeSelector(type = type, onTypeChanged = { type = it })
-                if (type == Template.Type.EXCLUSIVE && template.packageName.isNullOrBlank()) {
+                if (type == Template.Type.EXCLUSIVE) {
                     TextField(
                         colors = configTextFieldColors(),
                         value = packageName,
@@ -216,18 +215,25 @@ fun SaveEditTemplate(
                     context.showToast(requiredMessage, Toast.LENGTH_SHORT)
                     return@ActionButton
                 }
+                val target = packageName.trim().takeIf { type == Template.Type.EXCLUSIVE }
+                if (target != null && !target.matches(Regex("[A-Za-z][A-Za-z0-9_]*(?:[.][A-Za-z][A-Za-z0-9_]*)*"))) {
+                    context.showToast(context.getString(R.string.invalid_package_name))
+                    return@ActionButton
+                }
                 prepareConfigForSave()
-                LauncherState.updateTemplate(template.also {
-                    it.name = name
-                    it.description = description
-                    it.type = type
-                    if (packageName.isNotBlank()) it.packageName = packageName
-                    it.configuration = moduleConfig.toJson()
-                    it.updateTime = System.currentTimeMillis()
-                })
+                LauncherState.updateTemplate(
+                    template.copy(
+                        name = name,
+                        description = description,
+                        type = type,
+                        packageName = target,
+                        configuration = moduleConfig.toJson(),
+                        updateTime = System.currentTimeMillis(),
+                    )
+                )
 
                 dialogState.value = false
-                GlobalSnackbarHost.showSuccess()
+                context.showToast(context.getString(R.string.operation_successful))
                 onSaved()
             }) {
                 Text(stringResource(R.string.confirm))

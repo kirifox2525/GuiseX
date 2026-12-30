@@ -30,7 +30,7 @@ val customThemeColor = mutableIntStateOf(
 )
 
 val predictiveBack = mutableStateOf(
-    AppConfigKey.run { mmkv.decodeBool(PREDICTIVE_BACK, true) },
+    AppConfigKey.run { mmkv.decodeBool(PREDICTIVE_BACK, false) },
 )
 
 fun setThemeMode(mode: ThemeMode) {
@@ -57,4 +57,18 @@ private fun decodeThemeMode(value: String?, legacyDarkMode: Boolean): ThemeMode 
     runCatching { ThemeMode.valueOf(value.orEmpty()) }
         .getOrDefault(if (legacyDarkMode) ThemeMode.DARK else ThemeMode.SYSTEM)
 
-private const val DEFAULT_THEME_COLOR = 0xFF6750A4.toInt()
+// Zero lets Miuix use the system palette; custom colors are opaque ARGB.
+internal const val DEFAULT_THEME_COLOR = 0
+
+internal val barBlur = mutableStateOf(AppConfigKey.run { mmkv.decodeBool(BAR_BLUR, true) })
+internal val navigationBadges = mutableStateOf(AppConfigKey.run { mmkv.decodeBool(NAV_BADGES, true) })
+
+internal fun setBarBlur(enabled: Boolean) {
+    barBlur.value = enabled
+    AppConfigKey.run { mmkv.encode(BAR_BLUR, enabled) }
+}
+
+internal fun setNavigationBadges(enabled: Boolean) {
+    navigationBadges.value = enabled
+    AppConfigKey.run { mmkv.encode(NAV_BADGES, enabled) }
+}

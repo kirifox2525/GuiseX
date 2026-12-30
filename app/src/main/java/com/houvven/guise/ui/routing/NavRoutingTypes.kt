@@ -16,6 +16,9 @@ internal sealed interface GuiseRoute : NavKey {
     data object About : GuiseRoute
 
     @Serializable
+    data object ThemeSettings : GuiseRoute
+
+    @Serializable
     data class AppDetails(val packageName: String, val appName: String) : GuiseRoute
 
     @Serializable

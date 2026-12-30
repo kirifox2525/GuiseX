@@ -36,10 +36,10 @@ fun EditTemplateScreen(template: Template) {
                 TopBarButton(GuiseIcons.Back, onClick = { navHostController.pop() })
             },
             actions = {
-                TopBarButton(GuiseIcons.Delete, onClick = { moduleConfigManager.clear() })
+                ClearParametersButton(moduleConfigManager::clear)
                 TopBarButton(
                     icon = GuiseIcons.Save,
-                    enabled = hasParameterChanges,
+                    enabled = hasParameterChanges || template.type == Template.Type.EXCLUSIVE,
                     onClick = { isSaveRequest.value = true },
                 )
             }

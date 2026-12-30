@@ -67,7 +67,6 @@
     <string name="other_time_zone_summary">仅改变目标应用读取和格式化本地时间所用的时区，不修改系统时钟</string>
     <string name="other_allow_force_screenshots">允许强制截图</string>
     <string name="other_allow_force_screenshots_summary">受 DRM 保护的内容仍可能无法截图</string>
-    <string name="config_reset_pending_save">参数已重置，保存后生效</string>
     <string name="unsaved_config_title">是否保存更改？</string>
     <string name="unsaved_config_message">“%1$s”的配置尚未保存。</string>
     <string name="save_changes">保存</string>
@@ -107,18 +106,22 @@
     <string name="build_config_version_code">版本号(Int)</string>
 
     <string name="settings_appearance">外观</string>
-    <string name="settings_app_style">APP 风格</string>
-    <string name="settings_app_style_summary">设置应用的明暗外观</string>
     <string name="settings_app_language">应用语言</string>
     <string name="settings_theme_system">跟随系统</string>
     <string name="settings_theme_light">浅色</string>
     <string name="settings_theme_dark">深色</string>
-    <string name="settings_dynamic_color">莫奈取色</string>
-    <string name="settings_dynamic_color_summary">关闭时使用 Miuix 默认配色；开启后根据自定义颜色生成莫奈配色</string>
+    <string name="settings_theme">主题设置</string>
+    <string name="theme_custom">自定义</string>
+    <string name="theme_interface">界面</string>
+    <string name="theme_blur">模糊</string>
+    <string name="theme_blur_summary">启用顶栏和导航栏的模糊效果</string>
+    <string name="theme_navigation">导航</string>
+    <string name="theme_badges">导航栏角标</string>
+    <string name="theme_badges_summary">在导航栏显示已启用的应用和模板数量</string>
+    <string name="settings_dynamic_color">启用 Monet 颜色</string>
     <string name="settings_custom_theme_color">主题色</string>
-    <string name="settings_custom_theme_color_summary">开启莫奈取色时使用</string>
     <string name="settings_choose_theme_color">选择主题色</string>
-    <string name="settings_predictive_back">预测性返回</string>
+    <string name="settings_predictive_back">预测式返回手势</string>
     <string name="settings_predictive_back_summary">滑动返回时预览上一页</string>
     <string name="settings_hide_launcher_icon">隐藏桌面图标</string>
     <string name="settings_hide_launcher_icon_summary">从桌面启动器中隐藏 %1$s，仍可从 LSPosed 模块页打开</string>
@@ -200,6 +203,7 @@
     <string name="clear_logs_title">清空日志？</string>
     <string name="clear_logs_message">将删除本地保存的全部模块运行时日志。</string>
     <string name="clear">清空</string>
+    <string name="parameters_cleared">已清空</string>
     <string name="operation_successful">操作成功</string>
     <string name="location_cell_fail">隐藏基站定位信息</string>
     <string name="location_cell_fail_summary">隐藏基站列表及 LAC、CID、TAC、NCI 等位置标识，并优先于上方 LAC/CID 配置，不会修改运营商和信号状态</string>

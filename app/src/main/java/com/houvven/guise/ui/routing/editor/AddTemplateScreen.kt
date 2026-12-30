@@ -31,7 +31,7 @@ fun AddTemplateScreen() {
                 TopBarButton(GuiseIcons.Back, onClick = { navHostController.pop() })
             },
             actions = {
-                TopBarButton(GuiseIcons.Delete, onClick = { moduleConfigManager.clear() })
+                ClearParametersButton(moduleConfigManager::clear)
                 TopBarButton(GuiseIcons.Save, onClick = {
                     moduleConfigManager.updateConfigFromState()
                     isSaveRequest.value = true

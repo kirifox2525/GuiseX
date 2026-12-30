@@ -12,6 +12,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import com.houvven.guise.ui.theme.barBlur
 import top.yukonga.miuix.kmp.basic.Scaffold
 import top.yukonga.miuix.kmp.blur.Backdrop
 import top.yukonga.miuix.kmp.blur.layerBackdrop
@@ -29,7 +30,7 @@ internal fun GuisePageScaffold(
     isContentScrolled: () -> Boolean = { false },
     content: @Composable (PaddingValues) -> Unit,
 ) {
-    val backdrop = rememberSceneBackdrop(containerColor)
+    val backdrop = if (barBlur.value) rememberSceneBackdrop(containerColor) else null
     CompositionLocalProvider(
         LocalPageBackdrop provides backdrop,
         LocalPageScrolled provides isContentScrolled,

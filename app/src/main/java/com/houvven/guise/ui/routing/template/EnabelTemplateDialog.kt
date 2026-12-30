@@ -2,10 +2,11 @@ package com.houvven.guise.ui.routing.template
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.houvven.guise.R
 import com.houvven.guise.db.Template
-import com.houvven.guise.ui.GlobalSnackbarHost
+import com.houvven.guise.module.ktx.showToast
 import com.houvven.guise.ui.components.miuix.ActionButton
 import com.houvven.guise.ui.components.miuix.GuiseDialog
 import com.houvven.guise.xposed.config.ModuleConfig
@@ -14,6 +15,7 @@ import top.yukonga.miuix.kmp.basic.Text
 
 @Composable
 fun EnableTemplateDialog(state: MutableState<Boolean>, template: Template) {
+    val context = LocalContext.current
     GuiseDialog(
         show = state.value,
         title = stringResource(R.string.notice),
@@ -26,7 +28,7 @@ fun EnableTemplateDialog(state: MutableState<Boolean>, template: Template) {
                     .copy(packageName = packageName, enabled = true)
                 ModuleConfigManager.of(config).setEnabled(true)
                 state.value = false
-                GlobalSnackbarHost.showSuccess()
+                context.showToast(context.getString(R.string.operation_successful))
             }) {
                 Text(stringResource(R.string.confirm))
             }

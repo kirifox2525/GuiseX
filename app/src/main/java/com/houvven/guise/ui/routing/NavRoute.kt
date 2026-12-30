@@ -11,6 +11,7 @@ import androidx.navigationevent.compose.rememberNavigationEventState
 import com.houvven.guise.ui.routing.editor.AddTemplateScreen
 import com.houvven.guise.ui.routing.editor.DeployConfigEditScreen
 import com.houvven.guise.ui.routing.editor.EditTemplateScreen
+import com.houvven.guise.ui.routing.launcher.ThemeSettingsScreen
 import com.houvven.guise.ui.routing.launcher.AboutScreen
 import com.houvven.guise.ui.routing.launcher.LogScreen
 import com.houvven.guise.ui.routing.launcher.LauncherRoute
@@ -73,6 +74,9 @@ fun NavigationRoute() {
                 }
                 entry<GuiseRoute.Log> {
                     DetailEntry(pop) { LogScreen(onBack = pop) }
+                }
+                entry<GuiseRoute.ThemeSettings> {
+                    DetailEntry(pop) { ThemeSettingsScreen(onBack = pop) }
                 }
                 entry<GuiseRoute.About> {
                     DetailEntry(pop, insetContent = false) { AboutScreen(onBack = pop) }

@@ -81,7 +81,6 @@
     <string name="other_time_zone_summary">يغيّر المنطقة الزمنية التي يستخدمها التطبيق المستهدف لقراءة الوقت المحلي وتنسيقه فقط، ولا يغيّر ساعة النظام</string>
     <string name="other_allow_force_screenshots">السماح بلقطات الشاشة إجبارياً</string>
     <string name="other_allow_force_screenshots_summary">قد يظل التقاط محتوى DRM المحمي غير ممكن</string>
-    <string name="config_reset_pending_save">تمت إعادة تعيين المعلمات. احفظ لتطبيق التغييرات</string>
     <string name="unsaved_config_title">هل تريد حفظ التغييرات؟</string>
     <string name="unsaved_config_message">توجد تغييرات غير محفوظة في إعدادات «%1$s».</string>
     <string name="save_changes">حفظ</string>
@@ -113,16 +112,20 @@
     <string name="one_click_random">توليد عشوائي بنقرة واحدة</string>
 
     <string name="settings_appearance">المظهر</string>
-    <string name="settings_app_style">سمة التطبيق</string>
-    <string name="settings_app_style_summary">اختيار المظهر الفاتح أو الداكن للتطبيق</string>
     <string name="settings_app_language">لغة التطبيق</string>
     <string name="settings_theme_system">النظام</string>
     <string name="settings_theme_light">فاتح</string>
     <string name="settings_theme_dark">داكن</string>
-    <string name="settings_dynamic_color">الألوان الديناميكية</string>
-    <string name="settings_dynamic_color_summary">إنشاء ألوان السمة من خلفية النظام</string>
+    <string name="settings_theme">إعدادات المظهر</string>
+    <string name="theme_custom">مخصص</string>
+    <string name="theme_interface">الواجهة</string>
+    <string name="theme_blur">التمويه</string>
+    <string name="theme_blur_summary">تمويه الشريط العلوي وشريط التنقل</string>
+    <string name="theme_navigation">التنقل</string>
+    <string name="theme_badges">شارات التنقل</string>
+    <string name="theme_badges_summary">عرض عدد التطبيقات والقوالب المفعّلة</string>
+    <string name="settings_dynamic_color">تفعيل ألوان Monet</string>
     <string name="settings_custom_theme_color">لون السمة</string>
-    <string name="settings_custom_theme_color_summary">يُستخدم عند تعطيل الألوان الديناميكية</string>
     <string name="settings_choose_theme_color">اختيار لون السمة</string>
     <string name="settings_predictive_back">الرجوع التنبؤي</string>
     <string name="settings_predictive_back_summary">معاينة الشاشة السابقة أثناء السحب للرجوع</string>
@@ -206,6 +209,7 @@
     <string name="clear_logs_title">مسح السجلات؟</string>
     <string name="clear_logs_message">سيتم حذف جميع سجلات التشغيل المخزنة محليًا.</string>
     <string name="clear">مسح</string>
+    <string name="parameters_cleared">تم المسح</string>
     <string name="operation_successful">تمت العملية بنجاح</string>
     <string name="location_cell_fail">إخفاء بيانات موقع برج الاتصالات</string>
     <string name="location_cell_fail_summary">تخفي قوائم الأبراج ومعرّفات الموقع مثل LAC وCID وTAC وNCI، ولها أولوية على قيم LAC/CID أعلاه، ولا تغيّر شركة الاتصالات وحالة الإشارة</string>

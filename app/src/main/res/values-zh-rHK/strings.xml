@@ -67,7 +67,6 @@
     <string name="other_time_zone_summary">僅改變目標應用程式讀取和格式化本地時間所用的時區，不修改系統時鐘</string>
     <string name="other_allow_force_screenshots">允許強制截圖</string>
     <string name="other_allow_force_screenshots_summary">受 DRM 保護的內容仍可能無法截圖</string>
-    <string name="config_reset_pending_save">參數已重置，保存後生效</string>
     <string name="unsaved_config_title">是否保存更改？</string>
     <string name="unsaved_config_message">“%1$s”的配置尚未保存。</string>
     <string name="save_changes">保存</string>
@@ -107,16 +106,20 @@
     <string name="build_config_version_code">版本號(Int)</string>
 
     <string name="settings_appearance">外觀</string>
-    <string name="settings_app_style">應用程式主題</string>
-    <string name="settings_app_style_summary">設定應用程式的明暗外觀</string>
     <string name="settings_app_language">應用程式語言</string>
     <string name="settings_theme_system">跟隨系統</string>
     <string name="settings_theme_light">淺色</string>
     <string name="settings_theme_dark">深色</string>
-    <string name="settings_dynamic_color">莫奈取色</string>
-    <string name="settings_dynamic_color_summary">關閉時使用 Miuix 預設配色；開啓後根據自訂顏色生成莫奈配色</string>
+    <string name="settings_theme">主題設定</string>
+    <string name="theme_custom">自訂</string>
+    <string name="theme_interface">介面</string>
+    <string name="theme_blur">模糊</string>
+    <string name="theme_blur_summary">啟用頂部列和導航列的模糊效果</string>
+    <string name="theme_navigation">導航</string>
+    <string name="theme_badges">導航列角標</string>
+    <string name="theme_badges_summary">在導航列顯示已啟用的應用程式和範本數量</string>
+    <string name="settings_dynamic_color">啟用 Monet 色彩</string>
     <string name="settings_custom_theme_color">主題色</string>
-    <string name="settings_custom_theme_color_summary">開啓莫奈取色時使用</string>
     <string name="settings_choose_theme_color">選擇主題色</string>
     <string name="settings_predictive_back">預測性返回</string>
     <string name="settings_predictive_back_summary">滑動返回時預覽上一頁</string>
@@ -200,6 +203,7 @@
     <string name="clear_logs_title">清空日誌？</string>
     <string name="clear_logs_message">將刪除本地保存的全部模塊運行時日誌。</string>
     <string name="clear">清空</string>
+    <string name="parameters_cleared">已清空</string>
     <string name="operation_successful">操作成功</string>
     <string name="location_cell_fail">隱藏基站定位資訊</string>
     <string name="location_cell_fail_summary">隱藏基站列表及 LAC、CID、TAC、NCI 等位置標識，並優先於上方 LAC/CID 配置，不會修改運營商和信號狀態</string>

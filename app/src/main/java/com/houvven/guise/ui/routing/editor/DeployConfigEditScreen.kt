@@ -61,7 +61,6 @@ fun DeployConfigEditScreen(
     }
     val isSaveRequest = remember { mutableStateOf(false) }
     val coroutineScope = rememberCoroutineScope()
-    val resetPendingMessage = stringResource(R.string.config_reset_pending_save)
     var exitDialog by rememberSaveable { mutableStateOf(EditorExitDialog.NONE) }
     var savedChangesNeedApply by rememberSaveable { mutableStateOf(false) }
     var savedSnapshotGeneration by remember { mutableIntStateOf(0) }
@@ -151,10 +150,7 @@ fun DeployConfigEditScreen(
                     TopBarButton(GuiseIcons.Back, onClick = ::requestExit)
                 },
                 actions = {
-                    TopBarButton(GuiseIcons.Delete, onClick = {
-                        moduleConfigManager.clear()
-                        GlobalSnackbarHost.showByDismissPrevious(resetPendingMessage)
-                    })
+                    ClearParametersButton(moduleConfigManager::clear)
 
                     TopBarButton(
                         icon = GuiseIcons.Save,
