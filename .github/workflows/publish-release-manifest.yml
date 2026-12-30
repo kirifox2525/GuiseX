@@ -24,6 +24,7 @@ concurrency:
 
 jobs:
   publish:
+    name: Publish
     if: startsWith(inputs.release_tag || github.event.release.tag_name, 'v')
     runs-on: ubuntu-latest
     env:
