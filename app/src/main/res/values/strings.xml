@@ -130,6 +130,7 @@
     <string name="theme_custom">Custom</string>
     <string name="theme_interface">Interface</string>
     <string name="theme_blur">Blur</string>
+    <string name="theme_blur_unsupported">This version of Android does not support this option</string>
     <string name="theme_blur_summary">Blur the top bar and navigation bar</string>
     <string name="theme_navigation">Navigation</string>
     <string name="theme_badges">Navigation badges</string>

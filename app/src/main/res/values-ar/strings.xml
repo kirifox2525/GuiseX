@@ -121,6 +121,7 @@
     <string name="theme_custom">مخصص</string>
     <string name="theme_interface">الواجهة</string>
     <string name="theme_blur">التمويه</string>
+    <string name="theme_blur_unsupported">لا يمكن تفعيل هذا الخيار في إصدار Android الحالي</string>
     <string name="theme_blur_summary">تمويه الشريط العلوي وشريط التنقل</string>
     <string name="theme_navigation">التنقل</string>
     <string name="theme_badges">شارات التنقل</string>

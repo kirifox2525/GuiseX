@@ -113,6 +113,7 @@
     <string name="theme_custom">カスタム</string>
     <string name="theme_interface">表示</string>
     <string name="theme_blur">ぼかし</string>
+    <string name="theme_blur_unsupported">現在の Android バージョンではこのオプションを有効にできません</string>
     <string name="theme_blur_summary">トップバーとナビゲーションバーをぼかす</string>
     <string name="theme_navigation">ナビゲーション</string>
     <string name="theme_badges">ナビゲーションバッジ</string>

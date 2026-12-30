@@ -115,6 +115,7 @@
     <string name="theme_custom">自訂</string>
     <string name="theme_interface">介面</string>
     <string name="theme_blur">模糊</string>
+    <string name="theme_blur_unsupported">目前的 Android 系統版本不支援啟用此選項</string>
     <string name="theme_blur_summary">啟用頂部列和導航列的模糊效果</string>
     <string name="theme_navigation">導航</string>
     <string name="theme_badges">導航列角標</string>

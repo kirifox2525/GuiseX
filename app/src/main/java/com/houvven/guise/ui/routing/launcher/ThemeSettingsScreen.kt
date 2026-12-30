@@ -73,6 +73,7 @@ import top.yukonga.miuix.kmp.glass.GlassDialog
 import top.yukonga.miuix.kmp.glass.GlassDialogButton
 import top.yukonga.miuix.kmp.glass.GlassDialogButtonRole
 import top.yukonga.miuix.kmp.glass.GlassDropdownPreference
+import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
 import top.yukonga.miuix.kmp.preference.ArrowPreference
 import top.yukonga.miuix.kmp.preference.SwitchPreference
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -83,6 +84,7 @@ internal fun ThemeSettingsScreen(onBack: () -> Unit) {
     val scroll = rememberScrollState()
     val behavior = MiuixScrollBehavior()
     val dark = useDarkColors()
+    val blurSupported = isRuntimeShaderSupported()
     GuisePageScaffold(
         isContentScrolled = { scroll.canScrollBackward },
         modifier = Modifier.nestedScroll(behavior.nestedScrollConnection),
@@ -145,8 +147,11 @@ internal fun ThemeSettingsScreen(onBack: () -> Unit) {
             Card(group) {
                 SwitchPreference(
                     title = stringResource(R.string.theme_blur),
-                    summary = stringResource(R.string.theme_blur_summary),
-                    checked = barBlur.value,
+                    summary = stringResource(
+                        if (blurSupported) R.string.theme_blur_summary else R.string.theme_blur_unsupported
+                    ),
+                    enabled = blurSupported,
+                    checked = blurSupported && barBlur.value,
                     onCheckedChange = ::setBarBlur,
                 )
             }
