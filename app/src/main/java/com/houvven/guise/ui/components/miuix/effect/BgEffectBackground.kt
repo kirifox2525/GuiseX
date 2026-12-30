@@ -5,7 +5,6 @@ package com.houvven.guise.ui.components.miuix.effect
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Spacer
@@ -14,6 +13,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import top.yukonga.miuix.kmp.material.isRuntimeShaderSupported
@@ -37,25 +40,18 @@ internal fun Os3Background(
             runCatching { BgEffectPainter().also { it.runtimeShader } }.getOrNull()
         } else null
     }
-    if (painter == null) {
-        Box(modifier = modifier) {
-            Spacer(Modifier.fillMaxSize().then(bgModifier).background(MiuixTheme.colorScheme.surface))
-            content()
-        }
-        return
-    }
-    Box(
-        modifier = modifier,
-    ) {
+    Box(modifier = modifier) {
         val surface = MiuixTheme.colorScheme.surface
         val deviceType = if (wide) DeviceType.PAD else DeviceType.PHONE
         val isDarkTheme = surface.luminance() < 0.5f
+        val preset = BgEffectConfig.get(deviceType, isDarkTheme)
+        if (painter == null) {
+            Spacer(Modifier.fillMaxSize().then(bgModifier).staticBackground(preset, surface, alpha))
+            content()
+            return@Box
+        }
         val dynamicBackground = LocalLifecycleOwner.current.lifecycle.currentStateAsState().value
             .isAtLeast(Lifecycle.State.RESUMED)
-
-        val preset = remember(deviceType, isDarkTheme) {
-            BgEffectConfig.get(deviceType, isDarkTheme)
-        }
 
         val colorStage = remember { Animatable(0f) }
 
@@ -93,5 +89,30 @@ internal fun Os3Background(
                 ),
         )
         content()
+    }
+}
+
+// Approximate the first frame with cached gradients, without a shader or animation loop.
+private fun Modifier.staticBackground(
+    preset: BgEffectConfig.Config,
+    surface: Color,
+    alpha: () -> Float,
+) = drawWithCache {
+    val colors = preset.colors1
+    val points = preset.points
+    val gradients = List(colors.size / 4) { i ->
+        val c = i * 4
+        val p = i * 3
+        val color = Color(colors[c], colors[c + 1], colors[c + 2], colors[c + 3])
+        Brush.radialGradient(
+            colors = listOf(color, color.copy(alpha = 0f)),
+            center = Offset(points[p] * size.width, points[p + 1] * size.height),
+            radius = (size.maxDimension * 0.8f).coerceAtLeast(1f),
+        )
+    }
+    onDrawBehind {
+        drawRect(surface)
+        val opacity = alpha().coerceIn(0f, 1f)
+        if (opacity > 0f) gradients.forEach { drawRect(it, alpha = opacity) }
     }
 }
