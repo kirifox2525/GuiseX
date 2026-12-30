@@ -13,6 +13,9 @@ import androidx.compose.ui.unit.dp
 import com.houvven.guise.ui.components.ListNavigationArrow
 import com.houvven.guise.ui.components.miuix.GuiseIcons
 import top.yukonga.miuix.kmp.basic.Card
+import top.yukonga.miuix.kmp.basic.CardDefaults
+import top.yukonga.miuix.kmp.theme.MiuixTheme
+import com.houvven.guise.ui.theme.useDarkColors
 import top.yukonga.miuix.kmp.basic.Icon
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
@@ -133,7 +136,18 @@ internal fun TemplateTransferDialog(
         onDismissRequest = onDismiss,
         title = stringResource(if (mode == TemplateTransferMode.Import) R.string.import_data else R.string.export_data),
         text = {
-            Card(modifier = Modifier.fillMaxWidth()) {
+            val scheme = MiuixTheme.colorScheme
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                colors = if (useDarkColors()) {
+                    CardDefaults.defaultColors(
+                        color = scheme.surfaceContainerHighest,
+                        contentColor = scheme.onSurfaceContainerHighest,
+                    )
+                } else {
+                    CardDefaults.defaultColors()
+                },
+            ) {
                 if (mode == TemplateTransferMode.Import) {
                     TransferChoice(GuiseIcons.Document, stringResource(R.string.import_json_file)) {
                         fileLauncher.launch("application/json")
