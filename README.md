@@ -46,7 +46,7 @@ GuiseX 是基于 [Guise Reborn](https://github.com/daxiaamu/Guise_Reborn) 二次
 | 最低系统 | Android 10 / API 29 |
 | 编译与目标版本 | Android 17 / API 37（Compile SDK 37.2，Build-Tools 37.0.0） |
 | CPU 架构 | 仅 `arm64-v8a` |
-| Java/Kotlin | `app` 为 Java 21 字节码（`ktx-xposed`、`guise-test` 为 Java 17）、Kotlin 2.4.10 |
+| Java/Kotlin | `app` 为 Java 21 字节码（`ktx-xposed`、`guise-test` 为 Java 17）、Kotlin 2.5.0 |
 | 构建系统 | Gradle 9.9.4、Android Gradle Plugin 9.3.1、KSP 2.3.6 |
 | UI | Jetpack Compose BOM `2026.06.01`、Miuix `0.9.5-rc06`（含 Glass / Blur / Preference / Symbol / Nav）、`navigationevent-compose 1.2.0`、edge-to-edge |
 | Xposed | libxposed Modern API 102 与 Xposed service 102 |
