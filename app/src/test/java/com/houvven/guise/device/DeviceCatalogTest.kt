@@ -17,6 +17,56 @@ class DeviceCatalogTest {
     }
 
     @Test
+    fun mainlandListUsesExactBrandAndModel() {
+        catalog.brands.forEach { brand ->
+            val models = brand.models.map { it.model }.toSet()
+            assertTrue(brand.key, models.containsAll(brand.mainlandModels))
+        }
+        val vivo = requireNotNull(catalog.brandByKey("vivo"))
+        val ultra = vivo.models.filter { it.name == "X300 Ultra" }
+        assertTrue(ultra.any { it.model == "V2562" })
+        assertEquals(listOf("V2547A", "V2547DA"),
+            ultra.filter { it.model in vivo.mainlandModels }.map { it.model })
+        assertTrue(requireNotNull(catalog.brandByKey("google")).mainlandModels.isEmpty())
+    }
+
+    @Test
+    fun modelsAreGroupedByFormFactor() {
+        val priority = listOf("mob", "pad", "watch")
+        catalog.brands.forEach { brand ->
+            val ranks = brand.models.map { model ->
+                priority.indexOf(model.type).takeIf { it >= 0 } ?: priority.size
+            }
+            assertEquals(brand.key, ranks.sorted(), ranks)
+        }
+        fun type(key: String, model: String) =
+            requireNotNull(catalog.brandByKey(key)).models.single { it.model == model }.type
+
+        assertEquals("mob", type("oneplus", "CPH2551"))
+        assertEquals("pad", type("google", "C1502W"))
+        assertEquals("pad", type("nokia", "TA-1392"))
+        assertEquals("tv_hub", type("mitv", "MDZ-34-AA"))
+        assertEquals("other", type("xiaomi", "FYJ01QP"))
+        val samsung = requireNotNull(catalog.brandByKey("samsung"))
+        assertTrue(samsung.models.filter { it.name.startsWith("Galaxy Tab") }.all { it.type == "pad" })
+    }
+
+    @Test
+    fun flagshipFamiliesAndRecentGenerationsComeFirst() {
+        fun checkOrder(key: String, vararg expected: String) {
+            val names = requireNotNull(catalog.brandByKey(key)).models.map { it.name }
+            expected.toList().zipWithNext { newer, older ->
+                val last = names.lastIndexOf(newer)
+                assertTrue("$key: $newer before $older", last >= 0 && last < names.indexOf(older))
+            }
+        }
+        checkOrder("xiaomi", "Xiaomi 17 Ultra", "Xiaomi 17", "Xiaomi 15 Ultra", "REDMI K90", "REDMI K80", "Xiaomi Pad 8", "小米平板 2", "Xiaomi Watch 5")
+        checkOrder("google", "Pixel 10 Pro XL", "Pixel 10", "Pixel 9 Pro", "Pixel Tablet", "Pixel Watch 4")
+        checkOrder("samsung", "Galaxy S26 Ultra", "Galaxy S26", "Galaxy S25", "Galaxy A57 5G", "Galaxy A56 5G", "Galaxy Tab S11", "Galaxy Watch9")
+        checkOrder("sony", "Xperia 1 VIII", "Xperia 1 VII", "Xperia 5 V", "Xperia 10 VII")
+    }
+
+    @Test
     fun reviewedModelsStayFiltered() {
         val models = catalog.brands.flatMap { it.models }.map { it.model }.toSet()
         assertTrue(models.containsAll(listOf("OWW261", "MDZ-30-AA", "L98MC-SMX")))

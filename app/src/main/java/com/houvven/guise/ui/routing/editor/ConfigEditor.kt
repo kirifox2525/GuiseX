@@ -68,6 +68,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
+import com.houvven.guise.ui.components.miuix.GlassActionMenu
+import com.houvven.guise.constant.AppConfigKey
+import top.yukonga.miuix.kmp.basic.DropdownItem
 import com.houvven.guise.R
 import com.houvven.guise.device.DeviceCatalog
 import com.houvven.guise.device.DeviceCatalogRepository
@@ -127,6 +130,7 @@ private val brandLabels = mapOf(
 private class ModelPreset(
     override val label: String,
     val model: String,
+    val mainland: Boolean,
     override val value: String,
 ) : PresetAdapter
 
@@ -215,20 +219,21 @@ private fun ConfigEditorItems(
                 },
             )
             InputBox(state.manufacturer, stringResource(R.string.device_manufacturer))
+            val modelBrand = selectedDatabaseBrandKey?.let { deviceCatalog?.brandByKey(it) }
             PresetInputBox(
                 state = state.model,
                 label = stringResource(R.string.device_model),
-                preset = selectedDatabaseBrandKey
-                    ?.let { deviceCatalog?.brandByKey(it)?.models }
-                    .orEmpty()
-                    .map { device ->
+                preset = modelBrand?.let { brand ->
+                    brand.models.map { device ->
                         val name = device.versionName?.let { "${device.name} ($it)" } ?: device.name
                         ModelPreset(
                             label = name,
                             model = device.model,
+                            mainland = device.model in brand.mainlandModels,
                             value = "${device.model}:${device.resolvedDevice()}",
                         )
-                    },
+                    }
+                }.orEmpty(),
                 showOperateIcon = deviceCatalog != null && selectedDatabaseBrandKey != null,
                 setValue = { value ->
                     applyDevicePreset(state, value)
@@ -457,6 +462,12 @@ internal fun ConfigEditorView(
 
     val active = menu ?: return
     val backdrop = LocalSceneBackdrop.current
+    val isModelPicker = active.options.firstOrNull() is ModelPreset
+    val mainland = remember(active) { active.options.filter { it is ModelPreset && it.mainland } }
+    var mainlandOnly by remember(active) {
+        mutableStateOf(isModelPicker && AppConfigKey.mmkv.decodeBool(AppConfigKey.MAINLAND_MODELS_ONLY, false))
+    }
+    val filtering = mainlandOnly && mainland.isNotEmpty()
     var query by remember(active) { mutableStateOf("") }
     var searching by remember(active) { mutableStateOf(false) }
     var restingHeight by remember(active) { mutableIntStateOf(0) }
@@ -469,6 +480,15 @@ internal fun ConfigEditorView(
         headerBottomContent = {
             PresetSearchBar(
                 title = active.title,
+                modelPicker = isModelPicker,
+                hasMainland = mainland.isNotEmpty(),
+                mainlandOnly = filtering,
+                onToggleMainland = {
+                    if (mainland.isNotEmpty()) {
+                        mainlandOnly = !mainlandOnly
+                        AppConfigKey.mmkv.encode(AppConfigKey.MAINLAND_MODELS_ONLY, mainlandOnly)
+                    }
+                },
                 expanded = searching,
                 query = query,
                 onQueryChange = { query = it },
@@ -477,7 +497,7 @@ internal fun ConfigEditorView(
         },
     ) { padding ->
         val key = if (searching) query else ""
-        val allPresets = active.options
+        val allPresets = if (filtering) mainland else active.options
         val presets = remember(allPresets, key) {
             if (key.isBlank()) allPresets
             else allPresets.filter {
@@ -555,8 +575,29 @@ private val presetSearchEasing = Easing { t ->
 }
 
 @Composable
+private fun MainlandFilterMenu(enabled: Boolean, selected: Boolean, onToggle: () -> Unit) {
+    val label = stringResource(R.string.mainland_models_only)
+    GlassActionMenu(
+        icon = GuiseIcons.More,
+        description = label,
+        items = listOf(
+            DropdownItem(
+                text = label,
+                enabled = enabled,
+                selected = selected,
+                onClick = if (enabled) onToggle else null,
+            ),
+        ),
+    )
+}
+
+@Composable
 private fun PresetSearchBar(
     title: String,
+    modelPicker: Boolean,
+    hasMainland: Boolean,
+    mainlandOnly: Boolean,
+    onToggleMainland: () -> Unit,
     expanded: Boolean,
     query: String,
     onQueryChange: (String) -> Unit,
@@ -589,12 +630,14 @@ private fun PresetSearchBar(
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
             )
-            TopBarButton(
-                icon = GuiseIcons.Search,
-                description = stringResource(android.R.string.search_go),
-                onClick = { onExpandedChange(true) },
-                modifier = Modifier.align(Alignment.CenterEnd),
-            )
+            Row(Modifier.align(Alignment.CenterEnd), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                TopBarButton(
+                    icon = GuiseIcons.Search,
+                    description = stringResource(android.R.string.search_go),
+                    onClick = { onExpandedChange(true) },
+                )
+                if (modelPicker) MainlandFilterMenu(hasMainland, mainlandOnly, onToggleMainland)
+            }
         }
         if (!expanded && progress <= 1f / 255f) return@Box
         val focus = remember { FocusRequester() }

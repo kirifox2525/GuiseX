@@ -47,6 +47,7 @@
     <string name="title_blank_pass">空白の通行証</string>
     <string name="device_brand">ブランド</string>
     <string name="device_manufacturer">メーカー</string>
+    <string name="mainland_models_only">中国本土版のみ表示</string>
     <string name="device_model">モデル</string>
     <string name="device_product">製品コード</string>
     <string name="device_device">デバイスコード</string>

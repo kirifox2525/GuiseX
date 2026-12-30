@@ -4,6 +4,7 @@
 import argparse
 import csv
 import json
+import re
 from pathlib import Path
 
 EXCLUDED_BRANDS = {"apple"}
@@ -180,12 +181,222 @@ def optional(value: str):
     return value or None
 
 
+# 仅更正已知的上游分类错误；其他设备保留更具体的类型（如电视、电视盒子）。
+TYPE_ORDER = {"mob": 0, "pad": 1, "watch": 2}
+TYPE_FIXES = {
+    "oneplus": {"CPH2551": "mob"},
+    "google": {"C1502W": "pad"},
+    "nokia": {"TA-1392": "pad"},
+    "smartisan": {"DT2003A": "other", "DT2003C": "other"},
+    "huawei": {"BLM-00": "other"},
+    "xiaomi": {
+        "2503CVPC6C": "other", "2405AVPB7C": "other",
+        "25033VP3FC": "other", "FYJ01QP": "other",
+    },
+}
+
+
+def corrected_type(key, item):
+    name = item["name"].casefold()
+    if key == "samsung" and name.startswith("galaxy tab"):
+        return "pad"
+    if key == "mitv" and ("box" in name or "stick" in name):
+        return "tv_hub"
+    return TYPE_FIXES.get(key, {}).get(item["model"].upper(), item["type"])
+
+
+# 每个品牌按产品线定位排列，分号分隔系列，先匹配更具体的名称。
+# 只用于排序，不改动目录中显示的名称、版本和型号。
+SERIES = {
+    "360": "手机 q;手机奇酷旗舰;手机 n;手机 f;手机 c;奇少年;os;大神;手机",
+    "asus": "rog;zenfone [0-9];smartphone;zenfone ar;zenfone zoom;zenfone max;zenfone",
+    "blackshark": "黑鲨",
+    "coolpad": "大观;cool changer;cool [0-9];cool m;酷玩;大神;锋尚;x;y;金世纪;coolpad",
+    "google": "pixel;fold;tablet;c;watch",
+    "honor": r"magic(?! v|pad);magic v(?! flip);magic v flip;magicpad;v purse;win;gt;view|v;note;\d+(?![\dacxs]);\d;power;x;play;畅玩;pad gt;pad v;pad(?! [xz]);pad x;pad z;waterplay;honor;shotx;四核;真八核",
+    "huawei": r"mate xt;mate x;matepad edge;matepad pro;matepad air;matepad mini;matepad(?! se| t);matepad se;matepad t;mate;pura x;pura;p\d|p pocket;pocket;d\d;nova(?! flip| y);nova flip;nova y;麦芒 \d;麦芒;畅享(?!平板);p smart;g;y;mediapad m|平板 m|揽阅;mediapad;擎云;平板;畅享平板;小精灵;watch",
+    "lenovo": "拯救者;zuk;z;k;乐檬;s;thinkbook;yoga;小新.*pro;小新;昭阳;启天;天骄;平板;tab;m;a",
+    "letv": r"乐 max;乐 pro;乐 \d;乐 s;letv s;letv y;未知机型",
+    "meizu": r"魅族 \d;魅族 pro;魅族 mx;魅族 x;魅族 note;魅族;魅蓝 note;魅蓝 e;魅蓝;hongqi",
+    "xiaomi": r"mi \d;mix fold;mix flip;mix;mi note;mi max;mi civi;mi cc;mi a;mi play;mi pad;redmi k pad;redmi k;redmi turbo;poco f;poco x;redmi note;redmi pro;redmi \d;poco m;redmi [sy];redmi a;poco c;redmi pad;redmi;poco pad;mi watch;mi 澎湃;mi 汽车;mi 米家;mi",
+    "mitv": r".*oled;.*tv s pro|小米电视 s pro;.*tv s |小米电视 s;.*qled|.*tv q;.*tv x|小米电视 es;.*(?:tv|电视) max;.*电视 x;小米电视 ea;.*tv a pro;.*tv a|.*电视 a;.*tv f;.*(box|盒子);.*stick;mi tv;小米电视;redmi;xiaomi;小米家庭影院",
+    "motorola": "razr fold;razr;x|edge x;edge;s;z;g;m;p;青柚;e",
+    "nokia": r"\d;x;g;c;t",
+    "nothing": r"nothing phone \(\d+\);nothing;cmf",
+    "nubia": r"z;fold;flip;红魔;x;neo;focus;air;m;n;play;v;s;小牛;music;a;pad",
+    "oneplus": r"\d|^$;open;ace;turbo;nord(?! [cn]);nord ce;nord n;n\d;x;平板(?! go);平板 go;手表",
+    "oppo": r"find x;find n;ace|reno ace;reno;r;f;k;ax;a[1-9]\d;a;pad(?! air);pad air;watch x;watch",
+    "realme": r"gt(?! neo);(gt )?neo;x;\d;p\d;q;narzo n;narzo;v;u;c;note;pad|平板",
+    "samsung": r"s\d|s$;z trifold;z fold|fold$;z flip;w\d;note;alpha;quantum;a;f\d;m;c;e;j;on;folder;s ;tab s;tab pro;tab a;tab;watch ultra;watch",
+    "smartisan": "坚果 r;smartisan m;smartisan t;坚果 pro;坚果",
+    "sony": r"1\b;pro;5\b;xz;z;x\b;10\b;8\b;xa;ace;m;c;l;e",
+    "vivo": r"x\d;x fold;x flip;x note;nex;iqoo( \d| pro|$);iqoo neo;s;v;iqoo z;t;z;y;iqoo u;u;g;jovi;pad;iqoo pad",
+    "zhixuan": "td tech p;td tech m;td tech n;hi 畅享;wiko;雷鸟;hi matepad",
+    "zte": "axon;天机;s;远航;blade v;blade a;blade;zte|v;畅行;小鲜;云电脑",
+}
+
+SERIES_RULES = {key: [re.compile(p) for p in groups.split(";")] for key, groups in SERIES.items()}
+
+PREFIX = re.compile(
+    r"^(?:porsche design )?(?:huawei|华为|荣耀|honor|一加(?:手机)?|oppo|真我|腾讯|"
+    r"asus|galaxy|三星|xperia|nokia|moto |联想|中兴|酷派|pixel\b)\s*"
+)
+EDITION = [
+    r"非凡大师|至臻|保时捷|rsr|\brs\b", r"ultra|至尊|infinity|ultimate design", r"pro max|pro\+|pro xl|pro fold",
+    r"pro|premium|旗舰|deluxe", r"max|plus|\+|\bxl\b|performance", r"gt|电竞|turbo",
+]
+
+
+def series_name(key, name):
+    name = PREFIX.sub("", name.casefold()).strip()
+    name = name.removeprefix("ascend ")
+    if key == "google" and not name.startswith(("watch", "tablet", "c", "fold")):
+        name = "pixel " + name
+    if key == "realme":
+        name = re.sub(r"^(gt|neo) *(?=\d)", r"\1 ", name)
+    if key == "xiaomi":
+        name = re.sub(r"^(?:xiaomi|小米)\s*", "mi ", name)
+        name = re.sub(r"^红米\s*", "redmi ", name)
+        name = name.replace("mi mix", "mix").replace("平板", "pad").replace("手表", "watch")
+    if key == "honor":
+        name = name.replace("平板", "pad ").replace("pad magicpad", "magicpad")
+    if key == "lenovo":
+        name = name.removeprefix("ai 平板 ")
+    return name.replace("游戏手机", "").strip()
+
+
+def generation(key, name):
+    # 5G、尺寸和芯片编号不是产品代数。
+    text = re.sub(r"\b[345]g\b|\b20[12]\d\b|\d+\.\d+", "", name)
+    if key == "sony":
+        mark = re.fullmatch(r"(?:1|5|10|ace) ([ivx]+)", text)
+        if mark and mark[1] in ROMAN:
+            return ROMAN.index(mark[1]) + 1
+        if re.match(r"(?:1|5|10|ace)\b", text):
+            return 1
+    if name.startswith("mate xt"):
+        return 2 if name.startswith("mate xts") else 1
+    if name == "mate xs":
+        return 1
+    if key == "motorola" and name == "razr 2022":
+        return 30
+    if key == "lenovo" and name == "k320t":
+        return 0
+    if key == "samsung":
+        if re.fullmatch(r"w20[0-9]{2}", name):
+            return int(name[-2:])
+        if name in ("w899", "w999"):
+            return 0
+        if name == "z fold special edition":
+            return 6
+    if name.startswith(("iqoo neo 855", "reno 10x", "reno 10 倍")):
+        return 1
+    if name.startswith("matepad"):
+        # 尺寸不是代数；按子系列、年份和版本排列。
+        return int(name == "matepad pro max")
+    match = re.search(r"\d+", text)
+    return int(match[0]) if match else 0
+
+
+ROMAN = "i ii iii iv v vi vii viii ix x".split()
+
+
+def model_sort_key(key, item):
+    name = series_name(key, item["name"])
+    version = (item["versionName"] or "").casefold()
+    kind = item["type"]
+    rules = SERIES_RULES.get(key, ())
+    series = next((i for i, pattern in enumerate(rules) if pattern.match(name)), len(rules))
+    gen = generation(key, name)
+    year = max((int(y) for y in re.findall(r"\b20[12]\d\b", name)), default=0)
+    if key == "mitv":
+        year = max((int(y) for y in re.findall(r"\b20[12]\d\b", name + " " + version)), default=0)
+        if kind == "tv_hub":
+            generation_match = re.search(r"(\d+)(?:nd|rd|th) gen", version)
+            gen = int(generation_match[1]) if generation_match else int(name.startswith("xiaomi"))
+        if name == "小米盒子":
+            gen = generation(key, version)
+            name += " " + version
+    if name.startswith("拯救者") and "y700" in name:
+        # 目录既有年份命名也有直接标注代数的 Y700。
+        year = {"五代": 5, "四代": 4}.get(name.split()[-1], {2025: 3, 2023: 2}.get(year, year))
+    if key == "samsung" and re.match(r"[amf]\d{2}", name):
+        # Galaxy A57 中 5 是定位、7 是代数，不让早期 A90 排在新款 A57 前面。
+        gen = 10 + int(name[2])
+        year = int(name[1])
+    if key == "sony" and name == "pro-i":
+        gen = 1
+    if key == "samsung" and name.startswith("tab s "):
+        gen = 1
+    tier = next((i for i, p in enumerate(EDITION) if re.search(p, name)), 6)
+    if re.search(r"lite|\bfe\b|\bse\b|青春|活力|core", name):
+        tier = 10
+    elif re.search(r"mini|compact|轻奢|轻薄", name) and tier == 6:
+        tier = 9
+    elif re.search(r"\d[aercix]\b", name) and tier == 6:
+        tier = 8
+    if name == "mi 澎湃智能座舱" and "新一代" in version:
+        gen = 2
+    if key == "xiaomi" and re.match(r"mi \d+t", name):
+        tier += 4
+    if key == "google" and re.match(r"pixel \d+a", name):
+        tier = 10
+    if re.search(r"\d+s\b|新一代|第二代", name) and key not in ("oppo", "oneplus"):
+        tier -= 0.5
+    # 电视用年份区分代际，盒子/电视棒另按版本中的代数排列。
+    if kind == "tv":
+        gen, year = year, gen
+    return (
+        TYPE_ORDER.get(kind, 3), kind,
+        series, -gen, -year, tier, name, item["name"],
+        -int("国行" in version or "全网通" in version), version, item["model"],
+    )
+
+
+def order_models(key, models):
+    corrected = (dict(item, type=corrected_type(key, item)) for item in models)
+    return sorted(corrected, key=lambda item: model_sort_key(key, item))
+
+
+def mainland_models(root, key):
+    """Use only model identifiers from mainland lists or explicitly labelled rows."""
+    folder = root / "brands"
+    source = folder / (key + "_cn.md")
+    if not source.exists():
+        source = folder / (("360shouji" if key == "360" else key) + ".md")
+    if not source.exists():
+        return set()
+    lines = source.read_text(encoding="utf-8").splitlines()
+    domestic = source.stem.endswith("_cn") or "- 是否包含海外机型: ❌" in lines[:6]
+    result = set()
+    sku_prefix = re.compile(r"^((?:`[^`]+` *)+)[:：]")
+    for line in lines:
+        # Only leading SKU fields, never headings, codenames or struck-out models.
+        match = sku_prefix.match(line)
+        if not match or re.search(r"国际|海外|港版|香港|台湾|印度|日版|美版|欧版|未知|未上市|未发布|取消|疑似|待确认|[?？~]", line):
+            continue
+        if domestic or "国行" in line or "中国大陆" in line:
+            result.update(re.findall(r"`([^`]+)`", match[1]))
+    # Some global lists also repeat the explicitly labelled China SKU.
+    # Exclude shared identifiers where the foreign listing is ambiguous.
+    overseas = folder / (key + "_global_en.md")
+    if overseas.exists():
+        for line in overseas.read_text(encoding="utf-8").splitlines():
+            match = sku_prefix.match(line)
+            if match and not re.search(r"\bChina\s*$", line):
+                result.difference_update(re.findall(r"`([^`]+)`", match[1]))
+    return result
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("csv", type=Path, help="MobileModels-csv models.csv")
     parser.add_argument("catalog", type=Path, help="Existing devices.json to update")
     parser.add_argument("--source-revision", required=True)
+    parser.add_argument("--mobile-models", type=Path, help="Matching MobileModels checkout for mainland SKU verification")
     args = parser.parse_args()
+    if args.mobile_models and not (args.mobile_models / "brands/vivo_cn.md").is_file():
+        parser.error("Expected a MobileModels checkout with brands/vivo_cn.md")
 
     catalog = json.loads(args.catalog.read_text(encoding="utf-8"))
     brands = [
@@ -250,16 +461,27 @@ def main() -> None:
         )
 
     for brand in brands:
-        brand["models"] = sorted(
-            models_by_brand[brand["key"]].values(),
-            key=lambda item: (item["name"], item["model"]),
-        )
+        key = brand["key"]
+        if args.mobile_models:
+            confirmed = mainland_models(args.mobile_models, key)
+        else:
+            # CSV has no region column. Preserve only unchanged verified identities.
+            previous = set(brand.get("mainlandModels", []))
+            confirmed = {
+                m["model"] for m in brand["models"] if m["model"] in previous
+                and all(models_by_brand[key].get(m["model"], {}).get(f) == m.get(f)
+                        for f in ("name", "versionName"))
+            }
+        brand["models"] = order_models(key, models_by_brand[key].values())
+        brand["mainlandModels"] = [
+            m["model"] for m in brand["models"] if m["model"] in confirmed
+            and not re.search(r"未知|国际版|海外|港版|台版|印度版|Asia Pacific", m["versionName"] or "")
+        ]
 
     catalog["sourceRevision"] = args.source_revision
     temporary = args.catalog.with_suffix(".json.tmp")
-    temporary.write_text(
-        json.dumps(catalog, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
+    temporary.write_bytes(
+        (json.dumps(catalog, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
     )
     temporary.replace(args.catalog)
     print(

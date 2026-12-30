@@ -28,6 +28,7 @@ data class DeviceBrand(
     val buildBrand: String,
     val manufacturer: String,
     val models: List<DeviceModel>,
+    val mainlandModels: Set<String> = emptySet(),
 )
 
 @Serializable

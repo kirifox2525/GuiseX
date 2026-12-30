@@ -37,6 +37,7 @@
     <string name="title_blank_pass">空白通行證</string>
     <string name="device_brand">品牌</string>
     <string name="device_manufacturer">製造商</string>
+    <string name="mainland_models_only">僅顯示中國大陸版本</string>
     <string name="device_model">型號</string>
     <string name="device_product">產品</string>
     <string name="device_device">設備</string>

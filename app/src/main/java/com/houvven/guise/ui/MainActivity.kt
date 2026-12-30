@@ -18,6 +18,7 @@ import com.houvven.guise.ui.routing.NavigationRoute
 import com.houvven.guise.ui.theme.GuiseTheme
 import com.houvven.guise.update.AppUpdateHost
 import top.yukonga.miuix.kmp.basic.Scaffold
+import top.yukonga.miuix.kmp.utils.MiuixPopupUtils.Companion.MiuixPopupHost
 import top.yukonga.miuix.kmp.basic.SnackbarHost
 import top.yukonga.miuix.kmp.basic.Surface
 import top.yukonga.miuix.kmp.theme.MiuixTheme
@@ -73,6 +74,12 @@ class MainActivity : ComponentActivity() {
             GuiseTheme {
                 Scaffold(
                     contentWindowInsets = WindowInsets(0),
+                    // Sheet actions need a menu layer above the root dialog scrim.
+                    popupHost = {
+                        GlassMenuHost(backgroundColor = androidx.compose.ui.graphics.Color.Transparent) {
+                            MiuixPopupHost()
+                        }
+                    },
                     snackbarHost = {
                         SnackbarHost(
                             state = GlobalSnackbarHost.state,

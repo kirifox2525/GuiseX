@@ -29,10 +29,11 @@ internal fun rememberSceneBackdrop(backgroundColor: Color = MiuixTheme.colorSche
 
 @Composable
 internal fun GlassMenuHost(
+    backgroundColor: Color = MiuixTheme.colorScheme.surface,
     overlay: @Composable () -> Unit = {},
     content: @Composable () -> Unit,
 ) {
-    val scene = rememberSceneBackdrop()
+    val scene = rememberSceneBackdrop(backgroundColor)
     val menus = remember { mutableStateListOf<MenuLayer>() }
     CompositionLocalProvider(LocalMenus provides menus, LocalSceneBackdrop provides scene) {
         Box(Modifier.fillMaxSize()) {
