@@ -24,6 +24,7 @@ EXCLUDED_MODELS = {
         "P27UDA-RGP", "P27UEA-RGP", "P32UEA-RGP",
     },
     "meizu": {
+        "M518Q",  # AI Cube, not a confirmed Android phone
         "M460A", "M465A", "M578A", "M578CA", "M578MA", "M8",
         "M8SE",
     },
@@ -70,7 +71,14 @@ EXCLUDED_MODELS = {
 # Exact watch and TV SKUs lacking confirmed Android support at review time.
 # This is not a claim that every excluded model runs a different OS.
 UNVERIFIED_MEDIA_MODELS = {
+    "xiaomi": {
+        "M2564W1", "M2606W1", "M2607W1",
+    },
+    "vivo": {
+        "WA2656A", "WA2656B",
+    },
     "honor": {
+        "HLO-B19", "RIO-B09", "WSS-B19",
         "HAL-L19", "HN43DNTA", "HN43DNTH", "HN55BYRA", "HN55DNTA", "HN55DNTS", "HN55LOKS",
         "HN65BYRA", "HN65DNTA", "HN65DNTS", "HN65LOKS", "HN65TAG", "HN75BYRA", "HN75TAG", "IVY-B39",
         "LOK-330", "LOK-350", "LOK-350C", "LOK-350S", "LOK-360", "LOK-360C", "LOK-360S", "LOK-370",
@@ -78,6 +86,12 @@ UNVERIFIED_MEDIA_MODELS = {
         "TUM-L19", "TUR-L19",
     },
     "huawei": {
+        "HD1XARIN", "HD1XEDIM", "HD1XWATN", "HD55KLY26C", "HD65EDIN", "HD65FARN", "HD65KLY26C",
+        "HD75ARIA", "HD75EDIM", "HD75EDIN", "HD75FARN", "HD75KLY26C", "HD77ARIN", "HD77WATN",
+        "HD85ARIA", "HD85ARIN", "HD85WATN", "HD8XEDIM", "HD8XEDIN", "HD8XFARN", "HD98ARIA",
+        "HD98ARIN", "HD98EDIM", "HD98EDIN", "HD98WATN", "HDB525A7", "HDB526A7", "HDB527A7",
+        "KTA-B19", "LEB-AL00", "LEB-AL10", "MCH-B39", "NIZ-AL00", "NKI-B19B", "NSU-B39",
+        "RIV-B10", "RIV-B11", "RIV-B12", "TUM-B39", "TUM-B49",
         "AHP-AL10", "ALA-AL10", "ALX-AL10", "ARC-AL00", "ARC-AL2B", "ASN-AL10", "ATM-B19B",
         "CHC-AL00", "CLB-B19", "DRA-L10", "DRP-L10", "EDD-B39", "GLL-AL00", "GLL-AL01", "GLL-AL08",
         "GLL-AL09", "GLL-AL09B", "GLL-AL30", "GLL-AL30B", "HD1XAJMS", "HD1XQINA", "HD43KHAA",
@@ -109,6 +123,12 @@ UNVERIFIED_MEDIA_MODELS = {
         "VLI-B29B", "WDS-B19",
     },
     "mitv": {
+        "L100RD-AP", "L100RD-APD", "L43RD-AP", "L50RD-AP",
+        "L55RD-AP", "L55RD-APD", "L55RD-RAE", "L55RD-RX",
+        "L65MD-SP", "L65MD-SPD", "L65RD-AP", "L65RD-APD",
+        "L65RD-RAE", "L65RD-RX", "L75MD-SP", "L75MD-SPD",
+        "L75RD-AP", "L75RD-APD", "L75RD-RAE", "L75RD-RX", "L85MD-SP", "L85MD-SPD", "L85RD-AP",
+        "L85RD-APD", "L85RD-RX", "L98MD-SP", "L98MD-SPD",
         "L100MA-MAXEA", "L100MA-MAXME", "L100MA-SP", "L100MB-SP", "L100MC-S", "L100MC-SD",
         "L100R8-MAX", "L100RA-MAX", "L100RA-MAXE", "L100RC-AP", "L100RC-MAXE", "L32M5-AI",
         "L32M5-AZ", "L32M5-EC", "L32M6-ES", "L32M6-INC", "L32M7-EA", "L32M8A2T", "L32MA-A",
@@ -166,9 +186,89 @@ UNVERIFIED_MEDIA_MODELS = {
         "OPWW234",
     },
     "oppo": {
+        "OWW265", "OWW266",
         "OR19R1", "OW19W2", "OW19W3", "OW20W2", "OW20W3", "OWW211", "OWW213", "OWW235", "OWW242",
     },
 }
+# Model-specific Build.DEVICE values checked against Google Play supported_devices.csv.
+# A single MobileModels family can cover several regional device codenames.
+DEVICE_OVERRIDES = {
+    "honor": {
+        "BSN-NX1M": "HNBSN-Q1", "BSN-NX3": "HNBSN-Q1",
+    },
+    "lenovo": {
+        "Lenovo TB-J606F": "J606F", "Lenovo TB-J616F": "TB-J616F", "Lenovo TB-J616N": "TB-J616N",
+        "Lenovo TB-J6C6F": "TB-J6C6F",
+    },
+    "nubia": {
+        "NX819J": "NX819J_A", "Z2357N": "P720F09", "Z2572N": "P658F01", "Z2575": "P620F02",
+        "Z2576": "P620F01", "Z2581": "P615F03", "Z2582": "P615F04",
+    },
+    "oneplus": {
+        "CPH2551": "OP5973L1", "CPH2993": "OP68FB", "OPD2403": "OP5DAAL1", "OPD2404": "OP5D77L1",
+        "OPD2607": "OP695CL1", "OPD2608": "OP695CL1", "OPD2621": "OP695CL1", "OPWE242": "OPWE242",
+        "OPWWE251": "OPWWE251",
+    },
+    "oppo": {
+        "CPH2625": "OP5ADDL1", "CPH2629": "OP5AE1L1", "CPH2637": "OP5AF2L1", "CPH2689": "OP5E9EL1",
+        "CPH2697": "OP5EC5L1", "CPH2699": "OP5EC7L1", "CPH2701": "OP5ECBL1", "CPH2737": "OP5F02L1",
+        "CPH2739": "OP5F05L1", "CPH2743": "OP5F0FL1", "CPH2829": "OP62B7L1", "CPH2863": "OP62FDL1",
+        "CPH2909": "OP6210L1", "CPH2931": "OP623EL1", "CPH3007": "OP632F", "CPH3009": "OP62B9L1",
+        "OPD2605": "OP692CL1", "OWWE251": "OWWE251", "PJV110": "OP5A29L1", "PJW110": "OP5A2BL1",
+        "PKK110": "OP5DD5L1", "PKM110": "OP5DD7L1", "PKP110": "OP5DF3", "PKZ110": "OP5E07L1",
+        "PLA110": "OP5E0BL1",
+    },
+    "realme": {
+        "RMX3310": "RE5471", "RMX3551": "RE5465", "RMX5125": "RE6472L1", "RMX5270": "RE6491L1",
+        "RMX5363": "RE6802", "RMX5398": "RE6810",
+    },
+    "vivo": {
+        "I2606": "I2606", "J2608": "J2608", "J2612": "J2612", "V2343": "V2343", "V2624": "V2624",
+        "V2638": "V2638", "V2641": "V2638", "V2642": "V2638",
+    },
+    "xiaomi": {
+        "2013022": "HM2013022", "2013023": "HM2013023", "2014011": "HM2014011",
+        "2014501": "HM2014501", "2014811": "HM2014811", "2014812": "HM2014812",
+        "2014813": "HM2014813", "2014817": "HM2014817", "2014818": "HM2014818",
+        "2014819": "HM2014819", "21061119DG": "eos", "21081111RG": "amber",
+        "21091116I": "pissarroin", "21091116UC": "pissarropro", "21091116UG": "pissarropro",
+        "21091116UI": "pissarroinpro", "22011119UY": "eos", "2201116PI": "peux",
+        "2201116SI": "peux", "2201117PI": "miel", "2201117SG": "miel", "2201117SI": "miel",
+        "2201117SL": "miel", "220233L2C": "dandelion", "220233L2G": "dandelion",
+        "220233L2I": "dandelion", "220333QL": "wind", "220333QNY": "rain", "22041216I": "xagain",
+        "22041216UC": "xagapro", "22041219NY": "thunder", "22041219PG": "thunder",
+        "2207117BPG": "rosemary", "22071219CG": "stone", "220733SFG": "snow", "220733SPI": "snow",
+        "220743FI": "snow", "22087RA4DI": "secret", "2209116AG": "sweet", "22101316UC": "rubyplus",
+        "22101316UCP": "rubypro", "22101316UG": "rubypro", "22101316UP": "rubypro",
+        "22101320I": "redwoodin", "22126RN91Y": "aether", "23026RN54G": "cloud",
+        "23028RN4DG": "cloud", "2303CRA44A": "ocean", "2303ERA42L": "ocean", "23053RN02Y": "heat",
+        "23076RA4BR": "river", "23076RN8DY": "river", "23108RN04Y": "gust", "2310FPCA4G": "gust",
+        "23124RN87G": "atmos", "2312DRAABG": "iron", "24049RN28L": "tides", "2404ARN45A": "tides",
+        "24094RAD4G": "citrine", "2409BRN2CA": "pond", "2409BRN2CG": "pond", "2409BRN2CL": "pond",
+        "2409FPCC4G": "citrine", "2502FRA65G": "emerald", "A401XM": "river",
+        "M2003J15SG": "merlinnfc", "M2006C3MI": "angelicain", "M2006C3MII": "cattail",
+        "M2007J17C": "gauguinpro", "M2007J17I": "gauguininpro", "M2007J20CI": "karna",
+        "M2010J19SL": "pomelo", "M2010J19SY": "lemon", "M2012K11AI": "aliothin",
+        "M2012K11I": "haydnin", "M2101K7BG": "secret", "M2101K7BI": "secret", "M2102J20SI": "bhima",
+        "M2102K1AC": "mars", "M2104K10I": "aresin", "XIG03": "XIG03",
+    },
+}
+
+# Multiple retail names share these identifiers. Prefer the Google Play listing
+# when present, keeping the associated code and version from the same CSV row.
+PREFERRED_NAMES = {
+    ("honor", "LNA-NX3"): "HONOR 600e",
+    ("honor", "MEL-LX2"): "HONOR Play20C",
+    ("realme", "RMX5366"): "C100x",
+    ("realme", "RMX5313"): "Note 70",
+}
+
+# A domestic source file alone is insufficient for imported/shared SKUs.
+NON_EXCLUSIVE_MAINLAND = {
+    "nubia": {"A404ZT", "Z8900CA"},
+    "samsung": {"SM-X840", "SM-X940"},
+}
+
 SUPPORTED_TYPES = {"mob", "pad", "tv", "tv_hub", "watch"}
 REQUIRED_COLUMNS = {
     "model", "dtype", "brand", "brand_title", "code", "code_alias",
@@ -410,7 +510,8 @@ def main() -> None:
 
     with args.csv.open(encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source)
-        if set(reader.fieldnames or ()) != REQUIRED_COLUMNS:
+        # Recent exports also identify the upstream Markdown file.
+        if set(reader.fieldnames or ()) - {"source_file"} != REQUIRED_COLUMNS:
             raise ValueError("Unexpected MobileModels CSV schema")
         rows = list(reader)
 
@@ -439,10 +540,19 @@ def main() -> None:
         # Xiaomi lists MDZ-34-AA as HD, not the 4K MDZ-33-AA (FAQ KA-686090).
         if key == "mitv" and model.upper() == "MDZ-34-AA":
             name, version = "Xiaomi TV Stick HD", "2nd Gen"
+        if key == "xiaomi" and model == "26062PC92I":
+            name, version = "POCO M8x 5G", "印度版"
+        if key == "vivo" and model == "J2608":
+            name, version = "JOVI Y600 Pro 5G", None
+        if key == "huawei" and model == "AGS6-W10":
+            name, version = "HUAWEI MatePad SE 11 英寸", "活力版 Wi-Fi 版"
         code = optional(row["code"])
-        alias = optional(row["code_alias"]) or code
-        # Match the former SQLite query: one entry for each brand/model pair.
-        models_by_brand[key].setdefault(model, {
+        # Build.DEVICE is one identifier, not the complete family alias list.
+        alias = optional(row["code_alias"].split(",", 1)[0]) or code
+        alias = DEVICE_OVERRIDES.get(key, {}).get(model, alias)
+        if model in models_by_brand[key] and name != PREFERRED_NAMES.get((key, model)):
+            continue
+        models_by_brand[key][model] = {
             "model": model,
             "name": name,
             # Keep the legacy code/device fields while storing the preferred
@@ -452,7 +562,7 @@ def main() -> None:
             "type": dtype,
             "versionName": version,
             "alias": alias,
-        })
+        }
 
     if unknown_brands:
         raise ValueError(
@@ -473,6 +583,7 @@ def main() -> None:
                         for f in ("name", "versionName"))
             }
         brand["models"] = order_models(key, models_by_brand[key].values())
+        confirmed.difference_update(NON_EXCLUSIVE_MAINLAND.get(key, ()))
         brand["mainlandModels"] = [
             m["model"] for m in brand["models"] if m["model"] in confirmed
             and not re.search(r"未知|国际版|海外|港版|台版|印度版|Asia Pacific", m["versionName"] or "")

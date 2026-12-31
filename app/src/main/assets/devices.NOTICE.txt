@@ -2,14 +2,18 @@ The bundled devices.json is derived from KHwang9883/MobileModels-csv:
 https://github.com/KHwang9883/MobileModels-csv
 
 Upstream data revision:
-e950666a1e7a485f9853b7877791080c452ad72f
+a1fc3dc69476705cc685ba0b1bde1f2fffc2d7d2
 
 Upstream MobileModels revision:
-9d774cd6c565f26d3ab6761b7423a25d69809c2c
+19bb2783bbd659a55833369c7e01f349b2b45edd
 
 The MobileModels data is licensed under Creative Commons
 Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0):
 https://creativecommons.org/licenses/by-nc-sa/4.0/
 
-Guise Reborn stores the maintained brand identities and the converted model records
+GuiseX cross-checks selected model names and device identifiers against
+https://storage.googleapis.com/play_public/supported_devices.csv
+and excludes unverified media devices and non-phone accessories.
+
+GuiseX stores the maintained brand identities and the converted model records
 in one JSON catalog. The update script is tools/update_devices_catalog.py.

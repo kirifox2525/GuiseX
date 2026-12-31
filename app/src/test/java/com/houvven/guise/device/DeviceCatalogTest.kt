@@ -76,9 +76,9 @@ class DeviceCatalogTest {
     @Test
     fun catalogHasExpectedCompleteShape() {
         assertEquals(1, catalog.schemaVersion)
-        assertEquals("e950666a1e7a485f9853b7877791080c452ad72f", catalog.sourceRevision)
+        assertEquals("a1fc3dc69476705cc685ba0b1bde1f2fffc2d7d2", catalog.sourceRevision)
         assertEquals(25, catalog.brands.size)
-        assertEquals(7_134, catalog.brands.sumOf { it.models.size })
+        assertEquals(7_436, catalog.brands.sumOf { it.models.size })
         assertEquals(catalog.brands.size, catalog.brands.map { it.key }.distinct().size)
 
         assertTrue(catalog.brands.none { it.key.equals("apple", ignoreCase = true) })
@@ -92,6 +92,7 @@ class DeviceCatalogTest {
             brand.models.forEach { model ->
                 assertTrue(model.model.isNotBlank())
                 assertTrue(model.name.isNotBlank())
+                assertTrue(model.model, ',' !in model.resolvedDevice())
             }
         }
     }
@@ -106,6 +107,33 @@ class DeviceCatalogTest {
         val meizu = requireNotNull(catalog.brandByKey("meizu"))
         assertTrue(meizu.models.none { it.model in setOf("M8", "M8SE", "M460A") })
         assertTrue(meizu.models.any { it.model == "M810H" })
+    }
+
+    @Test
+    fun reviewedCatalogCorrections() {
+        fun brand(key: String) = requireNotNull(catalog.brandByKey(key))
+        val xiaomi = brand("xiaomi").models.associateBy { it.model }
+        for (sku in listOf("M2522W1", "M2609W1")) {
+            assertEquals("watch", xiaomi.getValue(sku).type)
+            assertEquals("Xiaomi Watch 6", xiaomi.getValue(sku).name)
+        }
+        val mitv = brand("mitv")
+        for (size in listOf(43, 55, 65, 75)) {
+            for (region in listOf("EU", "IN")) {
+                val sku = "L${size}MC-FSM$region"
+                assertEquals("tv", mitv.models.single { it.model == sku }.type)
+                assertTrue(sku !in mitv.mainlandModels)
+            }
+        }
+        assertEquals("POCO M8x 5G", xiaomi.getValue("26062PC92I").name)
+        assertEquals("steppe", xiaomi.getValue("26062PC92I").resolvedDevice())
+        assertEquals("aliothin", xiaomi.getValue("M2012K11AI").resolvedDevice())
+        assertEquals("小米平板 2", xiaomi.getValue("2015716").name)
+        assertTrue(brand("meizu").models.none { it.model == "M518Q" })
+        assertTrue("A404ZT" !in brand("nubia").mainlandModels)
+        assertTrue("SM-X840" !in brand("samsung").mainlandModels)
+        assertTrue(brand("huawei").models.none { it.model in setOf("HD65EDIN", "LEB-AL00") })
+        assertTrue(brand("google").models.any { it.model == "G0F3Y" && it.type == "watch" })
     }
 
     @Test
