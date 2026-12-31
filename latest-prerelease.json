@@ -1,0 +1,27 @@
+{
+  "versionCode": 91,
+  "versionName": "1.0.0",
+  "prerelease": true,
+  "title": "GuiseX 1.0.0",
+  "notes": "## What's Changed\n* chore(deps): bump the androidx group with 5 updates by @dependabot[bot] in https://github.com/kirifox2525/GuiseX/pull/1\n* build(deps): bump org.jetbrains.kotlinx:kotlinx-serialization-json from 1.11.0 to 1.13.0 in the kotlin-libraries group across 1 directory by @dependabot[bot] in https://github.com/kirifox2525/GuiseX/pull/2\n\n## New Contributors\n* @dependabot[bot] made their first contribution in https://github.com/kirifox2525/GuiseX/pull/1\n\n**Full Changelog**: https://github.com/kirifox2525/GuiseX/commits/v1.0.0",
+  "releaseUrl": "https://github.com/kirifox2525/GuiseX/releases/tag/v1.0.0",
+  "apkUrls": [
+    "https://github.com/kirifox2525/GuiseX/releases/download/v1.0.0/GuiseX-v1.0.0-91-arm64-v8a-release.apk"
+  ],
+  "apkUrl": "https://github.com/kirifox2525/GuiseX/releases/download/v1.0.0/GuiseX-v1.0.0-91-arm64-v8a-release.apk",
+  "apkSha256": "bfdb6e5c3c2bca416b30892e9932c3a75926e8c4322138ead735adba9b39f452",
+  "apks": {
+    "arm64-v8a": {
+      "apkUrl": "https://github.com/kirifox2525/GuiseX/releases/download/v1.0.0/GuiseX-v1.0.0-91-arm64-v8a-release.apk",
+      "apkSha256": "bfdb6e5c3c2bca416b30892e9932c3a75926e8c4322138ead735adba9b39f452"
+    },
+    "x86_64": {
+      "apkUrl": "https://github.com/kirifox2525/GuiseX/releases/download/v1.0.0/GuiseX-v1.0.0-91-x86_64-release.apk",
+      "apkSha256": "27d40f7f9e2b7017f7ef7e05c38e79de6f2f0d3f5012c46c189caf7308ed87bf"
+    },
+    "universal": {
+      "apkUrl": "https://github.com/kirifox2525/GuiseX/releases/download/v1.0.0/GuiseX-v1.0.0-91-universal-release.apk",
+      "apkSha256": "0be5fb2902afbd9ec6d49d7f636518fac82f6d200ce7ba1b225095c0d0bb59d3"
+    }
+  }
+}
