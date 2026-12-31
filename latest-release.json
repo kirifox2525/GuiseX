@@ -1,0 +1,27 @@
+{
+  "versionCode": 94,
+  "versionName": "1.0.1",
+  "prerelease": false,
+  "title": "GuiseX 1.0.1",
+  "notes": "**Full Changelog**: https://github.com/kirifox2525/GuiseX/compare/v1.0.0...v1.0.1",
+  "releaseUrl": "https://github.com/kirifox2525/GuiseX/releases/tag/v1.0.1",
+  "apkUrls": [
+    "https://github.com/kirifox2525/GuiseX/releases/download/v1.0.1/GuiseX-v1.0.1-94-arm64-v8a-release.apk"
+  ],
+  "apkUrl": "https://github.com/kirifox2525/GuiseX/releases/download/v1.0.1/GuiseX-v1.0.1-94-arm64-v8a-release.apk",
+  "apkSha256": "a44579eb12ed79e3445313bf45afdb5cce7db3b71787aa7f12791a6e3a7c73ad",
+  "apks": {
+    "arm64-v8a": {
+      "apkUrl": "https://github.com/kirifox2525/GuiseX/releases/download/v1.0.1/GuiseX-v1.0.1-94-arm64-v8a-release.apk",
+      "apkSha256": "a44579eb12ed79e3445313bf45afdb5cce7db3b71787aa7f12791a6e3a7c73ad"
+    },
+    "x86_64": {
+      "apkUrl": "https://github.com/kirifox2525/GuiseX/releases/download/v1.0.1/GuiseX-v1.0.1-94-x86_64-release.apk",
+      "apkSha256": "b8640bfbaeef9f236772353f1de404207dd64c67a27cc5204c587707ebb2af9c"
+    },
+    "universal": {
+      "apkUrl": "https://github.com/kirifox2525/GuiseX/releases/download/v1.0.1/GuiseX-v1.0.1-94-universal-release.apk",
+      "apkSha256": "deb901b733888eaa02d1533c473488b1f49111c2257b0b76090bf0a685a8ef87"
+    }
+  }
+}
