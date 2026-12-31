@@ -3,7 +3,7 @@
   "versionName": "1.0.1",
   "prerelease": false,
   "title": "GuiseX 1.0.1",
-  "notes": "**Full Changelog**: https://github.com/kirifox2525/GuiseX/compare/v1.0.0...v1.0.1",
+  "notes": "What's new:\r\n- 更新内置数据库\r\n\r\n**Full Changelog**: https://github.com/kirifox2525/GuiseX/compare/v1.0.0...v1.0.1",
   "releaseUrl": "https://github.com/kirifox2525/GuiseX/releases/tag/v1.0.1",
   "apkUrls": [
     "https://github.com/kirifox2525/GuiseX/releases/download/v1.0.1/GuiseX-v1.0.1-94-arm64-v8a-release.apk"
