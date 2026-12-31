@@ -7,7 +7,7 @@ on:
         required: true
         type: string
   release:
-    types: [published]
+    types: [published, edited]
   workflow_dispatch:
     inputs:
       release_tag:
