@@ -36,14 +36,14 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Download signed GuiseX APK
+      - name: Download signed GuiseX APKs
         if: github.event_name == 'push'
         uses: actions/download-artifact@v8.0.2
         with:
           name: GuiseX-Release
           path: ${{ runner.temp }}/signed
 
-      - name: Publish tagged APK and verify release manifest
+      - name: Publish tagged APKs and verify release manifest
         env:
           GH_TOKEN: ${{ github.token }}
         shell: python
@@ -79,40 +79,47 @@ jobs:
           if channel not in ("true", "false"):
               raise ValueError("Invalid prerelease flag")
           preview = channel == "true"
-          asset = f"GuiseX-v{version}-{code}-release.apk"
+          prefix = f"GuiseX-v{version}-{code}"
+          assets = {abi: f"{prefix}-{abi}-release.apk" for abi in ("arm64-v8a", "x86_64", "universal")}
           title = f"GuiseX {version}"
           gh = ["gh", "release"]
           target = [tag, "--repo", repo]
-          local_hash = None
+          local_hashes = {}
 
           # Only tag pushes create releases. Manual refreshes read existing assets.
           if os.environ["GITHUB_EVENT_NAME"] == "push":
               if os.environ["GITHUB_REF"] != f"refs/tags/{tag}" or commit != os.environ["GITHUB_SHA"]:
                   raise ValueError("Tag moved since the build started")
               signed = Path(os.environ["RUNNER_TEMP"]) / "signed"
-              apk = signed / asset
-              local_hash = digest(apk)
-              if (signed / "SHA256SUMS").read_text().split() != [local_hash, asset]:
+              local_hashes = {name: digest(signed / name) for name in assets.values()}
+              expected = sorted(f"{sha} *{name}" for name, sha in local_hashes.items())
+              if sorted((signed / "SHA256SUMS").read_text().splitlines()) != expected:
                   raise ValueError("Signed artifact checksum mismatch")
               exists = subprocess.run([*gh, "view", *target, "--json", "id"],
                                       stdout=subprocess.DEVNULL).returncode == 0
               if not exists:
                   flags = ["--prerelease"] if preview else []
                   run(*gh, "create", *target, "--verify-tag", "--generate-notes",
-                      "--title", title, *flags, str(apk))
+                      "--title", title, *flags, *(str(signed / name) for name in assets.values()))
 
           release = json.loads(run("gh", "api", f"repos/{repo}/releases/tags/{tag}"))
           if release["draft"] or release["tag_name"] != tag or release["prerelease"] != preview:
               raise ValueError("Release status does not match tagged version.properties")
-          entry, = [a for a in release["assets"] if a["name"] == asset]
-          url = entry["browser_download_url"]
-          if not url.startswith(f"https://github.com/{repo}/releases/download/"):
-              raise ValueError("Unexpected release asset URL")
+          entries = {a["name"]: a for a in release["assets"]}
+          # Manual refresh of an older, arm64-only release.
+          if not local_hashes and not entries.keys() & set(assets.values()):
+              assets = {"arm64-v8a": f"{prefix}-release.apk"}
+          apks = {}
           with tempfile.TemporaryDirectory() as folder:
-              run(*gh, "download", *target, "--pattern", asset, "--dir", folder)
-              checksum = digest(Path(folder) / asset)
-          if local_hash and checksum != local_hash:
-              raise ValueError("Published APK differs from the signed build; refusing to overwrite")
+              for abi, asset in assets.items():
+                  url = entries[asset]["browser_download_url"]
+                  if not url.startswith(f"https://github.com/{repo}/releases/download/"):
+                      raise ValueError("Unexpected release asset URL")
+                  run(*gh, "download", *target, "--pattern", asset, "--dir", folder)
+                  checksum = digest(Path(folder) / asset)
+                  if local_hashes and checksum != local_hashes[asset]:
+                      raise ValueError(f"Published {asset} differs from the signed build; refusing to overwrite")
+                  apks[abi] = {"apkUrl": url, "apkSha256": checksum}
 
           path = Path("latest-prerelease.json" if preview else "latest-release.json")
           if path.exists():
@@ -122,9 +129,11 @@ jobs:
           manifest = {
               "versionCode": code, "versionName": version, "prerelease": preview,
               "title": release["name"] or title, "notes": release["body"] or "",
-              "releaseUrl": release["html_url"], "apkUrls": [url],
-              "apkUrl": url, "apkSha256": checksum,
+              "releaseUrl": release["html_url"],
+              "apkUrls": [apks["arm64-v8a"]["apkUrl"]], **apks["arm64-v8a"],
           }
+          if len(apks) > 1:
+              manifest["apks"] = apks
           path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
           with open(os.environ["GITHUB_ENV"], "a") as env:
               print(f"MANIFEST_NAME={path}", file=env)

@@ -8,6 +8,22 @@ import org.junit.Test
 
 class AppUpdaterTest {
     @Test
+    fun installedPackageDeterminesUpdateAndChecksum() {
+        val packages = listOf("arm64-v8a", "x86_64", "universal").associateWith {
+            "https://github.com/kirifox2525/GuiseX/releases/download/v1/GuiseX-v1-1-$it-release.apk" to it.first().code.toString().padStart(64, '0')
+        }
+        packages.forEach { (abi, expected) ->
+            assertEquals(expected, selectUpdateApk(abi, packages))
+            assertThrows(IllegalStateException::class.java) { selectUpdateApk(abi, packages - abi) }
+        }
+        assertEquals(null, selectUpdateApk("arm64-v8a", null))
+        assertThrows(IllegalStateException::class.java) { selectUpdateApk("x86_64", null) }
+        assertThrows(IllegalStateException::class.java) {
+            selectUpdateApk("universal", mapOf("universal" to packages.getValue("arm64-v8a")))
+        }
+    }
+
+    @Test
     fun inheritedUpstreamManifestIsRejected() {
         validateUpdateReleaseUrl("https://github.com/kirifox2525/GuiseX/releases")
         validateUpdateReleaseUrl("https://github.com/kirifox2525/GuiseX/releases/tag/v1.0.1")

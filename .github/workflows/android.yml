@@ -45,14 +45,32 @@ jobs:
       - name: Test, build and lint
         run: ./gradlew :app:testDebugUnitTest :ktx-xposed:testDebugUnitTest assembleDebug lintDebug
 
+  package:
+    name: Package (${{ matrix.abi }})
+    needs: build
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted))
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        abi: [arm64-v8a, x86_64, universal]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-java@v6.3.0
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v6.5.0
+      - name: Install Android SDK packages
+        run: '"$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0" "platforms;android-37.2" "build-tools;37.0.0"'
       - name: Build unsigned Release
-        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted))
-        run: ./gradlew :app:assembleRelease
+        run: ./gradlew :app:assembleRelease -PapkAbi=${{ matrix.abi }}
 
       - uses: actions/upload-artifact@v7.0.2
-        if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted))
         with:
-          name: unsigned-release
+          name: unsigned-release-${{ matrix.abi }}
           path: |
             app/build/outputs/apk/release/app-release-unsigned.apk
             app/build/outputs/apk/release/output-metadata.json
@@ -61,7 +79,7 @@ jobs:
 
   sign:
     name: Sign
-    needs: build
+    needs: package
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.ref_type == 'tag' && !github.event.deleted))
     runs-on: ubuntu-latest
     environment: Release
@@ -75,7 +93,7 @@ jobs:
 
       - uses: actions/download-artifact@v8.0.2
         with:
-          name: unsigned-release
+          pattern: unsigned-release-*
           path: unsigned
 
       - name: Sign and verify with KirifoxAppSigning
@@ -95,24 +113,37 @@ jobs:
           unset KEYSTORE_BASE64
 
           version=$(python3 - <<'PY'
-          import json, re
-          with open("unsigned/output-metadata.json") as f:
-              item, = json.load(f)["elements"]
-          version = f"{item['versionName']}-{item['versionCode']}"
+          import json, re, zipfile
+          from pathlib import Path
+          abis = {"arm64-v8a", "x86_64"}
+          versions = set()
+          for abi in (*abis, "universal"):
+              folder = Path("unsigned") / f"unsigned-release-{abi}"
+              item, = json.loads((folder / "output-metadata.json").read_text())["elements"]
+              versions.add((item["versionName"], item["versionCode"]))
+              with zipfile.ZipFile(folder / "app-release-unsigned.apk") as apk:
+                  libs = [p.split("/") for p in apk.namelist() if p.startswith("lib/") and p.endswith(".so")]
+                  expected = abis if abi == "universal" else {abi}
+                  if {p[1] for p in libs} != expected or {p[1] for p in libs if p[-1] == "libmmkv.so"} != expected:
+                      raise ValueError(f"Invalid native libraries for {abi}")
+          (name, code), = versions
+          version = f"{name}-{code}"
           if not re.fullmatch(r"[a-zA-Z0-9._+-]+", version):
               raise ValueError("Invalid APK version")
           print(version)
           PY
           )
           mkdir -p signed
-          apk="signed/GuiseX-v$version-release.apk"
           signer="$ANDROID_HOME/build-tools/37.0.0/lib/apksigner.jar"
-          java -jar "$signer" sign --ks "$store" --ks-key-alias "$KEY_ALIAS" \
-            --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
-            --out "$apk" unsigned/app-release-unsigned.apk
+          for abi in arm64-v8a x86_64 universal; do
+            apk="signed/GuiseX-v$version-$abi-release.apk"
+            java -jar "$signer" sign --ks "$store" --ks-key-alias "$KEY_ALIAS" \
+              --ks-pass env:KEYSTORE_PASSWORD --key-pass env:KEY_PASSWORD \
+              --out "$apk" "unsigned/unsigned-release-$abi/app-release-unsigned.apk"
+            java -jar "$signer" verify --verbose --print-certs "$apk"
+          done
           unset KEYSTORE_PASSWORD KEY_PASSWORD KEY_ALIAS
-          java -jar "$signer" verify --verbose --print-certs "$apk"
-          (cd signed && sha256sum *.apk > SHA256SUMS)
+          (cd signed && sha256sum --binary *.apk > SHA256SUMS)
 
       - uses: actions/upload-artifact@v7.0.2
         with:

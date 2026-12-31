@@ -10,7 +10,7 @@
 [![Android 10+](https://img.shields.io/badge/Android-10%2B-3DDC84?style=flat-square&logo=android&logoColor=white)](https://developer.android.com/about/versions/10)
 [![minSdk 29](https://img.shields.io/badge/minSdk-29-3DDC84?style=flat-square)](https://developer.android.com/tools/releases/platforms#10)
 [![targetSdk 37](https://img.shields.io/badge/targetSdk-37-3DDC84?style=flat-square)](https://developer.android.com/about/versions/17)
-[![arm64-v8a](https://img.shields.io/badge/ABI-arm64--v8a-6f42c1?style=flat-square)](#当前技术基线)
+[![arm64-v8a / x86_64](https://img.shields.io/badge/ABI-arm64--v8a%20%2F%20x86__64-6f42c1?style=flat-square)](#当前技术基线)
 [![Modern Xposed API 102](https://img.shields.io/badge/Modern%20Xposed-API%20102-8b5cf6?style=flat-square)](https://github.com/libxposed)
 [![Kotlin](https://img.shields.io/github/languages/top/kirifox2525/GuiseX?style=flat-square&logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?style=flat-square&logo=jetpackcompose&logoColor=white)](https://developer.android.com/compose)
@@ -45,7 +45,7 @@ GuiseX 是基于 [Guise Reborn](https://github.com/daxiaamu/Guise_Reborn) 二次
 | 应用包名 | `com.kiri.project.guisex` |
 | 最低系统 | Android 10 / API 29 |
 | 编译与目标版本 | Android 17 / API 37（Compile SDK 37.2，Build-Tools 37.0.0） |
-| CPU 架构 | 仅 `arm64-v8a` |
+| CPU 架构 | `arm64-v8a`、`x86_64` |
 | Java/Kotlin | `app` 为 Java 21 字节码（`ktx-xposed`、`guise-test` 为 Java 17）、Kotlin 2.5.0 |
 | 构建系统 | Gradle 9.9.4、Android Gradle Plugin 9.3.1、KSP 2.3.6 |
 | UI | Jetpack Compose BOM `2026.06.01`、Miuix `0.9.5-rc06`（含 Glass / Blur / Preference / Symbol / Nav）、`navigationevent-compose 1.2.0`、edge-to-edge |
@@ -53,7 +53,7 @@ GuiseX 是基于 [Guise Reborn](https://github.com/daxiaamu/Guise_Reborn) 二次
 | 数据与异步 | MMKV 2.4.1、Room 2.8.4、kotlinx.coroutines 1.11.0、kotlinx.serialization 1.11.0、CameraX 1.6.1、ZXing Core 3.5.4、commonmark 0.26.0 |
 | 发布优化 | Release 启用 R8、资源收缩及 Baseline Profile |
 
-MMKV 2 官方 Android 原生库当前仅提供 64 位构建，因此 GuiseX 暂时只生成 `arm64-v8a` APK。32 位设备和仅提供 32 位用户空间的系统不能安装当前构建。
+Release 提供 `arm64-v8a`、`x86_64` 和 `universal` 三种 APK。不确定设备架构时请选择 `universal`，它包含上述两种 64 位架构，不支持 32 位系统。应用内更新会保持当前安装的包类型。
 
 ## 内置数据规模
 

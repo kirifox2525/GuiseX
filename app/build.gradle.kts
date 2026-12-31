@@ -7,6 +7,10 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+val apkAbi = providers.gradleProperty("apkAbi").getOrElse("universal")
+val supportedAbis = setOf("arm64-v8a", "x86_64")
+require(apkAbi == "universal" || apkAbi in supportedAbis) { "Unsupported apkAbi: $apkAbi" }
+
 android {
     namespace = "com.houvven.guise"
     compileSdk {
@@ -44,8 +48,9 @@ android {
         vectorDrawables {
             useSupportLibrary = true
         }
+        buildConfigField("String", "APK_ABI", "\"$apkAbi\"")
         ndk {
-            abiFilters += "arm64-v8a"
+            abiFilters += if (apkAbi == "universal") supportedAbis else setOf(apkAbi)
         }
 
     }
@@ -78,10 +83,6 @@ android {
             excludes += "/*.txt"
             excludes += "/*.bin"
         }
-    }
-    lint {
-        // MMKV 2 only ships 64-bit Android binaries; this app intentionally targets arm64 devices.
-        disable += "ChromeOsAbiSupport"
     }
 }
 

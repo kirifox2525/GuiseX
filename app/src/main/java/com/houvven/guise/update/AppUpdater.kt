@@ -50,6 +50,16 @@ internal fun validateUpdateReleaseUrl(value: String, repository: String = UPDATE
 
 internal fun guiseXReleaseAssets(urls: List<String>): List<String> = officialReleaseAssets(urls, UPDATE_REPOSITORY)
 
+// Legacy manifests only contain a single arm64 APK. Never use the device ABI
+// here: universal installs must stay universal, even on a single-ABI device.
+internal fun selectUpdateApk(abi: String, packages: Map<String, Pair<String, String>>?): Pair<String, String>? {
+    if (packages == null && abi == "arm64-v8a") return null
+    val apk = checkNotNull(packages?.get(abi)) { "No update package for $abi" }
+    check(apk.first.endsWith("-$abi-release.apk")) { "Mismatched APK for $abi" }
+    check(apk.second.isNotBlank()) { "Missing APK SHA-256" }
+    return apk
+}
+
 private fun officialReleaseAssets(urls: List<String>, repository: String): List<String> {
     val official = urls.filter { isRepositoryReleaseUrl(it, repository, asset = true) }.distinct()
     check(urls.isEmpty() || official.isNotEmpty()) { "No GuiseX release APK" }
@@ -282,7 +292,14 @@ class AppUpdater {
         val releaseUrl = json.optString("releaseUrl")
             .ifBlank { RELEASES_URL }
         validateUpdateReleaseUrl(releaseUrl)
-        val apkUrls = buildList {
+        val packages = json.optJSONObject("apks")?.let { entries ->
+            entries.keys().asSequence().associateWith { key ->
+                val entry = entries.getJSONObject(key)
+                entry.getString("apkUrl") to entry.getString("apkSha256")
+            }
+        }
+        val apk = selectUpdateApk(BuildConfig.APK_ABI, packages)
+        val apkUrls = if (apk != null) listOf(apk.first) else buildList {
             json.optJSONArray("apkUrls")?.let { urls ->
                 repeat(urls.length()) { index ->
                     urls.optString(index).takeIf(String::isNotBlank)?.let(::add)
@@ -290,7 +307,7 @@ class AppUpdater {
             }
             json.optString("apkUrl").takeIf(String::isNotBlank)?.let(::add)
         }.distinct()
-        val apkSha256 = json.optString("apkSha256").lowercase()
+        val apkSha256 = (apk?.second ?: json.optString("apkSha256")).lowercase()
         check(apkSha256.isBlank() || SHA256_PATTERN.matches(apkSha256)) {
             "Invalid APK SHA-256"
         }
